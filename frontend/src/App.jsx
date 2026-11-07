@@ -14,6 +14,6 @@ export default function App() {
       <HowItWorks />
       <CallToAction />
       <Footer />
-    </>
+    </>     
   );
 }
