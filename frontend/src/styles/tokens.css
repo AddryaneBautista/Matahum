@@ -1,0 +1,86 @@
+:root {
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 1000px;
+
+  /* Color: text */
+  --text-on-light: #14213d;
+  --text-on-light-muted: #555b6e;
+  --text-on-dark: #faf7f2;
+  --text-on-dark-muted: #b5b7bc;
+
+  /* Color: surface */
+  --bg-page: #faf7f2;
+  --bg-card: #ffffff;
+
+  /* Color: border */
+  --border-default: #e4dccf;
+
+  /* Color: accent */
+  --accent-persimmon: #b5522f;
+  --accent-yellow: #fad55a;
+
+  /* Color: tints */
+  --tint-sand: #efe7d8;
+  --tint-blush: #f5ddd6;
+  --tint-blue: #dce8f2;
+  --tint-butter: #f6ebc8;
+
+  /* Font: families */
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+
+  /* Font: weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Font: styles */
+  --heading-xl-size: 72px;
+  --heading-xl-lh: 72px;
+  --heading-xl-ls: -2.5px;
+  --heading-xl-weight: var(--weight-extrabold);
+
+  --heading-l-size: 40px;
+  --heading-l-lh: 40px;
+  --heading-l-ls: -1px;
+  --heading-l-weight: var(--weight-bold);
+
+  --body-l-size: 18px;
+  --body-l-lh: 28px;
+  --body-l-ls: 0;
+  --body-l-regular-weight: var(--weight-regular);
+  --body-l-bold-weight: var(--weight-bold);
+
+  --body-m-size: 14px;
+  --body-m-lh: 24px;
+  --body-m-ls: 0;
+  --body-m-regular-weight: var(--weight-regular);
+  --body-m-bold-weight: var(--weight-bold);
+
+  --caption-size: 10px;
+  --caption-lh: 20px;
+  --caption-ls: 0;
+  --caption-regular-weight: var(--weight-medium);
+  --caption-bold-weight: var(--weight-bold);
+
+  --fvs-display: "opsz" 14, "wdth" 100;
+  --fvs-body: "opsz" 14;
+}
