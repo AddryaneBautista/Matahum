@@ -73,7 +73,7 @@ export default function Features() {
         <h2 className="features__title">
           <span>Built to help you</span>
           <span className="features__title-highlight">
-            <span className="features__highlight-bg" aria-hidden="true" />
+            <span className="features__highlight-bg" />
             <span className="features__highlight-text">catch the gap</span>
           </span>
           <span>early.</span>
@@ -83,17 +83,13 @@ export default function Features() {
       <div className="features__grid">
         {FEATURES.map((f) => (
           <article key={f.id} className={`feature-card feature-card--${f.tint}`}>
-            <span className={`feature-card__icon ${f.iconClass}`} aria-hidden="true">
+            <span className={`feature-card__icon ${f.iconClass}`}>
               <img src={f.icon} alt="" />
             </span>
             <h3 className="feature-card__title">{f.title}</h3>
             <p className="feature-card__text">{f.text}</p>
             <span className="feature-card__chip">{f.chip}</span>
-            <img
-              src={dotPattern}
-              alt=""
-              className="feature-card__dots"
-            />
+            <img src={dotPattern} alt="" className="feature-card__dots" />
           </article>
         ))}
       </div>

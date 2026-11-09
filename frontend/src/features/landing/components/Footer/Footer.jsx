@@ -1,3 +1,4 @@
+import { ROUTES } from "../../../../lib/constants";
 import logoMark from "../../assets/favicon.svg";
 import "./Footer.css";
 
@@ -19,7 +20,7 @@ const LINK_COLUMNS = [
   },
   {
     heading: "Access",
-    links: [{ label: "Teacher sign in", href: "/teacher/sign-in" }],
+    links: [{ label: "Teacher sign in", href: ROUTES.LOGIN }],
   },
 ];
 
@@ -28,7 +29,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__top">
         <div className="footer__brand">
-          <a href="#home" className="footer__logo" aria-label="Matahum home">
+          <a href="#home" className="footer__logo">
             <img src={logoMark} alt="" className="footer__logo-mark" />
             <span className="footer__logo-text">Matahum</span>
           </a>
@@ -38,7 +39,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav className="footer__links" aria-label="Footer">
+        <nav className="footer__links">
           {LINK_COLUMNS.map((col) => (
             <div key={col.heading} className="footer__column">
               <p className="footer__heading">{col.heading}</p>

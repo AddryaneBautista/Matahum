@@ -1,3 +1,5 @@
+import Button from "../../../../components/Button/Button";
+import { ROUTES } from "../../../../lib/constants";
 import "./CallToAction.css";
 
 export default function CallToAction() {
@@ -20,16 +22,12 @@ export default function CallToAction() {
           </p>
 
           <div className="cta__buttons">
-            <a href="/teacher/sign-in" className="cta-btn cta-btn--primary">
-              Teacher sign in
-            </a>
-            <a href="#how-it-works" className="cta-btn cta-btn--secondary">
-              See how it works
-            </a>
+            <Button href={ROUTES.LOGIN} tone="dark">Teacher sign in</Button>
+            <Button href="#how-it-works" variant="secondary" tone="dark">See how it works</Button>
           </div>
         </div>
 
-        <div className="cta__score" aria-hidden="true">
+        <div className="cta__score">
           <p className="cta__score-label">Alyana R. · Quiz 3</p>
           <p className="cta__score-value">3/4</p>
           <div className="cta__stamp-wrap">

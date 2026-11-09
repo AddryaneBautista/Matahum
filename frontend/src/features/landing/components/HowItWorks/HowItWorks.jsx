@@ -33,7 +33,7 @@ export default function HowItWorks() {
         <h2 className="how__title">
           <span>Three steps from</span>
           <span className="how__title-highlight">
-            <span className="how__highlight-bg" aria-hidden="true" />
+            <span className="how__highlight-bg" />
             <span className="how__highlight-text">answer sheet</span>
           </span>
           <span>to action.</span>
@@ -53,7 +53,7 @@ export default function HowItWorks() {
             <p className="step-card__text">{step.text}</p>
 
             {i < STEPS.length - 1 && (
-              <span className="step-card__arrow" aria-hidden="true">
+              <span className="step-card__arrow">
                 <img src={arrowRight} alt="" />
               </span>
             )}

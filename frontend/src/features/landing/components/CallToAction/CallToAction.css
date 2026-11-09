@@ -1,15 +1,3 @@
-:root {
-  --ink-primary: #14213d;
-  --ink-on-dark: #faf7f2;
-  --accent-highlight: #fad55a;
-  --bg-page: #faf7f2;
-  --space-8: 8px;
-  --space-16: 16px;
-  --space-24: 24px;
-  --space-64: 64px;
-  --radius-md: 12px;
-}
-
 .cta {
   display: flex;
   flex-direction: column;
@@ -29,7 +17,7 @@
   width: 100%;
   padding: var(--space-64);
   box-sizing: border-box;
-  background: var(--ink-primary);
+  background: var(--text-on-light);
   border-radius: 24px;
 }
 
@@ -49,7 +37,7 @@
   line-height: 16px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: var(--accent-highlight);
+  color: var(--accent-yellow);
   white-space: nowrap;
 }
 
@@ -69,11 +57,11 @@
 
 .cta__headline-line {
   display: block;
-  color: var(--ink-on-dark);
+  color: var(--text-on-dark);
 }
 
 .cta__headline-line--accent {
-  color: var(--accent-highlight);
+  color: var(--accent-yellow);
 }
 
 .cta__description {
@@ -85,55 +73,13 @@
   font-size: 18px;
   font-variation-settings: "opsz" 14;
   line-height: 28px;
-  color: var(--ink-on-dark);
+  color: var(--text-on-dark);
 }
 
 .cta__buttons {
   display: flex;
   align-items: flex-start;
   gap: var(--space-16);
-}
-
-.cta-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px var(--space-24);
-  box-sizing: border-box;
-  font-family: "DM Sans", sans-serif;
-  font-weight: 500;
-  font-size: 14px;
-  font-variation-settings: "opsz" 14;
-  line-height: 22px;
-  text-decoration: none;
-  white-space: nowrap;
-  border-radius: var(--radius-md);
-  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-}
-
-.cta-btn:focus-visible {
-  outline: 2px solid var(--accent-highlight);
-  outline-offset: 2px;
-}
-
-.cta-btn--primary {
-  color: var(--ink-primary);
-  background: var(--accent-highlight);
-}
-
-.cta-btn--primary:hover {
-  opacity: 0.9;
-}
-
-.cta-btn--secondary {
-  color: var(--ink-on-dark);
-  background: transparent;
-  border: 1px solid var(--ink-on-dark);
-}
-
-.cta-btn--secondary:hover {
-  color: var(--ink-primary);
-  background: var(--ink-on-dark);
 }
 
 .cta__score {
@@ -158,7 +104,7 @@
   line-height: 16px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: var(--ink-on-dark);
+  color: var(--text-on-dark);
 }
 
 .cta__score-value {
@@ -168,7 +114,7 @@
   font-variation-settings: "opsz" 14, "wdth" 100;
   line-height: 120px;
   letter-spacing: -4px;
-  color: var(--accent-highlight);
+  color: var(--accent-yellow);
 }
 
 .cta__stamp-wrap {
@@ -190,9 +136,9 @@
   line-height: 16px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: var(--ink-on-dark);
+  color: var(--text-on-dark);
   white-space: nowrap;
-  border: 2px solid var(--ink-on-dark);
+  border: 2px solid var(--text-on-dark);
   border-radius: 6px;
   transform: rotate(6deg);
 }
@@ -203,7 +149,7 @@
   font-size: 14px;
   font-variation-settings: "opsz" 14;
   line-height: 22px;
-  color: var(--accent-highlight);
+  color: var(--accent-yellow);
 }
 
 @media (max-width: 1100px) {
