@@ -1,19 +1,17 @@
 package com.example.backend.security;
 
-import java.nio.charset.StandardCharsets;
-import java.time.Instant;
-
-import javax.crypto.SecretKey;
-
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
-
 import com.example.backend.entity.User;
-
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.Date;
 
 @Service
 public class JwtService {
@@ -32,8 +30,8 @@ public class JwtService {
         return Jwts.builder()
                 .subject(user.getEmail())
                 .claim("userId", user.getId())
-                .claim(Claims.ISSUED_AT, now.getEpochSecond())
-                .claim(Claims.EXPIRATION, now.plusMillis(expirationMs).getEpochSecond())
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(now.plusMillis(expirationMs)))
                 .signWith(key)
                 .compact();
     }
@@ -46,7 +44,7 @@ public class JwtService {
         try {
             parse(token);
             return true;
-        } catch (JwtException | IllegalArgumentException _) {
+        } catch (JwtException | IllegalArgumentException e) {
             return false;
         }
     }

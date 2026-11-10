@@ -5,6 +5,7 @@ import com.example.backend.dto.LoginRequest;
 import com.example.backend.dto.RegisterRequest;
 import com.example.backend.dto.UserResponse;
 import com.example.backend.entity.User;
+import com.example.backend.exception.ApiException;
 import com.example.backend.repository.UserRepository;
 import com.example.backend.security.JwtService;
 import jakarta.validation.Valid;
@@ -18,50 +19,45 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private final UserRepository repository;
+    private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
-    public AuthController(UserRepository repository,
-                          PasswordEncoder passwordEncoder,
-                          JwtService jwtService) {
-        this.repository = repository;
+    public AuthController(UserRepository users, PasswordEncoder passwordEncoder, JwtService jwtService) {
+        this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Object> register(@Valid @RequestBody RegisterRequest req) {
-        if (repository.existsByEmail(req.email())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).<Object>body("Email already in use");
+    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest req) {
+        if (users.existsByEmail(req.email())) {
+            throw ApiException.conflict("Email already in use");
         }
         User user = new User();
         user.setFirstName(req.firstName());
         user.setLastName(req.lastName());
         user.setEmail(req.email());
         user.setPassword(passwordEncoder.encode(req.password()));
-        User saved = repository.save(user);
+        User saved = users.save(user);
 
-        String token = jwtService.generateToken(saved);
         return ResponseEntity.status(HttpStatus.CREATED)
-            .<Object>body(new AuthResponse(token, UserResponse.from(saved)));
+                .body(new AuthResponse(jwtService.generateToken(saved), UserResponse.from(saved)));
     }
 
     @PostMapping("/login")
-        public ResponseEntity<Object> login(@Valid @RequestBody LoginRequest req) {
-        return repository.findByEmail(req.email())
+    public AuthResponse login(@Valid @RequestBody LoginRequest req) {
+        User user = users.findByEmail(req.email())
                 .filter(u -> passwordEncoder.matches(req.password(), u.getPassword()))
-            .<ResponseEntity<Object>>map(u -> ResponseEntity.<Object>ok(
-                        new AuthResponse(jwtService.generateToken(u), UserResponse.from(u))))
-                .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .<Object>body("Invalid email or password"));
+                .orElseThrow(() -> ApiException.unauthorized("Invalid email or password"));
+        return new AuthResponse(jwtService.generateToken(user), UserResponse.from(user));
     }
 
-    // Protected: returns the currently logged-in user
+    /** The logged-in user's profile. */
     @GetMapping("/me")
-    public ResponseEntity<Object> me(Authentication authentication) {
-        return repository.findByEmail(authentication.getName())
-                .<ResponseEntity<Object>>map(u -> ResponseEntity.<Object>ok(UserResponse.from(u)))
-                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+    public UserResponse me(Authentication authentication) {
+        return users.findByEmail(authentication.getName())
+                .map(UserResponse::from)
+                .orElseThrow(() -> ApiException.notFound("User not found"));
     }
 }
