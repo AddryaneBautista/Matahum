@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { api } from "../../../../lib/api";
 import { ROUTES } from "../../../../lib/constants";
 import "./Login.css";
 import logoMark from "../../assets/favicon.svg";
@@ -7,8 +8,24 @@ import highlight from "../../assets/highlight.svg";
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    const { email, password } = e.target.elements;
+    try {
+      const { token } = await api("/api/auth/login", {
+        method: "POST",
+        body: { email: email.value, password: password.value },
+      });
+      localStorage.setItem("token", token);
+      navigate(ROUTES.CLASSES);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   return (
     <main className="login-page">
@@ -57,6 +74,7 @@ export default function Login() {
         </div>
 
         <button type="submit" className="login-submit">Sign in</button>
+        {error && <p role="alert" className="login-error">{error}</p>}
 
         <p className="login-signup">
           <span className="login-signup-prompt">Don't have an account?</span>

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { api } from "../../../../lib/api";
 import { ROUTES } from "../../../../lib/constants";
 import "./Register.css";
 import logoMark from "../../assets/favicon.svg";
@@ -8,8 +9,31 @@ import highlight from "../../assets/highlight.svg";
 export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    const { fullName, email, password, confirmPassword } = e.target.elements;
+    if (password.value !== confirmPassword.value) return setError("Passwords do not match");
+    const [firstName, ...rest] = fullName.value.trim().split(/\s+/);
+    try {
+      const { token } = await api("/api/auth/register", {
+        method: "POST",
+        body: {
+          firstName,
+          lastName: rest.join(" ") || "-",
+          email: email.value,
+          password: password.value,
+        },
+      });
+      localStorage.setItem("token", token);
+      navigate(ROUTES.CLASSES);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   return (
     <main className="register-page">
@@ -53,7 +77,7 @@ export default function Register() {
               type={showPassword ? "text" : "password"}
               autoComplete="new-password"
               placeholder="Create a password"
-              required
+              minLength={8}
             />
             <button
               type="button"
@@ -86,6 +110,7 @@ export default function Register() {
         </div>
 
         <button type="submit" className="register-submit">Create account</button>
+        {error && <p role="alert" className="register-error">{error}</p>}
 
         <p className="register-signin">
           <span className="register-signin-prompt">Already have an account?</span>

@@ -2,6 +2,10 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { ROUTES } from "../lib/constants";
 import { LandingPage } from "../features/landing";
 import { Login, Register } from "../features/auth";
+import { Classes } from "../features/Classes";
+import { getToken } from "../lib/api";
+
+const Protected = ({ children }) => (getToken() ? children : <Navigate to={ROUTES.LOGIN} replace />);
 
 export default function AppRoutes() {
   return (
@@ -9,6 +13,7 @@ export default function AppRoutes() {
       <Route path={ROUTES.HOME} element={<LandingPage />} />
       <Route path={ROUTES.LOGIN} element={<Login />} />
       <Route path={ROUTES.REGISTER} element={<Register />} />
+      <Route path={ROUTES.CLASSES} element={<Protected><Classes /></Protected>} />
       <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
     </Routes>
   );
