@@ -99,7 +99,11 @@ export default function Classes({ onAddClass }) {
                   <span className="classes-card-number">{item.students}</span>
                   <span className="classes-card-label">students</span>
                 </p>
-                <button className="classes-card-open">
+                <button
+                  className="classes-card-open"
+                  aria-label={`Open ${item.name}`}
+                  onClick={() => navigate(`${ROUTES.CLASSES}/${item.id}`)}
+                >
                   <img src={arrowRight} alt="" />
                 </button>
               </div>
