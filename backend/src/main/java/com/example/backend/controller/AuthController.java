@@ -6,6 +6,7 @@ import com.example.backend.dto.RegisterRequest;
 import com.example.backend.dto.UserResponse;
 import com.example.backend.entity.User;
 import com.example.backend.exception.ApiException;
+import com.example.backend.repository.ClassroomRepository;
 import com.example.backend.repository.UserRepository;
 import com.example.backend.security.JwtService;
 import jakarta.validation.Valid;
@@ -13,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -20,11 +22,13 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final UserRepository users;
+    private final ClassroomRepository classrooms;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
-    public AuthController(UserRepository users, PasswordEncoder passwordEncoder, JwtService jwtService) {
+    public AuthController(UserRepository users, ClassroomRepository classrooms, PasswordEncoder passwordEncoder, JwtService jwtService) {
         this.users = users;
+        this.classrooms = classrooms;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
     }
@@ -59,5 +63,15 @@ public class AuthController {
         return users.findByEmail(authentication.getName())
                 .map(UserResponse::from)
                 .orElseThrow(() -> ApiException.notFound("User not found"));
+    }
+
+    @DeleteMapping("/me")
+    @Transactional
+    public ResponseEntity<Void> deleteMe(Authentication authentication) {
+        User user = users.findByEmail(authentication.getName())
+                .orElseThrow(() -> ApiException.notFound("User not found"));
+        classrooms.deleteAll(classrooms.findByTeacherId(user.getId()));
+        users.delete(user);
+        return ResponseEntity.noContent().build();
     }
 }
