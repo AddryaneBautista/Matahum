@@ -1,61 +1,67 @@
 package com.example.backend.service;
 
-import com.example.backend.entity.Assessment;
-import com.example.backend.entity.Classroom;
-import com.example.backend.entity.User;
-import com.example.backend.exception.ApiException;
-import com.example.backend.repository.AssessmentRepository;
-import com.example.backend.repository.ClassroomRepository;
-import com.example.backend.repository.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
-/** Answers "who is calling?" and "do they own this?" for all controllers. */
+import com.example.backend.entity.Assessment;
+import com.example.backend.entity.SchoolClass;
+import com.example.backend.entity.Teacher;
+import com.example.backend.exception.ApiException;
+import com.example.backend.repository.AssessmentRepository;
+import com.example.backend.repository.SchoolClassRepository;
+import com.example.backend.repository.TeacherRepository;
+
 @Service
 public class AccessService {
 
-    private final UserRepository users;
-    private final ClassroomRepository classrooms;
+    private final TeacherRepository teachers;
+    private final SchoolClassRepository classes;
     private final AssessmentRepository assessments;
 
-    public AccessService(UserRepository users, ClassroomRepository classrooms,
-                         AssessmentRepository assessments) {
-        this.users = users;
-        this.classrooms = classrooms;
+    public AccessService(
+            TeacherRepository teachers,
+            SchoolClassRepository classes,
+            AssessmentRepository assessments
+    ) {
+        this.teachers = teachers;
+        this.classes = classes;
         this.assessments = assessments;
     }
 
-    public User currentUser(Authentication auth) {
-        return users.findByEmail(auth.getName())
-                .orElseThrow(() -> ApiException.unauthorized("User no longer exists"));
+    public Teacher currentTeacher(Authentication auth) {
+        if (auth == null || auth.getName() == null) {
+            throw ApiException.unauthorized("Authentication required");
+        }
+        return teachers.findByEmail(auth.getName())
+                .orElseThrow(() -> ApiException.unauthorized("Teacher account no longer exists"));
     }
 
-    public Classroom findClassroom(Long id) {
-        return classrooms.findById(id).orElseThrow(() -> ApiException.notFound("Classroom not found"));
+    public SchoolClass findClass(Long id) {
+        return classes.findById(id)
+                .orElseThrow(() -> ApiException.notFound("Class not found"));
     }
 
-    public void requireOwner(Classroom classroom, User user) {
-        if (!classroom.getTeacher().getId().equals(user.getId())) {
-            throw ApiException.forbidden("You do not own this classroom");
+    public void requireOwner(SchoolClass schoolClass, Teacher teacher) {
+        if (!schoolClass.getTeacher().getId().equals(teacher.getId())) {
+            throw ApiException.forbidden("You do not own this class");
         }
     }
 
-    /** The classroom, only if the logged-in user owns it. */
-    public Classroom ownedClassroom(Long id, Authentication auth) {
-        User user = currentUser(auth);
-        Classroom c = findClassroom(id);
-        requireOwner(c, user);
+    public SchoolClass ownedClass(Long id, Authentication auth) {
+        var t = currentTeacher(auth);
+        var c = findClass(id);
+        requireOwner(c, t);
         return c;
     }
 
     public Assessment findAssessment(Long id) {
-        return assessments.findById(id).orElseThrow(() -> ApiException.notFound("Assessment not found"));
+        return assessments.findById(id)
+                .orElseThrow(() -> ApiException.notFound("Assessment not found"));
     }
 
-    /** The assessment, only if the logged-in user owns its classroom. */
     public Assessment ownedAssessment(Long id, Authentication auth) {
-        Assessment a = findAssessment(id);
-        requireOwner(a.getClassroom(), currentUser(auth));
+        var a = findAssessment(id);
+        requireOwner(a.getSchoolClass(), currentTeacher(auth));
         return a;
     }
 }

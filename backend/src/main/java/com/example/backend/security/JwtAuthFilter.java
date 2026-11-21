@@ -1,16 +1,17 @@
 package com.example.backend.security;
 
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.List;
+
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import java.io.IOException;
-import java.util.List;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 public class JwtAuthFilter extends OncePerRequestFilter {
 
@@ -30,9 +31,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         if (header != null && header.startsWith("Bearer ")) {
             String token = header.substring(7);
             if (jwtService.isValid(token)) {
-                // Every logged-in user is a teacher for now, so no roles are needed
+                var role = jwtService.extractRole(token);
                 var auth = new UsernamePasswordAuthenticationToken(
-                        jwtService.extractEmail(token), null, List.of());
+                        jwtService.extractEmail(token), null, List.of(() -> "ROLE_" + role));
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }
         }

@@ -1,77 +1,89 @@
 package com.example.backend.controller;
 
-import com.example.backend.dto.AuthResponse;
-import com.example.backend.dto.LoginRequest;
-import com.example.backend.dto.RegisterRequest;
-import com.example.backend.dto.UserResponse;
-import com.example.backend.entity.User;
-import com.example.backend.exception.ApiException;
-import com.example.backend.repository.ClassroomRepository;
-import com.example.backend.repository.UserRepository;
-import com.example.backend.security.JwtService;
-import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.backend.dto.AuthResponse;
+import com.example.backend.dto.LoginRequest;
+import com.example.backend.dto.RegisterRequest;
+import com.example.backend.dto.UserResponse;
+import com.example.backend.entity.Teacher;
+import com.example.backend.exception.ApiException;
+import com.example.backend.repository.TeacherRepository;
+import com.example.backend.security.JwtService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private final UserRepository users;
-    private final ClassroomRepository classrooms;
-    private final PasswordEncoder passwordEncoder;
-    private final JwtService jwtService;
+    private final TeacherRepository teachers;
+    private final PasswordEncoder passwords;
+    private final JwtService jwt;
 
-    public AuthController(UserRepository users, ClassroomRepository classrooms, PasswordEncoder passwordEncoder, JwtService jwtService) {
-        this.users = users;
-        this.classrooms = classrooms;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtService = jwtService;
+    public AuthController(TeacherRepository teachers, PasswordEncoder passwords, JwtService jwt) {
+        this.teachers = teachers;
+        this.passwords = passwords;
+        this.jwt = jwt;
     }
 
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest req) {
-        if (users.existsByEmail(req.email())) {
+        if (teachers.existsByEmail(req.email())) {
             throw ApiException.conflict("Email already in use");
         }
-        User user = new User();
-        user.setFirstName(req.firstName());
-        user.setLastName(req.lastName());
-        user.setEmail(req.email());
-        user.setPassword(passwordEncoder.encode(req.password()));
-        User saved = users.save(user);
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new AuthResponse(jwtService.generateToken(saved), UserResponse.from(saved)));
+        Teacher t = new Teacher();
+        t.setFirstName(req.firstName());
+        t.setMiddleName(req.middleName());
+        t.setLastName(req.lastName());
+        t.setEmail(req.email());
+        t.setPasswordHash(passwords.encode(req.password()));
+        t = teachers.save(t);
+        return ResponseEntity.status(HttpStatus.CREATED).body(new AuthResponse(jwt.generateToken(t), response(t)));
     }
 
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest req) {
-        User user = users.findByEmail(req.email())
-                .filter(u -> passwordEncoder.matches(req.password(), u.getPassword()))
+        Teacher t = teachers.findByEmail(req.email())
+                .filter(x -> passwords.matches(req.password(), x.getPasswordHash()))
                 .orElseThrow(() -> ApiException.unauthorized("Invalid email or password"));
-        return new AuthResponse(jwtService.generateToken(user), UserResponse.from(user));
+        return new AuthResponse(jwt.generateToken(t), response(t));
     }
 
-    /** The logged-in user's profile. */
     @GetMapping("/me")
-    public UserResponse me(Authentication authentication) {
-        return users.findByEmail(authentication.getName())
-                .map(UserResponse::from)
-                .orElseThrow(() -> ApiException.notFound("User not found"));
+    public UserResponse me(Authentication auth) {
+        return teachers.findByEmail(auth.getName())
+                .map(this::response)
+                .orElseThrow(() -> ApiException.notFound("Teacher not found"));
     }
 
     @DeleteMapping("/me")
     @Transactional
-    public ResponseEntity<Void> deleteMe(Authentication authentication) {
-        User user = users.findByEmail(authentication.getName())
-                .orElseThrow(() -> ApiException.notFound("User not found"));
-        classrooms.deleteAll(classrooms.findByTeacherId(user.getId()));
-        users.delete(user);
+    public ResponseEntity<Void> deleteMe(Authentication auth) {
+        Teacher t = teachers.findByEmail(auth.getName())
+                .orElseThrow(() -> ApiException.notFound("Teacher not found"));
+        teachers.delete(t);
         return ResponseEntity.noContent().build();
+    }
+
+    private UserResponse response(Teacher t) {
+        return new UserResponse(
+                t.getId(),
+                t.getFirstName(),
+                t.getMiddleName(),
+                t.getLastName(),
+                t.getEmail(),
+                "TEACHER"
+        );
     }
 }

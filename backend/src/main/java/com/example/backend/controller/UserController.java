@@ -10,10 +10,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.backend.dto.UserResponse;
-import com.example.backend.entity.User;
+import com.example.backend.entity.Teacher;
 import com.example.backend.exception.ApiException;
-import com.example.backend.repository.ClassroomRepository;
-import com.example.backend.repository.UserRepository;
+import com.example.backend.repository.TeacherRepository;
 import com.example.backend.service.AccessService;
 
 @RestController
@@ -21,39 +20,43 @@ import com.example.backend.service.AccessService;
 @Transactional
 public class UserController {
 
-    private final UserRepository users;
-    private final ClassroomRepository classrooms;
+    private final TeacherRepository teachers;
     private final AccessService access;
 
-    public UserController(UserRepository users, ClassroomRepository classrooms, AccessService access) {
-        this.users = users;
-        this.classrooms = classrooms;
+    public UserController(TeacherRepository teachers, AccessService access) {
+        this.teachers = teachers;
         this.access = access;
     }
 
-    /** View a user. Only your own ID is allowed. */
     @GetMapping("/{id}")
     public UserResponse getOne(@PathVariable Long id, Authentication auth) {
-        User current = access.currentUser(auth);
-        requireSelf(id, current);
-        return UserResponse.from(current);
+        Teacher t = access.currentTeacher(auth);
+        requireSelf(id, t);
+        return response(t);
     }
 
-    /** Delete a user and everything they own. Only your own ID is allowed. */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id, Authentication auth) {
-        User current = access.currentUser(auth);
-        requireSelf(id, current);
-        // Classrooms point to the user, so delete them first.
-        // This also removes their materials, assessments and questions.
-        classrooms.deleteAll(classrooms.findByTeacherId(current.getId()));
-        users.delete(current);
+        Teacher t = access.currentTeacher(auth);
+        requireSelf(id, t);
+        teachers.delete(t);
         return ResponseEntity.noContent().build();
     }
 
-    private void requireSelf(Long id, User current) {
-        if (!current.getId().equals(id)) {
+    private void requireSelf(Long id, Teacher t) {
+        if (!t.getId().equals(id)) {
             throw ApiException.forbidden("You can only manage your own account");
         }
+    }
+
+    private UserResponse response(Teacher t) {
+        return new UserResponse(
+                t.getId(),
+                t.getFirstName(),
+                t.getMiddleName(),
+                t.getLastName(),
+                t.getEmail(),
+                "TEACHER"
+        );
     }
 }

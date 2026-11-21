@@ -1,6 +1,4 @@
 package com.example.backend.dto;
-
 import jakarta.validation.constraints.NotBlank;
-
-public record AssessmentRequest(@NotBlank String title, String description, java.time.LocalDateTime dueDate) {
-}
+import jakarta.validation.constraints.Size;
+public record AssessmentRequest(@NotBlank @Size(max=255) String title,@Size(max=65535) String description) { }
