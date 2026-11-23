@@ -1,0 +1,60 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  font-family: var(--font-body);
+}
+
+.field-label {
+  font-size: var(--body-m-size);
+  font-weight: var(--weight-medium);
+  line-height: 1.6;
+  color: var(--text-on-light);
+}
+
+.field-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 48px;
+  padding-inline: var(--space-16);
+  background: var(--bg-card);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.field-control:focus-within {
+  border-color: var(--text-on-light);
+  box-shadow: 0 0 0 3px rgb(20 33 61 / 12%);
+}
+
+.field-input {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0;
+  font-size: max(16px, 1rem);
+  line-height: 1.5;
+  color: var(--text-on-light);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.field-input::placeholder {
+  color: var(--text-on-light-muted);
+}
+
+.field-toggle {
+  flex-shrink: 0;
+  min-height: var(--tap-target);
+  padding: 0;
+  font-size: var(--body-m-size);
+  font-weight: var(--weight-medium);
+  color: var(--text-on-light);
+  background: none;
+}

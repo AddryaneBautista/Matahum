@@ -1,0 +1,29 @@
+.otp-form-digits {
+  display: flex;
+  gap: clamp(var(--space-4), 2vw, 10px);
+  width: 100%;
+}
+
+.otp-form-digit {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  height: clamp(44px, 12vw, 56px);
+  padding: 0;
+  font-size: clamp(1.125rem, 1.5vw + 1rem, 1.5rem);
+  font-weight: var(--weight-medium);
+  text-align: center;
+  color: var(--text-on-light);
+  background: var(--bg-card);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  outline: 0;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.otp-form-digit:focus {
+  border-color: var(--text-on-light);
+  box-shadow: 0 0 0 3px rgb(20 33 61 / 12%);
+}

@@ -1,2 +1,1 @@
-export { default as Login } from "./pages/Login/Login";
-export { default as Register } from "./pages/Register/Register";
+export { default as Auth } from "./pages/Auth/Auth";

@@ -1,0 +1,31 @@
+import AuthCard from "../AuthCard/AuthCard";
+import "./OtpForm.css";
+
+const DIGIT_COUNT = 6;
+
+export default function OtpForm() {
+  const handleSubmit = (e) => e.preventDefault();
+
+  return (
+    <AuthCard
+      title="Enter code"
+      description="We sent a 6-digit code to name@school.edu. Enter it below to verify your email."
+      submitLabel="Verify"
+      footerPrompt="Didn’t get a code?"
+      footerLabel="Resend code"
+      onSubmit={handleSubmit}
+    >
+      <div className="otp-form-digits">
+        {Array.from({ length: DIGIT_COUNT }, (_, index) => (
+          <input
+            key={index}
+            className="otp-form-digit"
+            inputMode="numeric"
+            maxLength={1}
+            autoComplete={index === 0 ? "one-time-code" : "off"}
+          />
+        ))}
+      </div>
+    </AuthCard>
+  );
+}
