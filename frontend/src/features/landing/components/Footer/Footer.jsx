@@ -1,50 +1,50 @@
 import { ROUTES } from "../../../../lib/constants";
-import logoMark from "../../assets/favicon.svg";
+import logo from "../../../../assets/logo.svg";
 import "./Footer.css";
 
 const LINK_COLUMNS = [
   {
     heading: "Product",
     links: [
-      { label: "Features", href: "#features" },
-      { label: "How it works", href: "#how-it-works" },
-      { label: "For teachers", href: "#for-teachers" },
+      { label: "Features", href: "" },
+      { label: "How it works", href: "" },
+      { label: "For teachers", href: "" },
     ],
   },
   {
     heading: "Project",
     links: [
-      { label: "About", href: "#about" },
-      { label: "Contact", href: "#contact" },
+      { label: "About", href: "" },
+      { label: "Contact", href: "" },
     ],
   },
   {
     heading: "Access",
-    links: [{ label: "Teacher sign in", href: ROUTES.LOGIN }],
+    links: [{ label: "Sign in", href: ROUTES.LOGIN }],
   },
 ];
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="footer__top">
-        <div className="footer__brand">
-          <a href="#home" className="footer__logo">
-            <img src={logoMark} alt="" className="footer__logo-mark" />
-            <span className="footer__logo-text">Matahum</span>
+      <div className="footer-top">
+        <div className="footer-top-brand">
+          <a href="#home" className="footer-top-brand-logo">
+            <img src={logo} alt="" className="footer-top-brand-logo-mark" />
+            <span className="footer-top-brand-logo-text">Matahum</span>
           </a>
-          <p className="footer__tagline">
+          <p className="footer-top-brand-tagline">
             An AI-assisted literacy assistant that helps teachers find reading
             comprehension gaps early.
           </p>
         </div>
 
-        <nav className="footer__links">
+        <nav className="footer-top-links">
           {LINK_COLUMNS.map((col) => (
-            <div key={col.heading} className="footer__column">
-              <p className="footer__heading">{col.heading}</p>
+            <div key={col.heading} className="footer-top-links-column">
+              <p className="footer-top-links-column-heading">{col.heading}</p>
               {col.links.map((link) => (
-                <a key={link.label} href={link.href} className="footer__link">
+                <a key={link.label} href={link.href} className="footer-top-links-column-link">
                   {link.label}
                 </a>
               ))}
@@ -53,8 +53,8 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="footer__bottom">
-        <p>Built for teachers. You review and verify every score.</p>
+      <div className="footer-bottom">
+        <p>Built for teachers. We check and you review and verify every score. Intervene when needed.</p>
         <p>© 2026 Matahum · Team ProCrammers</p>
       </div>
     </footer>

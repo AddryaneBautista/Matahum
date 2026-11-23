@@ -1,11 +1,10 @@
-import iconClasses from "../../assets/icon-book.svg";
-import iconUpload from "../../assets/icon-arrowup.svg";
-import iconReports from "../../assets/icon-file.svg";
-import iconScore from "../../assets/icon-check.svg";
-import iconGaps from "../../assets/icon-statistics.svg";
-import iconAssessments from "../../assets/icon-printer.svg";
-import dotPattern from "../../assets/dot-grid.svg";
-
+import iconAnswers from "../../../../assets/icons/answers.svg";
+import iconAssessments from "../../../../assets/icons/assessments.svg";
+import iconClasses from "../../../../assets/icons/classes.svg";
+import iconGaps from "../../../../assets/icons/gaps.svg";
+import iconMaterials from "../../../../assets/icons/materials.svg";
+import iconScore from "../../../../assets/icons/score.svg";
+import dot from "../../../../assets/dot.svg";
 import "./Features.css";
 
 const FEATURES = [
@@ -13,83 +12,76 @@ const FEATURES = [
     id: "classes",
     tint: "butter",
     icon: iconClasses,
-    iconClass: "feature-card__icon--18",
-    title: "Organize every class",
-    text: "Manage classes and student lists in one place, with each student’s uploads and scores a click away.",
-    chip: "Class view",
-  },
-  {
-    id: "upload",
-    tint: "blue",
-    icon: iconUpload,
-    iconClass: "feature-card__icon--16",
-    title: "Upload answer sheets",
-    text: "Upload completed activities, quizzes, or worksheets straight from each student’s row in the class list.",
-    chip: "Teacher upload",
-  },
-  {
-    id: "materials",
-    tint: "blush",
-    icon: iconReports,
-    iconClass: "feature-card__icon--18",
-    title: "Link every material",
-    text: "Store references, questions, and answer keys, each linked to the right student answers so checks stay accurate.",
-    chip: "Linked uploads",
-  },
-  {
-    id: "score",
-    tint: "blush",
-    icon: iconScore,
-    iconClass: "feature-card__icon--18",
-    title: "Score and verify",
-    text: "AI-assisted checking drafts a score against your key. You review, adjust, and verify every result before it counts.",
-    chip: "You stay in control",
-  },
-  {
-    id: "gaps",
-    tint: "butter",
-    icon: iconGaps,
-    iconClass: "feature-card__icon--gaps",
-    title: "Spot gaps and act",
-    text: "See recurring mistakes and the comprehension skills each student needs, with suggested interventions to try next.",
-    chip: "Early insight",
+    iconClass: "feature-card-icon-16",
+    title: "Keep every class organized",
+    text: "Create classes, manage students, and keep your classroom records organized in one place.",
   },
   {
     id: "assessments",
     tint: "blue",
     icon: iconAssessments,
-    iconClass: "feature-card__icon--18",
-    title: "Formative and summative",
-    text: "Run quick checks or full assessments with the same workflow, and compare results across activities.",
-    chip: "Flexible assessments",
+    iconClass: "feature-card-icon-16",
+    title: "Create class assessments",
+    text: "Create assessments for each class to measure student understanding and track learning progress.",
+  },
+  {
+    id: "materials",
+    tint: "blush",
+    icon: iconMaterials,
+    iconClass: "feature-card-icon-16",
+    title: "Attach assessment materials",
+    text: "Upload reference materials, questions, and answer keys to provide everything needed for accurate assessment.",
+  },
+  {
+    id: "answers",
+    tint: "blue",
+    icon: iconAnswers,
+    iconClass: "feature-card-icon-16",
+    title: "Upload student answer sheets",
+    text: "Upload each student's completed worksheets, quizzes, or assessment sheets for AI-assisted checking.",
+  },
+  {
+    id: "score",
+    tint: "blush",
+    icon: iconScore,
+    iconClass: "feature-card-icon-16",
+    title: "Review and verify every score",
+    text: "Let AI check student answers against your answer key. Review suggested scores, make adjustments, and approve results with confidence.",
+  },
+  {
+    id: "gaps",
+    tint: "butter",
+    icon: iconGaps,
+    iconClass: "feature-card-icon-16",
+    title: "Turn learning gaps into action",
+    text: "Identify recurring mistakes, uncover individual comprehension gaps, and discover targeted interventions to support student growth.",
   },
 ];
 
 export default function Features() {
   return (
-    <section className="features" id="features">
-      <header className="features__header">
-        <p className="features__eyebrow">Features</p>
-        <h2 className="features__title">
+    <section className="features">
+      <header className="features-header">
+        <p className="features-header-eyebrow">Features</p>
+        <h2 className="features-header-title">
           <span>Built to help you</span>
-          <span className="features__title-highlight">
-            <span className="features__highlight-bg" />
-            <span className="features__highlight-text">catch the gap</span>
+          <span className="features-header-title-highlight">
+            <span className="features-header-title-highlight-bg" />
+            <span className="features-header-title-highlight-text">catch the gap</span>
           </span>
           <span>early.</span>
         </h2>
       </header>
 
-      <div className="features__grid">
+      <div className="features-grid">
         {FEATURES.map((f) => (
-          <article key={f.id} className={`feature-card feature-card--${f.tint}`}>
-            <span className={`feature-card__icon ${f.iconClass}`}>
+          <article key={f.id} className={`features-grid-card features-grid-card-${f.tint}`}>
+            <span className={`features-grid-card-icon ${f.iconClass}`}>
               <img src={f.icon} alt="" />
             </span>
-            <h3 className="feature-card__title">{f.title}</h3>
-            <p className="feature-card__text">{f.text}</p>
-            <span className="feature-card__chip">{f.chip}</span>
-            <img src={dotPattern} alt="" className="feature-card__dots" />
+            <h3 className="features-grid-card-title">{f.title}</h3>
+            <p className="features-grid-card-text">{f.text}</p>
+            <img src={dot} alt="" className="features-grid-card-dots" />
           </article>
         ))}
       </div>
