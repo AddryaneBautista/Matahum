@@ -53,7 +53,7 @@ public class AssessmentController {
     public List<AssessmentResponse> list(@PathVariable Long classId, Authentication auth) {
         access.ownedClass(classId, auth);
         return assessments.findBySchoolClassIdOrderByIdDesc(classId).stream()
-                .map(AssessmentResponse.from)
+                .map(AssessmentResponse::from)
                 .toList();
     }
 
