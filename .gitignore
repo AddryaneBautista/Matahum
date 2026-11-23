@@ -1,0 +1,14 @@
+# Postman application and agent data directories
+.postman/
+.postman-agent/
+
+# Postman local scratchpad or temporary files
+*postman_dump.json
+*.postman_dump
+
+# Postman environment and global files (often contain API keys, tokens, or sensitive variables)
+*.postman_environment.json
+*.postman_globals.json
+
+# If you export collections but want to keep them local / ignore backups
+# *.postman_collection.json
