@@ -1,10 +1,13 @@
-import { NavLink, Link, Outlet, useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useNavigate, useParams } from "react-router-dom";
 import { api } from "../../../../lib/api";
 import { ROUTES } from "../../../../lib/constants";
-import logoMark from "../../assets/favicon.svg";
-import highlight from "../../assets/highlight.svg";
+import TopBar from "../../../../components/TopBar/TopBar";
+import highlight from "../../../../assets/highlight.svg";
 import "./ClassDashboard.css";
+
+const tabClass = ({ isActive }) =>
+  `class-dashboard-tabs-tab${isActive ? " class-dashboard-tabs-tab-active" : ""}`;
 
 export default function ClassDashboard() {
   const { classId } = useParams();
@@ -12,34 +15,32 @@ export default function ClassDashboard() {
   const [classroom, setClassroom] = useState(null);
 
   useEffect(() => {
-    api(`/api/classrooms/${classId}`).then(setClassroom).catch(() => navigate(ROUTES.CLASSES, { replace: true }));
+    api(`/api/classrooms/${classId}`)
+      .then(setClassroom)
+      .catch(() => navigate(ROUTES.CLASSES, { replace: true }));
   }, [classId, navigate]);
 
   return (
-    <div className="page">
-      <header className="top-bar">
-        <div className="logo">
-          <img className="logo__mark" src={logoMark} alt="" />
-          <span className="logo__text">Matahum</span>
-        </div>
-      </header>
-
-      <main className="content">
-        <div className="page-header">
-          <Link className="back-link" to={ROUTES.CLASSES}>← All classes</Link>
-          <p className="eyebrow">Class dashboard · {classroom?.subject}</p>
-          <h1 className="title">
-            <img className="title__highlight" src={highlight} alt="" />
-            <span className="title__text">{classroom?.name}</span>
+    <div className="class-dashboard">
+      <TopBar />
+      <main className="class-dashboard-content">
+        <div className="class-dashboard-header">
+          <Link className="class-dashboard-header-back" to={ROUTES.CLASSES}>← All classes</Link>
+          <p className="class-dashboard-header-eyebrow">
+            Class dashboard{classroom ? ` · ${classroom.subject}` : ""}
+          </p>
+          <h1 className="class-dashboard-header-title">
+            <img className="class-dashboard-header-title-highlight" src={highlight} alt="" />
+            <span className="class-dashboard-header-title-text">{classroom?.name}</span>
           </h1>
         </div>
 
-        <nav className="tabs">
-          <NavLink end to="" className={({ isActive }) => (isActive ? "tab tab--active" : "tab")}>Overview</NavLink>
-          <NavLink to="materials" className={({ isActive }) => (isActive ? "tab tab--active" : "tab")}>Class materials</NavLink>
+        <nav className="class-dashboard-tabs">
+          <NavLink className={tabClass} to="" end>Overview</NavLink>
+          <NavLink className={tabClass} to="materials">Uploads</NavLink>
         </nav>
 
-        <Outlet />
+        <Outlet context={{ classroom }} />
       </main>
     </div>
   );

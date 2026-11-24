@@ -1,0 +1,15 @@
+.icon-badge {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--tint-butter);
+  border-radius: var(--radius-pill);
+}
+
+.icon-badge img {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}

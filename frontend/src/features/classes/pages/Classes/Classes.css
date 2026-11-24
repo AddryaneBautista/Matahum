@@ -2,287 +2,74 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  font-family: var(--font-body);
+  min-height: 100dvh;
   color: var(--text-on-light);
   background: var(--bg-page);
+  font-family: var(--font-body);
 }
 
-.classes-page h1,
-.classes-page h2,
-.classes-page p {
-  margin: 0;
-}
-
-.classes-page button {
+:where(.classes-page button) {
   padding: 0;
-  font-family: inherit;
   color: inherit;
   background: none;
   border: 0;
+  font-family: inherit;
   cursor: pointer;
-}
-
-.classes-page img {
-  display: block;
-}
-
-.classes-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 72px;
-  padding: 0 var(--space-64);
-  box-sizing: border-box;
-  border-bottom: 1px solid var(--border-default);
-}
-
-.classes-logo {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-}
-
-.classes-logo-mark {
-  width: 33.55px;
-  height: 28px;
-}
-
-.classes-logo-text {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: var(--weight-extrabold);
-  letter-spacing: -0.6px;
-}
-
-.classes-teacher-menu {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-}
-
-.classes-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  font-size: 12px;
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.4px;
-  background: var(--tint-blush);
-  border-radius: var(--radius-pill);
-}
-
-.classes-teacher-name {
-  font-size: 14px;
-  font-weight: var(--weight-medium);
-  line-height: 22px;
-  white-space: nowrap;
-}
-
-.classes-chevron {
-  width: 20px;
-  height: 20px;
 }
 
 .classes-content {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 40px;
-  padding: var(--space-48) var(--space-64);
+  gap: var(--content-gap);
+  padding: var(--space-48) var(--layout-padding-x);
   box-sizing: border-box;
 }
 
-.classes-header {
+.classes-content-header {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
 }
 
-.classes-eyebrow {
-  font-size: 12px;
+.classes-content-header-eyebrow {
+  font-size: var(--label-size);
   font-weight: var(--weight-medium);
-  letter-spacing: 0.4px;
+  letter-spacing: var(--chip-ls);
 }
 
-.classes-title {
+.classes-content-header-title {
   position: relative;
   display: flex;
   width: fit-content;
 }
 
-.classes-title-highlight {
+.classes-content-header-title-highlight {
   position: absolute;
-  top: 22px;
-  left: -4px;
-  width: calc(100% + 8px);
-  height: 23px;
+  top: 55%;
+  left: calc(var(--space-4) * -1);
+  width: calc(100% + var(--space-8));
   max-width: none;
+  height: 55%;
 }
 
-.classes-title-text {
+.classes-content-header-title-text {
   position: relative;
   font-family: var(--font-display);
   font-size: var(--heading-l-size);
-  font-weight: var(--weight-bold);
+  font-weight: var(--heading-l-weight);
   line-height: var(--heading-l-lh);
   letter-spacing: var(--heading-l-ls);
-  white-space: nowrap;
+}
+
+.classes-content-status {
+  color: var(--text-on-light-muted);
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-lh);
 }
 
 .classes-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
   gap: var(--space-24);
-}
-
-.classes-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 176px;
-  padding: var(--space-24);
-  box-sizing: border-box;
-  border-radius: var(--radius-lg);
-}
-
-.classes-card-butter { background: var(--tint-butter); }
-.classes-card-blue { background: var(--tint-blue); }
-.classes-card-blush { background: var(--tint-blush); }
-.classes-card-sand { background: var(--tint-sand); }
-
-.classes-card-header,
-.classes-card-footer {
-  display: flex;
-  justify-content: space-between;
-}
-
-.classes-card-header { align-items: flex-start; }
-.classes-card-footer { align-items: flex-end; }
-
-.classes-card-titles {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.classes-card-name {
-  font-size: 18px;
-  font-weight: var(--weight-medium);
-  line-height: 28px;
-  white-space: nowrap;
-}
-
-.classes-card-subject,
-.classes-card-label {
-  font-size: 14px;
-  line-height: 22px;
-}
-
-.classes-card-dots {
-  width: 56px;
-  height: 32px;
-}
-
-.classes-card-count {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-8);
-}
-
-.classes-card-number {
-  font-family: var(--font-display);
-  font-size: var(--heading-l-size);
-  font-weight: var(--weight-bold);
-  line-height: var(--heading-l-lh);
-  letter-spacing: var(--heading-l-ls);
-}
-
-.classes-card-open {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: var(--bg-page);
-  border-radius: var(--radius-pill);
-}
-
-.classes-card-open img {
-  width: 20px;
-  height: 20px;
-}
-
-.classes-add {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-8);
-  height: 176px;
-  box-sizing: border-box;
-  background: var(--bg-page);
-  border: 1px dashed var(--text-on-light);
-  border-radius: var(--radius-lg);
-}
-
-.classes-add-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background: var(--text-on-light);
-  border-radius: var(--radius-pill);
-}
-
-.classes-add-icon img {
-  width: 20px;
-  height: 20px;
-}
-
-.classes-add-title {
-  font-size: 18px;
-  font-weight: var(--weight-medium);
-  line-height: 28px;
-}
-
-.classes-add-caption {
-  font-size: 14px;
-  line-height: 22px;
-}
-
-.classes-menu {
-  position: relative;
-}
-
-.classes-chevron-open {
-  transform: rotate(180deg);
-}
-
-.classes-dropdown {
-  position: absolute;
-  top: calc(100% + var(--space-8));
-  right: 0;
-  z-index: 10;
-  min-width: 160px;
-  padding: var(--space-4);
-  box-sizing: border-box;
-  background: var(--bg-card);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-}
-
-.classes-dropdown-item {
-  width: 100%;
-  padding: var(--space-8) var(--space-12);
-  font-size: 14px;
-  line-height: 22px;
-  text-align: left;
-  border-radius: var(--radius-sm);
-}
-
-.classes-dropdown-item:hover {
-  background: var(--tint-sand);
 }

@@ -1,16 +1,13 @@
+import axios from "axios";
+
 export const getToken = () => localStorage.getItem("token");
 
-export async function api(path, { method = "GET", body } = {}) {
+export async function api(path, {method = "GET", body} = {}) {
   const token = getToken();
-  const res = await fetch(path, {
-    method,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token && { Authorization: `Bearer ${token}` }),
-    },
-    body: body && JSON.stringify(body),
-  });
-  const data = res.status === 204 ? null : await res.json().catch(() => null);
-  if (!res.ok) throw new Error(data?.message || "Request failed");
-  return data;
+  try {
+    const {data} = await axios({url: path, method, data: body, headers: token ? { Authorization: `Bearer ${token}` } : {},});
+    return data || null;
+  } catch (err) {
+    throw new Error(err.response?.data?.message || "Request failed", {cause: err});
+  }
 }

@@ -1,0 +1,78 @@
+:where(.user-menu button) {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.user-menu {
+  position: relative;
+}
+
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--tap-target);
+}
+
+.user-menu-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-32);
+  height: var(--space-32);
+  background: var(--tint-blush);
+  border-radius: var(--radius-pill);
+  font-size: var(--label-size);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--chip-ls);
+}
+
+.user-menu-name {
+  font-size: var(--body-m-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--body-m-lh);
+  white-space: nowrap;
+}
+
+.user-menu-chevron {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  transition: transform var(--transition-fast);
+}
+
+.user-menu-chevron-open {
+  transform: rotate(180deg);
+}
+
+.user-menu-dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  right: 0;
+  z-index: var(--z-raised);
+  min-width: min(var(--measure-sm), calc(100vw - var(--layout-padding-x) * 2));
+  padding: var(--space-4);
+  box-sizing: border-box;
+  background: var(--bg-card);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-menu);
+}
+
+.user-menu-dropdown-item {
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-sm);
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-lh);
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.user-menu-dropdown-item:hover {
+  background: var(--tint-sand);
+}

@@ -1,0 +1,29 @@
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-height: 4.5rem;
+  padding-inline: var(--layout-padding-x);
+  box-sizing: border-box;
+  border-bottom: var(--border-width-sm) solid var(--border-default);
+}
+
+.top-bar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.top-bar-logo-mark {
+  width: var(--logo-width);
+  height: var(--logo-height);
+}
+
+.top-bar-logo-text {
+  font-family: var(--font-display);
+  font-size: var(--logo-text-size);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}

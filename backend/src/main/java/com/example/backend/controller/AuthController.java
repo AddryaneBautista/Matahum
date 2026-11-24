@@ -8,12 +8,14 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.backend.dto.AuthResponse;
 import com.example.backend.dto.LoginRequest;
+import com.example.backend.dto.ProfileRequest;
 import com.example.backend.dto.RegisterRequest;
 import com.example.backend.dto.UserResponse;
 import com.example.backend.entity.Teacher;
@@ -65,6 +67,23 @@ public class AuthController {
         return teachers.findByEmail(auth.getName())
                 .map(this::response)
                 .orElseThrow(() -> ApiException.notFound("Teacher not found"));
+    }
+
+    @PutMapping("/me")
+    @Transactional
+    public AuthResponse updateMe(@Valid @RequestBody ProfileRequest req, Authentication auth) {
+        Teacher t = teachers.findByEmail(auth.getName())
+                .orElseThrow(() -> ApiException.notFound("Teacher not found"));
+        if (!t.getEmail().equalsIgnoreCase(req.email()) && teachers.existsByEmail(req.email())) {
+            throw ApiException.conflict("Email already in use");
+        }
+        t.setFirstName(req.firstName());
+        t.setMiddleName(req.middleName());
+        t.setLastName(req.lastName());
+        t.setEmail(req.email());
+        t = teachers.save(t);
+        // the JWT subject is the email, so a changed email needs a fresh token
+        return new AuthResponse(jwt.generateToken(t), response(t));
     }
 
     @DeleteMapping("/me")

@@ -1,0 +1,31 @@
+.material-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.material-section-title {
+  font-size: var(--body-l-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--body-l-lh);
+}
+
+.material-muted {
+  color: var(--text-on-light-muted);
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-lh);
+}
+
+.material-status {
+  color: var(--accent-persimmon);
+  font-size: var(--body-m-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--body-m-lh);
+}
+
+.material-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
