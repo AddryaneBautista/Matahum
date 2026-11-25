@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../../../lib/constants";
+
 import Field from "../../../../components/Field/Field";
+import { ROUTES } from "../../../../lib/constants";
 import AuthCard from "../AuthCard/AuthCard";
 
 export default function ResetForm() {

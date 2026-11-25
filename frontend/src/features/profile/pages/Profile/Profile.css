@@ -3,20 +3,20 @@
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
+  font-family: var(--font-body);
   color: var(--text-on-light);
   background: var(--bg-page);
-  font-family: var(--font-body);
 }
 
 .profile-content {
+  box-sizing: border-box;
   display: flex;
   flex: 1;
   flex-direction: column;
-  align-items: flex-start;
   gap: var(--content-gap);
+  align-items: flex-start;
   min-width: 0;
   padding: var(--space-32) var(--layout-padding-x) var(--space-48);
-  box-sizing: border-box;
 }
 
 .profile-back {
@@ -54,20 +54,20 @@
 }
 
 .profile-status {
-  color: var(--accent-persimmon);
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
   line-height: var(--body-m-lh);
+  color: var(--accent-persimmon);
 }
 
 .profile-form {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
   width: 100%;
   max-width: var(--container-sm);
   padding: clamp(var(--space-16), 4vw, var(--space-32));
-  box-sizing: border-box;
   background: var(--bg-card);
   border: var(--border-width-sm) solid var(--border-default);
   border-radius: var(--radius-lg);

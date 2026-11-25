@@ -8,8 +8,6 @@ html,
 body,
 #root {
   width: 100%;
-  min-width: 320px;
-  min-height: 100%;
 }
 
 html {
@@ -19,9 +17,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg-page);
-  color: var(--text-on-light);
   font-family: var(--font-body);
+  line-height: 1.5;
+  color: var(--text-on-light);
+  background: var(--bg-page);
 }
 
 #root {
@@ -49,8 +48,8 @@ select {
 }
 
 button {
-  border: 0;
   cursor: pointer;
+  border: 0;
 }
 
 a {
@@ -69,8 +68,8 @@ svg {
 
 ul,
 ol {
-  margin: 0;
   padding: 0;
+  margin: 0;
   list-style: none;
 }
 

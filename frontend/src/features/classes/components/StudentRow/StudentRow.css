@@ -15,8 +15,8 @@
 .overview-list-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
   gap: var(--space-8) var(--space-16);
+  align-items: center;
   padding: var(--space-16) 0;
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
@@ -37,8 +37,8 @@
 .overview-list-row-scored {
   display: flex;
   grid-column: 1 / -1;
-  justify-content: space-between;
   gap: var(--space-16);
+  justify-content: space-between;
   color: var(--text-on-light-muted);
 }
 
@@ -48,17 +48,17 @@
 
 .overview-list-row-score::before,
 .overview-list-row-scored::before {
-  content: attr(data-label);
-  color: var(--text-on-light-muted);
   font-weight: var(--weight-regular);
+  color: var(--text-on-light-muted);
+  content: attr(data-label);
 }
 
 .overview-list-row-actions {
   display: flex;
   grid-column: 1 / -1;
+  gap: var(--space-12);
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-12);
 }
 
 .overview-list-row-actions .btn,
@@ -90,13 +90,13 @@
 .overview-chip {
   display: inline-block;
   padding: var(--space-4) var(--space-8);
-  color: var(--text-on-light);
-  border-radius: var(--radius-pill);
   font-size: var(--label-size);
   font-weight: var(--weight-medium);
   line-height: var(--label-lh);
+  color: var(--text-on-light);
   letter-spacing: var(--chip-ls);
   white-space: nowrap;
+  border-radius: var(--radius-pill);
 }
 
 .overview-chip-passing {
@@ -120,8 +120,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
-  margin-bottom: var(--space-16);
   padding: var(--space-16);
+  margin-bottom: var(--space-16);
   background: var(--bg-page);
   border-radius: var(--radius-md);
 }
@@ -151,10 +151,10 @@
 }
 
 .overview-breakdown-tiles-item-label {
-  color: var(--text-on-light-muted);
   font-size: var(--label-size);
   font-weight: var(--weight-medium);
   line-height: var(--label-lh);
+  color: var(--text-on-light-muted);
   letter-spacing: var(--chip-ls);
 }
 
@@ -176,12 +176,12 @@
 .overview-breakdown-assessments-item {
   display: grid;
   grid-template-columns: auto auto 1fr;
-  align-items: center;
   gap: var(--space-8) var(--space-12);
+  align-items: center;
   padding: var(--space-12) var(--space-16);
-  border-bottom: var(--border-width-sm) solid var(--border-default);
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
+  border-bottom: var(--border-width-sm) solid var(--border-default);
 }
 
 .overview-breakdown-assessments-item:last-child {

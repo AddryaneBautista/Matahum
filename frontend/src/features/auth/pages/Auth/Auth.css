@@ -5,11 +5,9 @@
   justify-content: center;
   min-height: 100vh;
   min-height: 100dvh;
-  padding-block:
-    max(var(--auth-page-padding), env(safe-area-inset-top))
+  padding-block: max(var(--auth-page-padding), env(safe-area-inset-top))
     max(var(--auth-page-padding), env(safe-area-inset-bottom));
-  padding-inline:
-    max(var(--auth-page-padding), env(safe-area-inset-left))
+  padding-inline: max(var(--auth-page-padding), env(safe-area-inset-left))
     max(var(--auth-page-padding), env(safe-area-inset-right));
   font-family: var(--font-body);
   background: var(--bg-page);

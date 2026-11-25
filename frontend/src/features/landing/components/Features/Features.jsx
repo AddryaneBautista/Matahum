@@ -1,11 +1,12 @@
+import "./Features.css";
+
+import dot from "../../../../assets/dot.svg";
 import iconAnswers from "../../../../assets/icons/answers.svg";
 import iconAssessments from "../../../../assets/icons/assessments.svg";
 import iconClasses from "../../../../assets/icons/classes.svg";
 import iconGaps from "../../../../assets/icons/gaps.svg";
 import iconMaterials from "../../../../assets/icons/materials.svg";
 import iconScore from "../../../../assets/icons/score.svg";
-import dot from "../../../../assets/dot.svg";
-import "./Features.css";
 
 const FEATURES = [
   {

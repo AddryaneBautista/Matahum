@@ -1,8 +1,9 @@
+import "./Hero.css";
+
+import highlight from "../../../../assets/highlight.svg";
 import Button from "../../../../components/Button/Button";
 import { ROUTES } from "../../../../lib/constants";
-import highlight from "../../../../assets/highlight.svg";
 import arrow from "../../assets/arrow.svg";
-import "./Hero.css";
 
 export default function Hero() {
   return (
@@ -22,13 +23,15 @@ export default function Hero() {
         </h1>
 
         <p className="hero-text-description">
-          Matahum helps teachers check answer sheets, verify scores, and see
-          which comprehension skills need more support.
+          Matahum helps teachers check answer sheets, verify scores, and see which comprehension
+          skills need more support.
         </p>
 
         <div className="hero-text-buttons">
           <Button href={ROUTES.LOGIN}>Sign in</Button>
-          <Button href={ROUTES.REGISTER} variant="secondary">Sign up</Button>
+          <Button href={ROUTES.REGISTER} variant="secondary">
+            Sign up
+          </Button>
         </div>
       </div>
     </section>

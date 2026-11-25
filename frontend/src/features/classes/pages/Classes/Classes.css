@@ -3,27 +3,27 @@
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
+  font-family: var(--font-body);
   color: var(--text-on-light);
   background: var(--bg-page);
-  font-family: var(--font-body);
 }
 
 :where(.classes-page button) {
   padding: 0;
+  font-family: inherit;
   color: inherit;
+  cursor: pointer;
   background: none;
   border: 0;
-  font-family: inherit;
-  cursor: pointer;
 }
 
 .classes-content {
+  box-sizing: border-box;
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: var(--content-gap);
   padding: var(--space-48) var(--layout-padding-x);
-  box-sizing: border-box;
 }
 
 .classes-content-header {
@@ -63,9 +63,9 @@
 }
 
 .classes-content-status {
-  color: var(--text-on-light-muted);
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
+  color: var(--text-on-light-muted);
 }
 
 .classes-grid {

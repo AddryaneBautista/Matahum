@@ -1,10 +1,12 @@
+import "./ClassDashboard.css";
+
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate, useParams } from "react-router-dom";
+
+import highlight from "../../../../assets/highlight.svg";
+import TopBar from "../../../../components/TopBar/TopBar";
 import { api } from "../../../../lib/api";
 import { ROUTES } from "../../../../lib/constants";
-import TopBar from "../../../../components/TopBar/TopBar";
-import highlight from "../../../../assets/highlight.svg";
-import "./ClassDashboard.css";
 
 const tabClass = ({ isActive }) =>
   `class-dashboard-tabs-tab${isActive ? " class-dashboard-tabs-tab-active" : ""}`;
@@ -25,7 +27,9 @@ export default function ClassDashboard() {
       <TopBar />
       <main className="class-dashboard-content">
         <div className="class-dashboard-header">
-          <Link className="class-dashboard-header-back" to={ROUTES.CLASSES}>← All classes</Link>
+          <Link className="class-dashboard-header-back" to={ROUTES.CLASSES}>
+            ← All classes
+          </Link>
           <p className="class-dashboard-header-eyebrow">
             Class dashboard{classroom ? ` · ${classroom.subject}` : ""}
           </p>
@@ -36,8 +40,12 @@ export default function ClassDashboard() {
         </div>
 
         <nav className="class-dashboard-tabs">
-          <NavLink className={tabClass} to="" end>Overview</NavLink>
-          <NavLink className={tabClass} to="materials">Uploads</NavLink>
+          <NavLink className={tabClass} to="" end>
+            Overview
+          </NavLink>
+          <NavLink className={tabClass} to="materials">
+            Uploads
+          </NavLink>
         </nav>
 
         <Outlet context={{ classroom }} />

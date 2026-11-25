@@ -1,9 +1,11 @@
+import "./Navbar.css";
+
 import { useState } from "react";
+
+import menu from "../../../../assets/icons/menu.svg";
+import logo from "../../../../assets/logo.svg";
 import Button from "../../../../components/Button/Button";
 import { ROUTES } from "../../../../lib/constants";
-import logo from "../../../../assets/logo.svg";
-import menu from "../../../../assets/icons/menu.svg";
-import "./Navbar.css";
 
 const LINKS = [
   { label: "Home", href: "" },
@@ -25,7 +27,14 @@ export default function Navbar() {
 
       <nav className={`navbar-links ${isMenuOpen ? "is-open" : ""}`}>
         {LINKS.map(({ label, href }) => (
-          <a key={label} href={href} className="navbar-links-link" onClick={() => setIsMenuOpen(false)}>{label}</a>
+          <a
+            key={label}
+            href={href}
+            className="navbar-links-link"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            {label}
+          </a>
         ))}
         <div className="navbar-links-actions">
           <Button href={ROUTES.LOGIN}>Sign in</Button>
@@ -36,7 +45,11 @@ export default function Navbar() {
         <div className="navbar-actions-desktop">
           <Button href={ROUTES.LOGIN}>Sign in</Button>
         </div>
-        <button type="button" className="navbar-actions-toggle" onClick={() => setIsMenuOpen((prev) => !prev)}>
+        <button
+          type="button"
+          className="navbar-actions-toggle"
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+        >
           <img src={menu} alt="" />
         </button>
       </div>

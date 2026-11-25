@@ -1,6 +1,7 @@
-import Button from "../../../../components/Button/Button";
-import dropdown from "../../../../assets/icons/dropdown.svg";
 import "./StudentRow.css";
+
+import dropdown from "../../../../assets/icons/dropdown.svg";
+import Button from "../../../../components/Button/Button";
 
 const PASSING_SCORE = 75;
 
@@ -44,7 +45,11 @@ export default function StudentRow({ student: s, assessments, latest, open, onTo
               Upload answer
             </Button>
           )}
-          <button className="overview-list-row-actions-toggle" aria-expanded={open} onClick={onToggle}>
+          <button
+            className="overview-list-row-actions-toggle"
+            aria-expanded={open}
+            onClick={onToggle}
+          >
             <img
               className={`overview-list-row-actions-toggle-icon${
                 open ? " overview-list-row-actions-toggle-icon-open" : ""
@@ -63,7 +68,10 @@ export default function StudentRow({ student: s, assessments, latest, open, onTo
             {[
               { label: "Overall score", value: percent(s.overall), accent: true },
               { label: "Assessments scored", value: `${s.scoredCount} of ${assessments.length}` },
-              { label: "Answer sheets uploaded", value: `${s.mine.length} of ${assessments.length}` },
+              {
+                label: "Answer sheets uploaded",
+                value: `${s.mine.length} of ${assessments.length}`,
+              },
             ].map((t) => (
               <div className="overview-breakdown-tiles-item" key={t.label}>
                 <p className="overview-breakdown-tiles-item-label">{t.label}</p>
@@ -88,7 +96,9 @@ export default function StudentRow({ student: s, assessments, latest, open, onTo
                     {percent(answer?.finalScore == null ? null : Number(answer.finalScore))}
                   </span>
                   <span className="overview-breakdown-assessments-item-status">
-                    <span className={`overview-chip overview-chip-${state.tone}`}>{state.label}</span>
+                    <span className={`overview-chip overview-chip-${state.tone}`}>
+                      {state.label}
+                    </span>
                   </span>
                   <span className="overview-breakdown-assessments-item-action">
                     {!answer && (

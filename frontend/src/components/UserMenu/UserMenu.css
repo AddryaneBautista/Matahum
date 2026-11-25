@@ -1,10 +1,10 @@
 :where(.user-menu button) {
   padding: 0;
+  font-family: inherit;
   color: inherit;
+  cursor: pointer;
   background: none;
   border: 0;
-  font-family: inherit;
-  cursor: pointer;
 }
 
 .user-menu {
@@ -13,8 +13,8 @@
 
 .user-menu-trigger {
   display: flex;
-  align-items: center;
   gap: var(--space-12);
+  align-items: center;
   min-height: var(--tap-target);
 }
 
@@ -24,11 +24,11 @@
   justify-content: center;
   width: var(--space-32);
   height: var(--space-32);
-  background: var(--tint-blush);
-  border-radius: var(--radius-pill);
   font-size: var(--label-size);
   font-weight: var(--weight-medium);
   letter-spacing: var(--chip-ls);
+  background: var(--tint-blush);
+  border-radius: var(--radius-pill);
 }
 
 .user-menu-name {
@@ -53,9 +53,9 @@
   top: calc(100% + var(--space-8));
   right: 0;
   z-index: var(--z-raised);
+  box-sizing: border-box;
   min-width: min(var(--measure-sm), calc(100vw - var(--layout-padding-x) * 2));
   padding: var(--space-4);
-  box-sizing: border-box;
   background: var(--bg-card);
   border: var(--border-width-sm) solid var(--border-default);
   border-radius: var(--radius-md);
@@ -66,10 +66,10 @@
   width: 100%;
   min-height: var(--tap-target);
   padding: var(--space-8) var(--space-12);
-  border-radius: var(--radius-sm);
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
   text-align: left;
+  border-radius: var(--radius-sm);
   transition: background-color var(--transition-fast);
 }
 

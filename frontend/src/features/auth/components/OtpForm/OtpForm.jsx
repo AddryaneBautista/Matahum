@@ -1,5 +1,6 @@
-import AuthCard from "../AuthCard/AuthCard";
 import "./OtpForm.css";
+
+import AuthCard from "../AuthCard/AuthCard";
 
 const DIGIT_COUNT = 6;
 

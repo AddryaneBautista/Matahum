@@ -14,57 +14,57 @@ import jakarta.persistence.Table;
 @Table(name = "students")
 public class Student {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Long id;
 
-    @Column(name = "first_name", nullable = false, length = 50)
-    private String firstName;
+  @Column(name = "first_name", nullable = false, length = 50)
+  private String firstName;
 
-    @Column(name = "middle_name", length = 50)
-    private String middleName;
+  @Column(name = "middle_name", length = 50)
+  private String middleName;
 
-    @Column(name = "last_name", nullable = false, length = 50)
-    private String lastName;
+  @Column(name = "last_name", nullable = false, length = 50)
+  private String lastName;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "class_id", nullable = false)
-    private SchoolClass schoolClass;
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "class_id", nullable = false)
+  private SchoolClass schoolClass;
 
-    public Long getId() {
-        return id;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public String getFirstName() {
-        return firstName;
-    }
+  public String getFirstName() {
+    return firstName;
+  }
 
-    public void setFirstName(String v) {
-        firstName = v;
-    }
+  public void setFirstName(String v) {
+    firstName = v;
+  }
 
-    public String getMiddleName() {
-        return middleName;
-    }
+  public String getMiddleName() {
+    return middleName;
+  }
 
-    public void setMiddleName(String v) {
-        middleName = v;
-    }
+  public void setMiddleName(String v) {
+    middleName = v;
+  }
 
-    public String getLastName() {
-        return lastName;
-    }
+  public String getLastName() {
+    return lastName;
+  }
 
-    public void setLastName(String v) {
-        lastName = v;
-    }
+  public void setLastName(String v) {
+    lastName = v;
+  }
 
-    public SchoolClass getSchoolClass() {
-        return schoolClass;
-    }
+  public SchoolClass getSchoolClass() {
+    return schoolClass;
+  }
 
-    public void setSchoolClass(SchoolClass v) {
-        schoolClass = v;
-    }
+  public void setSchoolClass(SchoolClass v) {
+    schoolClass = v;
+  }
 }

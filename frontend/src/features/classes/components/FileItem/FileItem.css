@@ -1,8 +1,8 @@
 .file-item {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-12) var(--space-16);
+  align-items: center;
   padding: var(--space-16);
   background: var(--bg-card);
   border: var(--border-width-sm) solid var(--border-default);
@@ -25,15 +25,15 @@
 }
 
 .file-item-type {
-  color: var(--text-on-light-muted);
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
+  color: var(--text-on-light-muted);
 }
 
 .file-item-actions {
   display: flex;
-  align-items: center;
   gap: var(--space-12);
+  align-items: center;
   margin-left: auto;
 }
 

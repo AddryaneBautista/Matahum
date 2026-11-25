@@ -1,6 +1,7 @@
-import { ROUTES } from "../../../../lib/constants";
-import logo from "../../../../assets/logo.svg";
 import "./Footer.css";
+
+import logo from "../../../../assets/logo.svg";
+import { ROUTES } from "../../../../lib/constants";
 
 const LINK_COLUMNS = [
   {
@@ -34,8 +35,8 @@ export default function Footer() {
             <span className="footer-top-brand-logo-text">Matahum</span>
           </a>
           <p className="footer-top-brand-tagline">
-            An AI-assisted literacy assistant that helps teachers find reading
-            comprehension gaps early.
+            An AI-assisted literacy assistant that helps teachers find reading comprehension gaps
+            early.
           </p>
         </div>
 
@@ -54,7 +55,9 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>Built for teachers. We check and you review and verify every score. Intervene when needed.</p>
+        <p>
+          Built for teachers. We check and you review and verify every score. Intervene when needed.
+        </p>
         <p>© 2026 Matahum · Team ProCrammers</p>
       </div>
     </footer>

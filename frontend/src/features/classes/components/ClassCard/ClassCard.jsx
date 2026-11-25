@@ -1,6 +1,7 @@
+import "./ClassCard.css";
+
 import dot from "../../../../assets/dot.svg";
 import next from "../../../../assets/icons/next.svg";
-import "./ClassCard.css";
 
 export default function ClassCard({ item, tint, onOpen }) {
   return (

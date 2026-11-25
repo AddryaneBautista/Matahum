@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import dropdown from "../../assets/icons/dropdown.svg";
 import "./UserMenu.css";
+
+import { useEffect, useRef, useState } from "react";
+
+import dropdown from "../../assets/icons/dropdown.svg";
 
 export default function UserMenu({ user, onProfile, onLogout }) {
   const ref = useRef(null);
@@ -17,9 +19,7 @@ export default function UserMenu({ user, onProfile, onLogout }) {
   return (
     <div className="user-menu" ref={ref}>
       <button className="user-menu-trigger" onClick={() => setOpen((v) => !v)}>
-        <span className="user-menu-avatar">
-          {user ? user.firstName[0] + user.lastName[0] : ""}
-        </span>
+        <span className="user-menu-avatar">{user ? user.firstName[0] + user.lastName[0] : ""}</span>
         <span className="user-menu-name">{user ? user.lastName : ""}</span>
         <img
           className={`user-menu-chevron${open ? " user-menu-chevron-open" : ""}`}
@@ -29,8 +29,12 @@ export default function UserMenu({ user, onProfile, onLogout }) {
       </button>
       {open && (
         <div className="user-menu-dropdown">
-          <button className="user-menu-dropdown-item" onClick={onProfile}>Profile</button>
-          <button className="user-menu-dropdown-item" onClick={onLogout}>Log out</button>
+          <button className="user-menu-dropdown-item" onClick={onProfile}>
+            Profile
+          </button>
+          <button className="user-menu-dropdown-item" onClick={onLogout}>
+            Log out
+          </button>
         </div>
       )}
     </div>

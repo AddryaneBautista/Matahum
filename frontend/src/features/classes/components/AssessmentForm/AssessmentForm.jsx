@@ -1,7 +1,9 @@
+import "./AssessmentForm.css";
+
 import { useState } from "react";
+
 import Button from "../../../../components/Button/Button";
 import Field from "../../../../components/Field/Field";
-import "./AssessmentForm.css";
 
 const EMPTY_FORM = { title: "", description: "" };
 
@@ -18,8 +20,22 @@ export default function AssessmentForm({ onCreate }) {
   return (
     <form className="assessment-form" onSubmit={submit}>
       <h3 className="assessment-form-title">New assessment</h3>
-      <Field id="title" label="Title" name="title" value={form.title} maxLength={255} required onChange={change} />
-      <Field id="description" label="Description" name="description" value={form.description} onChange={change} />
+      <Field
+        id="title"
+        label="Title"
+        name="title"
+        value={form.title}
+        maxLength={255}
+        required
+        onChange={change}
+      />
+      <Field
+        id="description"
+        label="Description"
+        name="description"
+        value={form.description}
+        onChange={change}
+      />
       <div className="assessment-form-actions">
         <Button type="submit">Create assessment</Button>
       </div>

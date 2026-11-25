@@ -3,11 +3,11 @@
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
-  color: var(--text-on-light);
-  background: var(--bg-page);
   font-family: var(--font-body);
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
+  color: var(--text-on-light);
+  background: var(--bg-page);
 }
 
 .class-dashboard-content {
@@ -22,8 +22,8 @@
 .class-dashboard-header {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: var(--space-16);
+  align-items: flex-start;
   min-width: 0;
 }
 
@@ -39,8 +39,8 @@
   font-size: var(--label-size);
   font-weight: var(--weight-bold);
   line-height: var(--label-lh);
-  letter-spacing: var(--label-ls);
   text-transform: uppercase;
+  letter-spacing: var(--label-ls);
 }
 
 .class-dashboard-header-title {
@@ -78,10 +78,10 @@
 .class-dashboard-tabs-tab {
   flex-shrink: 0;
   padding-bottom: var(--space-12);
-  color: var(--text-on-light-muted);
-  border-bottom: 3px solid transparent;
   font-weight: var(--weight-medium);
+  color: var(--text-on-light-muted);
   white-space: nowrap;
+  border-bottom: 3px solid transparent;
 }
 
 .class-dashboard-tabs-tab-active {

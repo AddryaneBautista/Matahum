@@ -1,12 +1,12 @@
 .classes-add {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  gap: var(--space-8);
   align-items: center;
   justify-content: center;
-  gap: var(--space-8);
   min-height: 11rem;
   padding: var(--space-24);
-  box-sizing: border-box;
   background: var(--bg-page);
   border: var(--border-width-sm) dashed var(--text-on-light);
   border-radius: var(--radius-lg);
@@ -40,13 +40,13 @@
 }
 
 .classes-add-form {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: var(--space-12);
+  justify-content: center;
   min-height: 11rem;
   padding: var(--space-24);
-  box-sizing: border-box;
   background: var(--bg-page);
   border: var(--border-width-sm) dashed var(--text-on-light);
   border-radius: var(--radius-lg);
@@ -62,9 +62,9 @@
 .classes-add-form-cancel {
   min-height: var(--tap-target);
   padding-inline: var(--space-24);
-  border-radius: var(--radius-pill);
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
+  border-radius: var(--radius-pill);
 }
 
 .classes-add-form-submit {

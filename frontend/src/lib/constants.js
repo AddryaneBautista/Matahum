@@ -4,9 +4,9 @@ export const ROUTES = {
   REGISTER: "/register",
   RESET: "/reset",
   OTP: "/otp",
+  PROFILE: "/profile",
   CLASSES: "/classes",
   CLASS: "/classes/:classId",
-  PROFILE: "/profile",
 };
 
 export const FILE_TYPES = {

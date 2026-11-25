@@ -1,5 +1,6 @@
-import logoMark from "../../../../assets/logo.svg";
 import "./AuthCard.css";
+
+import logoMark from "../../../../assets/logo.svg";
 
 export default function AuthCard({
   title,
@@ -28,7 +29,9 @@ export default function AuthCard({
 
       {children}
 
-      <button className="auth-card-submit" type="submit">{submitLabel}</button>
+      <button className="auth-card-submit" type="submit">
+        {submitLabel}
+      </button>
       {error && <p className="auth-card-error">{error}</p>}
 
       <p className="auth-card-footer">

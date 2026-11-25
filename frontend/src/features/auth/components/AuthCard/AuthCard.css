@@ -4,8 +4,8 @@
   gap: var(--space-24);
   width: 100%;
   max-width: 440px;
-  font-family: var(--font-body);
   padding: clamp(var(--space-24), 6vw, 40px);
+  font-family: var(--font-body);
   background: var(--bg-card);
   border: var(--border-width-sm) solid var(--border-default);
   border-radius: var(--radius-lg);
@@ -13,8 +13,8 @@
 
 .auth-card-logo {
   display: flex;
-  align-items: center;
   gap: var(--space-8);
+  align-items: center;
 }
 
 .auth-card-logo-mark {
@@ -27,8 +27,8 @@
   font-family: var(--font-display);
   font-size: var(--logo-text-size);
   font-weight: var(--weight-extrabold);
-  letter-spacing: -0.03em;
   color: var(--text-on-light);
+  letter-spacing: -0.03em;
 }
 
 .auth-card-heading {
@@ -42,13 +42,13 @@
   font-size: var(--heading-l-size);
   font-weight: var(--heading-l-weight);
   line-height: var(--heading-l-lh);
-  letter-spacing: var(--heading-l-ls);
   color: var(--text-on-light);
+  letter-spacing: var(--heading-l-ls);
 }
 
 .auth-card-title-text {
-  margin-inline: calc(-1 * var(--space-4));
   padding-inline: var(--space-4);
+  margin-inline: calc(-1 * var(--space-4));
   background: linear-gradient(transparent 50%, var(--accent-yellow) 50%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -86,14 +86,14 @@
 .auth-card-footer {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-4);
   align-items: center;
   justify-content: center;
-  gap: var(--space-4);
   min-height: var(--tap-target);
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
-  text-align: center;
   color: var(--text-on-light);
+  text-align: center;
 }
 
 .auth-card-footer-prompt {

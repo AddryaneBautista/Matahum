@@ -1,11 +1,11 @@
 .classes-card {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: var(--space-16);
+  justify-content: space-between;
   min-height: 11rem;
   padding: var(--space-24);
-  box-sizing: border-box;
   border-radius: var(--radius-lg);
 }
 
@@ -27,9 +27,9 @@
 
 .classes-card-header {
   display: flex;
+  gap: var(--space-12);
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-12);
 }
 
 .classes-card-header-titles {
@@ -59,15 +59,15 @@
 
 .classes-card-footer {
   display: flex;
+  gap: var(--space-12);
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-12);
 }
 
 .classes-card-footer-count {
   display: flex;
-  align-items: baseline;
   gap: var(--space-8);
+  align-items: baseline;
 }
 
 .classes-card-footer-number {

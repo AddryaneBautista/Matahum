@@ -1,17 +1,21 @@
+import "./TopBar.css";
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
+import logo from "../../assets/logo.svg";
 import { api } from "../../lib/api";
 import { ROUTES } from "../../lib/constants";
-import logo from "../../assets/logo.svg";
 import UserMenu from "../UserMenu/UserMenu";
-import "./TopBar.css";
 
 export default function TopBar() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    api("/api/auth/me").then(setUser).catch(() => {});
+    api("/api/auth/me")
+      .then(setUser)
+      .catch(() => {});
   }, []);
 
   const logout = () => {

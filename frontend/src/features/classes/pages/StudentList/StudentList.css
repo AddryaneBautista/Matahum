@@ -1,10 +1,10 @@
 .overview-list {
   --overview-grid: minmax(0, 1fr) 6rem 8rem 8.5rem 13rem;
-  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
   padding: clamp(var(--space-16), 3vw, var(--space-24));
+  container-type: inline-size;
   background: var(--bg-card);
   border: var(--border-width-sm) solid var(--border-default);
   border-radius: var(--radius-lg);
@@ -13,12 +13,11 @@
 .overview-list-header {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4) var(--space-16);
 }
-s
-.overview-list-header-heading {
+s .overview-list-header-heading {
   font-size: var(--body-l-size);
   font-weight: var(--weight-semibold);
   line-height: var(--body-l-lh);
@@ -27,8 +26,8 @@ s
 .overview-list-header-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-4) var(--space-16);
+  align-items: center;
 }
 
 .overview-list-header-actions .btn {
@@ -38,10 +37,10 @@ s
 
 .overview-list-header-count,
 .overview-list-status {
-  color: var(--text-on-light-muted);
   font-size: var(--label-size);
   font-weight: var(--weight-medium);
   line-height: var(--label-lh);
+  color: var(--text-on-light-muted);
   letter-spacing: var(--chip-ls);
 }
 
@@ -58,13 +57,13 @@ s
   .overview-list-columns {
     display: grid;
     grid-template-columns: var(--overview-grid);
-    align-items: center;
     gap: var(--space-16);
+    align-items: center;
     padding: 0 var(--space-16);
-    color: var(--text-on-light-muted);
     font-size: var(--label-size);
     font-weight: var(--weight-medium);
     line-height: var(--label-lh);
+    color: var(--text-on-light-muted);
     letter-spacing: var(--chip-ls);
   }
 

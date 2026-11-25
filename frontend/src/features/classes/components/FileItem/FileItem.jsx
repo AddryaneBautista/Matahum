@@ -1,8 +1,9 @@
+import "./FileItem.css";
+
+import upload from "../../../../assets/icons/upload.svg";
 import Button from "../../../../components/Button/Button";
 import { FILE_TYPES } from "../../../../lib/constants";
-import upload from "../../../../assets/icons/upload.svg";
 import IconBadge from "../IconBadge/IconBadge";
-import "./FileItem.css";
 
 export default function FileItem({ file, onRemove }) {
   return (
@@ -14,7 +15,9 @@ export default function FileItem({ file, onRemove }) {
       </div>
       <div className="file-item-actions">
         <span className="file-item-chip">✓ Uploaded</span>
-        <Button variant="secondary" onClick={() => onRemove(file.id)}>Remove</Button>
+        <Button variant="secondary" onClick={() => onRemove(file.id)}>
+          Remove
+        </Button>
       </div>
     </div>
   );

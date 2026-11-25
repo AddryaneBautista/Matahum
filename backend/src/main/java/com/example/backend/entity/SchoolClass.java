@@ -1,8 +1,5 @@
 package com.example.backend.entity;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -13,65 +10,67 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "classes")
 public class SchoolClass {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Long id;
 
-    @Column(name = "section", nullable = false, length = 100)
-    private String section;
+  @Column(name = "section", nullable = false, length = 100)
+  private String section;
 
-    @Column(name = "subject", nullable = false, length = 100)
-    private String subject;
+  @Column(name = "subject", nullable = false, length = 100)
+  private String subject;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "teacher_id", nullable = false)
-    private Teacher teacher;
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "teacher_id", nullable = false)
+  private Teacher teacher;
 
-    @OneToMany(mappedBy = "schoolClass")
-    private List<Student> students = new ArrayList<>();
+  @OneToMany(mappedBy = "schoolClass")
+  private List<Student> students = new ArrayList<>();
 
-    @OneToMany(mappedBy = "schoolClass")
-    private List<Assessment> assessments = new ArrayList<>();
+  @OneToMany(mappedBy = "schoolClass")
+  private List<Assessment> assessments = new ArrayList<>();
 
-    public Long getId() {
-        return id;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public String getSection() {
-        return section;
-    }
+  public String getSection() {
+    return section;
+  }
 
-    public void setSection(String v) {
-        section = v;
-    }
+  public void setSection(String v) {
+    section = v;
+  }
 
-    public String getSubject() {
-        return subject;
-    }
+  public String getSubject() {
+    return subject;
+  }
 
-    public void setSubject(String v) {
-        subject = v;
-    }
+  public void setSubject(String v) {
+    subject = v;
+  }
 
-    public Teacher getTeacher() {
-        return teacher;
-    }
+  public Teacher getTeacher() {
+    return teacher;
+  }
 
-    public void setTeacher(Teacher v) {
-        teacher = v;
-    }
+  public void setTeacher(Teacher v) {
+    teacher = v;
+  }
 
-    public List<Student> getStudents() {
-        return students;
-    }
+  public List<Student> getStudents() {
+    return students;
+  }
 
-    public List<Assessment> getAssessments() {
-        return assessments;
-    }
+  public List<Assessment> getAssessments() {
+    return assessments;
+  }
 }

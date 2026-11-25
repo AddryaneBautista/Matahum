@@ -11,16 +11,16 @@
 }
 
 .material-muted {
-  color: var(--text-on-light-muted);
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
+  color: var(--text-on-light-muted);
 }
 
 .material-status {
-  color: var(--accent-persimmon);
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
   line-height: var(--body-m-lh);
+  color: var(--accent-persimmon);
 }
 
 .material-body {

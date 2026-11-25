@@ -1,11 +1,13 @@
+import "./MaterialList.css";
+
 import { useCallback, useEffect, useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
-import { api } from "../../../../lib/api";
+
 import Select from "../../../../components/Select/Select";
+import { api } from "../../../../lib/api";
 import AssessmentForm from "../../components/AssessmentForm/AssessmentForm";
-import UploadZone from "../../components/UploadZone/UploadZone";
 import FileItem from "../../components/FileItem/FileItem";
-import "./MaterialList.css";
+import UploadZone from "../../components/UploadZone/UploadZone";
 
 export default function MaterialList() {
   const { classId } = useParams();
@@ -34,7 +36,6 @@ export default function MaterialList() {
 
   useEffect(() => {
     if (selectedId) loadFiles(selectedId);
-    else setFiles([]);
   }, [selectedId, loadFiles]);
 
   const createAssessment = (form) =>
@@ -77,7 +78,8 @@ export default function MaterialList() {
       <section className="material-header">
         <h2 className="material-section-title">Uploads</h2>
         <p className="material-muted">
-          Create assessments and upload their files{classroom ? ` for ${classroom.name} · ${classroom.subject}` : ""}.
+          Create assessments and upload their files
+          {classroom ? ` for ${classroom.name} · ${classroom.subject}` : ""}.
         </p>
       </section>
 
@@ -94,14 +96,18 @@ export default function MaterialList() {
             onChange={(e) => setSelectedId(Number(e.target.value))}
           >
             {assessments.map((a) => (
-              <option key={a.id} value={a.id}>{a.title}</option>
+              <option key={a.id} value={a.id}>
+                {a.title}
+              </option>
             ))}
           </Select>
 
           <UploadZone onFiles={addFiles} />
 
           <h2 className="material-section-title">Uploaded materials</h2>
-          {!files.length && <p className="material-muted">No files uploaded for this assessment yet.</p>}
+          {!files.length && (
+            <p className="material-muted">No files uploaded for this assessment yet.</p>
+          )}
           {files.map((f) => (
             <FileItem key={f.id} file={f} onRemove={removeFile} />
           ))}

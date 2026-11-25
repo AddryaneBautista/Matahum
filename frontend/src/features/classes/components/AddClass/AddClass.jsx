@@ -1,7 +1,9 @@
-import { useState } from "react";
-import Field from "../../../../components/Field/Field";
-import plus from "../../../../assets/icons/plus.svg";
 import "./AddClass.css";
+
+import { useState } from "react";
+
+import plus from "../../../../assets/icons/plus.svg";
+import Field from "../../../../components/Field/Field";
 
 const EMPTY_FORM = { section: "", subject: "" };
 
@@ -35,11 +37,31 @@ export default function AddClass({ onAdd }) {
 
   return (
     <form className="classes-add-form" onSubmit={submit}>
-      <Field id="section" label="Section" name="section" value={form.section} maxLength={100} required onChange={change} />
-      <Field id="subject" label="Subject" name="subject" value={form.subject} maxLength={100} required onChange={change} />
+      <Field
+        id="section"
+        label="Section"
+        name="section"
+        value={form.section}
+        maxLength={100}
+        required
+        onChange={change}
+      />
+      <Field
+        id="subject"
+        label="Subject"
+        name="subject"
+        value={form.subject}
+        maxLength={100}
+        required
+        onChange={change}
+      />
       <div className="classes-add-form-actions">
-        <button className="classes-add-form-submit" type="submit">Add class</button>
-        <button className="classes-add-form-cancel" type="button" onClick={cancel}>Cancel</button>
+        <button className="classes-add-form-submit" type="submit">
+          Add class
+        </button>
+        <button className="classes-add-form-cancel" type="button" onClick={cancel}>
+          Cancel
+        </button>
       </div>
     </form>
   );

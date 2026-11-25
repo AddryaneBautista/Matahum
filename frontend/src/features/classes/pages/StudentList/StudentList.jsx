@@ -1,10 +1,12 @@
+import "./StudentList.css";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
-import { api } from "../../../../lib/api";
+
 import Button from "../../../../components/Button/Button";
+import { api } from "../../../../lib/api";
 import AddStudent from "../../components/AddStudent/AddStudent";
 import StudentRow from "../../components/StudentRow/StudentRow";
-import "./StudentList.css";
 
 const COLUMNS = ["Student", "Average score", "Assessments scored", "Status", "Actions"];
 
@@ -28,11 +30,23 @@ export default function StudentList() {
     const answers = (
       await Promise.all(assessments.map((a) => api(`/api/assessments/${a.id}/answers`)))
     ).flat();
-    setData({ students, assessments, answers });
+    return { students, assessments, answers };
   }, [classId]);
 
   useEffect(() => {
-    load().catch(() => setError("Couldn't load student performance. Try refreshing."));
+    let active = true;
+
+    load()
+      .then((result) => {
+        if (active) setData(result);
+      })
+      .catch(() => {
+        if (active) setError("Couldn't load student performance. Try refreshing.");
+      });
+
+    return () => {
+      active = false;
+    };
   }, [load]);
 
   const pick = (studentId, assessmentId) => {
@@ -50,6 +64,7 @@ export default function StudentList() {
       body: { studentId, filePath: file.name },
     })
       .then(load)
+      .then(setData)
       .catch((err) => setError(err.message));
   };
 
@@ -64,7 +79,6 @@ export default function StudentList() {
         setError(err.message);
         return false;
       });
-
 
   const { students, assessments, answers } = data;
   const latest = assessments[0];
@@ -93,18 +107,26 @@ export default function StudentList() {
           <p className="overview-list-header-count">
             {rows.length} {rows.length === 1 ? "student" : "students"}
           </p>
-          {!adding && <Button variant="secondary" onClick={() => setAdding(true)}>Add student</Button>}
+          {!adding && (
+            <Button variant="secondary" onClick={() => setAdding(true)}>
+              Add student
+            </Button>
+          )}
         </div>
       </div>
 
       {adding && <AddStudent onAdd={addStudent} onCancel={() => setAdding(false)} />}
 
       {error && <p className="overview-list-status">{error}</p>}
-      {!error && !rows.length && <p className="overview-list-status">No students in this class yet.</p>}
+      {!error && !rows.length && (
+        <p className="overview-list-status">No students in this class yet.</p>
+      )}
 
       <div className="overview-list-columns">
         {COLUMNS.map((c) => (
-          <span className="overview-list-columns-cell" key={c}>{c}</span>
+          <span className="overview-list-columns-cell" key={c}>
+            {c}
+          </span>
         ))}
       </div>
 

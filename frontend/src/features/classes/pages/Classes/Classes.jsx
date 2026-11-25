@@ -1,12 +1,14 @@
+import "./Classes.css";
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../../../../lib/api";
-import { ROUTES } from "../../../../lib/constants";
+
 import highlight from "../../../../assets/highlight.svg";
 import TopBar from "../../../../components/TopBar/TopBar";
-import ClassCard from "../../components/ClassCard/ClassCard";
+import { api } from "../../../../lib/api";
+import { ROUTES } from "../../../../lib/constants";
 import AddClass from "../../components/AddClass/AddClass";
-import "./Classes.css";
+import ClassCard from "../../components/ClassCard/ClassCard";
 
 const TINTS = ["butter", "blue", "blush", "sand"];
 

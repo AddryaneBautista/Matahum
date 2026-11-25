@@ -1,6 +1,7 @@
+import "./CallToAction.css";
+
 import Button from "../../../../components/Button/Button";
 import { ROUTES } from "../../../../lib/constants";
-import "./CallToAction.css";
 
 export default function CallToAction() {
   return (
@@ -17,13 +18,17 @@ export default function CallToAction() {
           </h2>
 
           <p className="cta-card-text-description">
-            Sign in, upload your first answer sheets, and find comprehension
-            gaps while there’s still time to help.
+            Sign in, upload your first answer sheets, and find comprehension gaps while there’s
+            still time to help.
           </p>
 
           <div className="cta-card-text-buttons">
-            <Button href={ROUTES.LOGIN} tone="dark">Sign in</Button>
-            <Button href={ROUTES.REGISTER} variant="secondary" tone="dark">Sign up</Button>
+            <Button href={ROUTES.LOGIN} tone="dark">
+              Sign in
+            </Button>
+            <Button href={ROUTES.REGISTER} variant="secondary" tone="dark">
+              Sign up
+            </Button>
           </div>
         </div>
       </div>
