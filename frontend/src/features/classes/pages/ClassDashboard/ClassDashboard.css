@@ -39,6 +39,28 @@
   white-space: nowrap;
 }
 
+.class-dashboard-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.class-dashboard-header-titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.class-dashboard-header-row .btn {
+  height: var(--tap-target);
+  padding-inline: var(--space-24);
+  margin-left: auto;
+}
+
 /* Uppercase eyebrow above the class name. */
 .class-dashboard-header-eyebrow {
   font-size: var(--label-size);

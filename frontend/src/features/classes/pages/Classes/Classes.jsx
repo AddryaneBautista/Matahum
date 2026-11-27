@@ -1,7 +1,7 @@
 /**
  * Feature: Classes list
  * Purpose: Shows every class the teacher owns and lets them create a new one.
- * Flow: on mount GET /api/classrooms -> render a tinted card per class plus the add tile -> AddClass POSTs a new class -> append and sort the list by section; failures show an inline message.
+ * Flow: on mount GET /api/classrooms -> render a tinted card per class plus the add tile -> AddClass POSTs a new class -> append and sort the list by section; an empty list shows a first-class prompt and failures show an inline message.
  * State: classes holds the loaded/created list; error shows load or create failures.
  * Dependencies: React useEffect/useState, useNavigate, TopBar, api, ROUTES, AddClass, ClassCard, Classes.css.
  */
@@ -23,12 +23,19 @@ const TINTS = ["butter", "blue", "blush", "sand"];
 export default function Classes() {
   const navigate = useNavigate();
   const [classes, setClasses] = useState([]);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
     api("/api/classrooms")
-      .then(setClasses)
-      .catch(() => setError("Couldn't load your classes. Try refreshing."));
+      .then((list) => {
+        setClasses(list);
+        setLoaded(true);
+      })
+      .catch(() => {
+        setError("Couldn't load your classes. Try refreshing.");
+        setLoaded(true);
+      });
   }, []);
 
   const addClass = (form) =>
@@ -59,6 +66,9 @@ export default function Classes() {
         </div>
 
         {error && <p className="classes-content-status">{error}</p>}
+        {loaded && !error && !classes.length && (
+          <p className="classes-content-status">No classes yet. Add your first class to get started.</p>
+        )}
 
         <div className="classes-grid">
           {classes.map((item, index) => (

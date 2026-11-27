@@ -72,6 +72,7 @@
 
 /* Upload buttons match the tap target height. */
 .overview-list-row-actions .btn,
+.overview-breakdown-actions .btn,
 .overview-breakdown-assessments-item-action .btn {
   height: var(--tap-target);
   padding-inline: var(--space-24);
@@ -229,6 +230,12 @@
 
 /* Upload action cell aligns to the right. */
 .overview-breakdown-assessments-item-action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Delete action sits below the assessment list, aligned right. */
+.overview-breakdown-actions {
   display: flex;
   justify-content: flex-end;
 }

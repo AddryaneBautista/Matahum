@@ -56,6 +56,29 @@
   background: var(--tint-butter);
 }
 
+/* Destructive variant: solid persimmon fill for the confirm action. */
+.btn-danger {
+  color: var(--text-on-dark);
+  background: var(--accent-persimmon);
+}
+
+/* Destructive hover feedback. */
+.btn-danger:hover {
+  opacity: 0.9;
+}
+
+/* Destructive outline variant for delete triggers. */
+.btn-danger-outline {
+  color: var(--accent-persimmon);
+  background: var(--bg-card);
+  border: 1px solid var(--accent-persimmon);
+}
+
+/* Destructive outline hover tint. */
+.btn-danger-outline:hover {
+  background: var(--tint-blush);
+}
+
 /* Dark surfaces use the yellow accent for the focus ring. */
 .btn-dark:focus-visible {
   outline-color: var(--accent-yellow);

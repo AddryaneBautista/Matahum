@@ -1,7 +1,7 @@
 /**
  * Feature: Student performance row
- * Purpose: Shows one student's average score, how many assessments were scored, and an expandable per-assessment breakdown.
- * Flow: derive the standing chip -> render the summary row -> expand on toggle to show summary tiles and each assessment's upload/score status -> upload buttons ask the parent to open the file picker.
+ * Purpose: Shows one student's average score, how many assessments were scored, and an expandable per-assessment breakdown with a delete action.
+ * Flow: derive the standing chip -> render the summary row -> expand on toggle to show summary tiles and each assessment's upload/score status -> upload buttons ask the parent to open the file picker -> the Delete student button asks the parent to confirm removal.
  * State: open is controlled by the parent; s, assessments, latest, and handlers come from props.
  * Dependencies: dropdown icon, Button, StudentRow.css.
  */
@@ -30,7 +30,15 @@ const answerStatus = (answer) => {
   return { label: "Scored", tone: "passing" };
 };
 
-export default function StudentRow({ student: s, assessments, latest, open, onToggle, onUpload }) {
+export default function StudentRow({
+  student: s,
+  assessments,
+  latest,
+  open,
+  onToggle,
+  onUpload,
+  onDrop,
+}) {
   const chip = standing(s.overall);
   // Quick upload is offered only when a latest assessment exists and the student has no answer for it.
   const canUpload = !!latest && !s.mine.some((a) => a.assessmentId === latest.id);
@@ -128,6 +136,11 @@ export default function StudentRow({ student: s, assessments, latest, open, onTo
                 </div>
               );
             })}
+          </div>
+          <div className="overview-breakdown-actions">
+            <Button variant="danger-outline" onClick={() => onDrop(s)}>
+              Delete student
+            </Button>
           </div>
         </div>
       )}
