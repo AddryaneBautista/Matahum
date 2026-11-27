@@ -1,3 +1,10 @@
+/**
+ * Feature: Class dashboard shell
+ * Purpose: Shows one class's header and tabs, and hosts the student overview and uploads sub-pages.
+ * Flow: read classId from the URL -> fetch /api/classrooms/:id -> render class name/subject -> nested route renders StudentList or MaterialList with the classroom in outlet context; a failed load redirects to the classes list.
+ * State: classroom holds the fetched class (null until loaded).
+ * Dependencies: React useEffect/useState, react-router-dom Link/NavLink/Outlet/useNavigate/useParams, TopBar, api, ROUTES, ClassDashboard.css.
+ */
 import "./ClassDashboard.css";
 
 import { useEffect, useState } from "react";
@@ -8,6 +15,7 @@ import TopBar from "../../../../components/TopBar/TopBar";
 import { api } from "../../../../lib/api";
 import { ROUTES } from "../../../../lib/constants";
 
+// NavLink adds the active modifier so the current tab can be underlined.
 const tabClass = ({ isActive }) =>
   `class-dashboard-tabs-tab${isActive ? " class-dashboard-tabs-tab-active" : ""}`;
 
@@ -19,6 +27,7 @@ export default function ClassDashboard() {
   useEffect(() => {
     api(`/api/classrooms/${classId}`)
       .then(setClassroom)
+      // Missing or inaccessible classes fall back to the classes list instead of an empty dashboard.
       .catch(() => navigate(ROUTES.CLASSES, { replace: true }));
   }, [classId, navigate]);
 
@@ -30,6 +39,7 @@ export default function ClassDashboard() {
           <Link className="class-dashboard-header-back" to={ROUTES.CLASSES}>
             ← All classes
           </Link>
+          {/* Subject is appended only after the class request resolves. */}
           <p className="class-dashboard-header-eyebrow">
             Class dashboard{classroom ? ` · ${classroom.subject}` : ""}
           </p>
@@ -40,6 +50,7 @@ export default function ClassDashboard() {
         </div>
 
         <nav className="class-dashboard-tabs">
+          {/* end keeps Overview active only on the exact class URL, not on /materials. */}
           <NavLink className={tabClass} to="" end>
             Overview
           </NavLink>
@@ -48,6 +59,7 @@ export default function ClassDashboard() {
           </NavLink>
         </nav>
 
+        {/* Sub-pages read classroom from outlet context to avoid refetching it. */}
         <Outlet context={{ classroom }} />
       </main>
     </div>

@@ -1,3 +1,4 @@
+/* Top bar shell: brand on the left, user menu on the right. */
 .top-bar {
   box-sizing: border-box;
   display: flex;
@@ -9,17 +10,20 @@
   border-bottom: var(--border-width-sm) solid var(--border-default);
 }
 
+/* Brand lockup (logo plus wordmark). */
 .top-bar-logo {
   display: flex;
   gap: var(--space-8);
   align-items: center;
 }
 
+/* Fixed logo mark dimensions. */
 .top-bar-logo-mark {
   width: var(--logo-width);
   height: var(--logo-height);
 }
 
+/* Wordmark typography. */
 .top-bar-logo-text {
   font-family: var(--font-display);
   font-size: var(--logo-text-size);

@@ -1,3 +1,10 @@
+/**
+ * Feature: Landing call to action
+ * Purpose: Encourages teachers to sign in or create an account after reading the landing content.
+ * Flow: render a dark card with eyebrow, headline, description -> Sign in and Sign up buttons link to their routes.
+ * State: none; copy and links are static.
+ * Dependencies: Button, ROUTES, CallToAction.css.
+ */
 import "./CallToAction.css";
 
 import Button from "../../../../components/Button/Button";
@@ -23,6 +30,7 @@ export default function CallToAction() {
           </p>
 
           <div className="cta-card-text-buttons">
+            {/* tone="dark" switches the buttons to the dark-surface palette. */}
             <Button href={ROUTES.LOGIN} tone="dark">
               Sign in
             </Button>

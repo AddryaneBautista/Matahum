@@ -1,3 +1,10 @@
+/**
+ * Feature: Authenticated top bar
+ * Purpose: Shows the app brand, the signed-in user's menu, and a logout action on internal pages.
+ * Flow: on mount fetch /api/auth/me -> pass the user to UserMenu -> profile menu item navigates to profile -> logout clears the token and returns to login.
+ * State: user holds the current account returned by the API (null while loading or on failure).
+ * Dependencies: React useEffect/useState, useNavigate, api, ROUTES, UserMenu, TopBar.css.
+ */
 import "./TopBar.css";
 
 import { useEffect, useState } from "react";
@@ -12,6 +19,7 @@ export default function TopBar() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
 
+  // Load the session user once; a failed request is ignored so the bar still renders.
   useEffect(() => {
     api("/api/auth/me")
       .then(setUser)
@@ -19,7 +27,9 @@ export default function TopBar() {
   }, []);
 
   const logout = () => {
+    // Removing the token is enough for the route guard to treat the session as ended.
     localStorage.removeItem("token");
+    // replace prevents Back from returning to the authenticated page.
     navigate(ROUTES.LOGIN, { replace: true });
   };
 

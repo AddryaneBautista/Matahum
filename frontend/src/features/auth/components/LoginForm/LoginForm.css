@@ -1,3 +1,4 @@
+/* "Forgot password?" link aligned to the right and pulled close to the password field. */
 .login-form-forgot {
   display: inline-flex;
   align-items: center;

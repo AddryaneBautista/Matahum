@@ -1,3 +1,10 @@
+/**
+ * Feature: Class card
+ * Purpose: Displays one class section, its subject, and student count, with a shortcut into the class dashboard.
+ * Flow: parent supplies class data and a tint -> render name/subject/count -> open button calls onOpen with the class id.
+ * State: none; item, tint, and onOpen come from props.
+ * Dependencies: dot and next icons, ClassCard.css.
+ */
 import "./ClassCard.css";
 
 import dot from "../../../../assets/dot.svg";
@@ -16,10 +23,12 @@ export default function ClassCard({ item, tint, onOpen }) {
       <div className="classes-card-footer">
         <p className="classes-card-footer-count">
           <span className="classes-card-footer-number">{item.studentCount}</span>
+          {/* Pluralize the label based on the exact student count. */}
           <span className="classes-card-footer-label">
             {item.studentCount === 1 ? "student" : "students"}
           </span>
         </p>
+        {/* aria-label keeps the icon-only button meaningful to screen readers. */}
         <button
           className="classes-card-footer-open"
           aria-label={`Open ${item.section}`}

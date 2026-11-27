@@ -1,3 +1,10 @@
+/**
+ * Feature: Reset password request
+ * Purpose: Collects the account email and starts the reset flow.
+ * Flow: submit email form -> prevent the default submit -> navigate to the OTP screen (no reset API call is made here).
+ * State: none; the email input is uncontrolled.
+ * Dependencies: useNavigate, Field, ROUTES, AuthCard.
+ */
 import { useNavigate } from "react-router-dom";
 
 import Field from "../../../../components/Field/Field";
@@ -9,6 +16,7 @@ export default function ResetForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    // Move to the code-entry step; the email value is not currently forwarded.
     navigate(ROUTES.OTP);
   };
 

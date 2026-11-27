@@ -1,3 +1,4 @@
+/* CTA section wrapper with section spacing. */
 .cta {
   box-sizing: border-box;
   display: flex;
@@ -8,6 +9,7 @@
   background: var(--bg-page);
 }
 
+/* Dark rounded card that holds the closing message. */
 .cta-card {
   box-sizing: border-box;
   display: flex;
@@ -21,6 +23,7 @@
   border-radius: var(--radius-xl);
 }
 
+/* Text column inside the card. */
 .cta-card-text {
   display: flex;
   flex-direction: column;
@@ -29,6 +32,7 @@
   min-width: 0;
 }
 
+/* Yellow uppercase eyebrow. */
 .cta-card-text-eyebrow {
   margin: 0;
   font-family: var(--font-body);
@@ -42,6 +46,7 @@
   white-space: nowrap;
 }
 
+/* Large display headline. */
 .cta-card-text-headline {
   display: flex;
   flex-direction: column;
@@ -55,15 +60,18 @@
   letter-spacing: var(--heading-cta-ls);
 }
 
+/* Headline line in the light-on-dark text color. */
 .cta-card-text-headline-line {
   display: block;
   color: var(--text-on-dark);
 }
 
+/* Second headline line uses the yellow accent. */
 .cta-card-text-headline-line-accent {
   color: var(--accent-yellow);
 }
 
+/* Supporting paragraph. */
 .cta-card-text-description {
   width: 100%;
   max-width: var(--measure-md);
@@ -76,6 +84,7 @@
   color: var(--text-on-dark);
 }
 
+/* Sign in / Sign up button row. */
 .cta-card-text-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -83,12 +92,14 @@
   align-items: flex-start;
 }
 
+/* Tablet: roomier card padding. */
 @media (min-width: 48rem) {
   .cta-card {
     padding: var(--space-48);
   }
 }
 
+/* Desktop: largest card padding. */
 @media (min-width: 64rem) {
   .cta-card {
     padding: var(--space-64);

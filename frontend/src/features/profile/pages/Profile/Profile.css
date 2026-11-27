@@ -1,3 +1,4 @@
+/* Profile page shell. */
 .profile-page {
   display: flex;
   flex-direction: column;
@@ -8,6 +9,7 @@
   background: var(--bg-page);
 }
 
+/* Main content column below the top bar. */
 .profile-content {
   box-sizing: border-box;
   display: flex;
@@ -19,6 +21,7 @@
   padding: var(--space-32) var(--layout-padding-x) var(--space-48);
 }
 
+/* Back link to the classes list. */
 .profile-back {
   display: inline-flex;
   align-items: center;
@@ -29,12 +32,14 @@
   white-space: nowrap;
 }
 
+/* Positioning context for the title highlight. */
 .profile-title {
   position: relative;
   display: flex;
   width: fit-content;
 }
 
+/* Marker highlight behind the page title. */
 .profile-title-highlight {
   position: absolute;
   top: 55%;
@@ -44,6 +49,7 @@
   height: 55%;
 }
 
+/* Page title above the highlight layer. */
 .profile-title-text {
   position: relative;
   font-family: var(--font-display);
@@ -53,6 +59,7 @@
   letter-spacing: var(--heading-l-ls);
 }
 
+/* Load/save error message. */
 .profile-status {
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
@@ -60,6 +67,7 @@
   color: var(--accent-persimmon);
 }
 
+/* Profile edit card. */
 .profile-form {
   box-sizing: border-box;
   display: flex;
@@ -73,12 +81,14 @@
   border-radius: var(--radius-lg);
 }
 
+/* Name fields wrap into a responsive grid. */
 .profile-form-names {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: var(--space-16);
 }
 
+/* Save/cancel button row. */
 .profile-form-actions {
   display: flex;
   flex-wrap: wrap;

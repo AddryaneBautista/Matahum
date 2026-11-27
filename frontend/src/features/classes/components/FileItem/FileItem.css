@@ -1,3 +1,4 @@
+/* File row: wraps icon, text, and actions on narrow screens. */
 .file-item {
   display: flex;
   flex-wrap: wrap;
@@ -9,6 +10,7 @@
   border-radius: var(--radius-lg);
 }
 
+/* Text block grows to fill space while staying shrinkable. */
 .file-item-text {
   display: flex;
   flex: 1 1 10rem;
@@ -17,6 +19,7 @@
   min-width: 0;
 }
 
+/* File title wraps long names. */
 .file-item-title {
   font-size: var(--body-l-size);
   font-weight: var(--weight-medium);
@@ -24,12 +27,14 @@
   overflow-wrap: anywhere;
 }
 
+/* Muted file-type label. */
 .file-item-type {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
   color: var(--text-on-light-muted);
 }
 
+/* Status chip and remove button, pushed to the right edge. */
 .file-item-actions {
   display: flex;
   gap: var(--space-12);
@@ -37,6 +42,7 @@
   margin-left: auto;
 }
 
+/* Outlined "Uploaded" status chip. */
 .file-item-chip {
   padding: var(--space-4) var(--space-8);
   font-size: var(--label-size);

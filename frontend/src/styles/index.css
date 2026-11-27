@@ -1,20 +1,24 @@
+/* Global reset: predictable box sizing for every element. */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Root containers fill the available width. */
 html,
 body,
 #root {
   width: 100%;
 }
 
+/* Prevent mobile browsers from auto-inflating text. */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
+/* Base page typography and colors come from design tokens. */
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -23,10 +27,12 @@ body {
   background: var(--bg-page);
 }
 
+/* The app root always fills at least one viewport height. */
 #root {
   min-height: 100vh;
 }
 
+/* Form controls inherit the page font instead of browser defaults. */
 body,
 button,
 input,
@@ -35,6 +41,7 @@ select {
   font: inherit;
 }
 
+/* Remove default control margins so layouts control spacing. */
 button,
 input,
 textarea,
@@ -42,21 +49,25 @@ select {
   margin: 0;
 }
 
+/* Keep control label casing as authored. */
 button,
 select {
   text-transform: none;
 }
 
+/* Buttons are clickable and borderless by default; components add their own borders. */
 button {
   cursor: pointer;
   border: 0;
 }
 
+/* Links inherit surrounding text styling. */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Media elements are block-level and never overflow their container. */
 img,
 picture,
 video,
@@ -66,6 +77,7 @@ svg {
   max-width: 100%;
 }
 
+/* Lists are unstyled and unspaced by default. */
 ul,
 ol {
   padding: 0;
@@ -73,6 +85,7 @@ ol {
   list-style: none;
 }
 
+/* Headings and paragraphs start without browser margins. */
 h1,
 h2,
 h3,

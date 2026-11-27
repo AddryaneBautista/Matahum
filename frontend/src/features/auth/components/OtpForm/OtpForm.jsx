@@ -1,3 +1,10 @@
+/**
+ * Feature: OTP verification screen
+ * Purpose: Presents a six-digit code entry step after a reset request.
+ * Flow: render six single-character inputs -> submit currently only prevents the default form action (no verification request is made).
+ * State: none; digit values are uncontrolled and not read by this component.
+ * Dependencies: AuthCard, OtpForm.css.
+ */
 import "./OtpForm.css";
 
 import AuthCard from "../AuthCard/AuthCard";
@@ -5,6 +12,7 @@ import AuthCard from "../AuthCard/AuthCard";
 const DIGIT_COUNT = 6;
 
 export default function OtpForm() {
+  // Keeps the page from reloading; verification wiring is not present in this component.
   const handleSubmit = (e) => e.preventDefault();
 
   return (
@@ -17,6 +25,7 @@ export default function OtpForm() {
       onSubmit={handleSubmit}
     >
       <div className="otp-form-digits">
+        {/* Six one-character boxes; only the first opts into one-time-code autofill. */}
         {Array.from({ length: DIGIT_COUNT }, (_, index) => (
           <input
             key={index}

@@ -1,3 +1,10 @@
+/**
+ * Feature: Landing page
+ * Purpose: Presents the public marketing page for teachers before they sign in.
+ * Flow: render Navbar -> main content sections (Hero, Features, HowItWorks, CallToAction) -> Footer.
+ * State: none; all sections are static.
+ * Dependencies: CallToAction, Features, Footer, Hero, HowItWorks, Navbar.
+ */
 import CallToAction from "../components/CallToAction/CallToAction";
 import Features from "../components/Features/Features";
 import Footer from "../components/Footer/Footer";
