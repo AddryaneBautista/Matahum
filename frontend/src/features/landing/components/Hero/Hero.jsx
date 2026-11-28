@@ -1,3 +1,10 @@
+/**
+ * Feature: Landing hero
+ * Purpose: Introduces the product message and gives visitors the primary sign-in and sign-up actions.
+ * Flow: render headline with highlight/annotation -> description -> two CTA buttons linking to login and register.
+ * State: none; content and links are static.
+ * Dependencies: highlight and arrow assets, Button, ROUTES, Hero.css.
+ */
 import "./Hero.css";
 
 import highlight from "../../../../assets/highlight.svg";
@@ -16,6 +23,7 @@ export default function Hero() {
             <img src={highlight} alt="" className="hero-text-headline-line-highlight-image" />
             <span className="hero-text-headline-line-highlight-text">understanding.</span>
           </span>
+          {/* Note and arrow are hidden until the widest breakpoint (see Hero.css). */}
           <span className="hero-text-headline-note">Fluent, but missing the point?</span>
           <span className="hero-text-headline-arrow">
             <img src={arrow} alt="" />
@@ -28,6 +36,7 @@ export default function Hero() {
         </p>
 
         <div className="hero-text-buttons">
+          {/* Internal paths are handled by the shared Button as router links. */}
           <Button href={ROUTES.LOGIN}>Sign in</Button>
           <Button href={ROUTES.REGISTER} variant="secondary">
             Sign up

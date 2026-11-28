@@ -1,3 +1,10 @@
+/**
+ * Feature: Profile
+ * Purpose: Lets a signed-in teacher view and update their name and email.
+ * Flow: on mount GET /api/auth/me -> fill the editable form -> submit PUT /api/auth/me -> store the returned token -> navigate to classes; load/save failures show an inline message.
+ * State: form is null until the profile loads, then holds firstName/middleName/lastName/email; error shows load or save failures.
+ * Dependencies: React useEffect/useState, react-router-dom Link/useNavigate, TopBar, Field, Button, api, ROUTES, Profile.css.
+ */
 import "./Profile.css";
 
 import { useEffect, useState } from "react";
@@ -12,11 +19,13 @@ import { ROUTES } from "../../../../lib/constants";
 
 export default function Profile() {
   const navigate = useNavigate();
+  // Null means the profile has not loaded yet; the form is hidden in that state.
   const [form, setForm] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
     api("/api/auth/me")
+      // Convert a missing middle name to an empty string so the input stays controlled.
       .then((u) =>
         setForm({
           firstName: u.firstName,
@@ -28,6 +37,7 @@ export default function Profile() {
       .catch(() => setError("Couldn't load your profile. Try refreshing."));
   }, []);
 
+  // Shared change handler keyed by each input's name.
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const submit = (e) => {
@@ -38,6 +48,7 @@ export default function Profile() {
       body: { ...form, middleName: form.middleName.trim() || null },
     })
       .then(({ token }) => {
+        // The update returns a fresh token, so replace the stored one before navigating.
         localStorage.setItem("token", token);
         navigate(ROUTES.CLASSES);
       })
@@ -59,9 +70,11 @@ export default function Profile() {
 
         {error && <p className="profile-status">{error}</p>}
 
+        {/* Wait for the profile request so inputs never start uncontrolled. */}
         {form && (
           <form className="profile-form" onSubmit={submit}>
             <div className="profile-form-names">
+              {/* required and maxLength rely on native browser validation. */}
               <Field
                 id="firstName"
                 label="First name"
@@ -101,6 +114,7 @@ export default function Profile() {
             />
             <div className="profile-form-actions">
               <Button type="submit">Save changes</Button>
+              {/* Cancel is a router link back to the classes list, not a form reset. */}
               <Button href={ROUTES.CLASSES} variant="secondary">
                 Cancel
               </Button>

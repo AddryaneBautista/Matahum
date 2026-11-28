@@ -1,3 +1,4 @@
+/* Dashboard page: top bar above a full-height content column. */
 .class-dashboard {
   display: flex;
   flex-direction: column;
@@ -10,6 +11,7 @@
   background: var(--bg-page);
 }
 
+/* Main content column below the top bar. */
 .class-dashboard-content {
   display: flex;
   flex: 1;
@@ -19,6 +21,7 @@
   padding: var(--space-32) var(--layout-padding-x) var(--space-48);
 }
 
+/* Header block: back link, eyebrow, and highlighted class name. */
 .class-dashboard-header {
   display: flex;
   flex-direction: column;
@@ -27,6 +30,7 @@
   min-width: 0;
 }
 
+/* Back link to the classes list with a full tap target. */
 .class-dashboard-header-back {
   display: inline-flex;
   align-items: center;
@@ -35,6 +39,29 @@
   white-space: nowrap;
 }
 
+.class-dashboard-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.class-dashboard-header-titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.class-dashboard-header-row .btn {
+  height: var(--tap-target);
+  padding-inline: var(--space-24);
+  margin-left: auto;
+}
+
+/* Uppercase eyebrow above the class name. */
 .class-dashboard-header-eyebrow {
   font-size: var(--label-size);
   font-weight: var(--weight-bold);
@@ -43,12 +70,14 @@
   letter-spacing: var(--label-ls);
 }
 
+/* Positioning context for the highlight image behind the title. */
 .class-dashboard-header-title {
   position: relative;
   display: flex;
   max-width: 100%;
 }
 
+/* Marker highlight sits behind the lower half of the class name. */
 .class-dashboard-header-title-highlight {
   position: absolute;
   top: 55%;
@@ -58,6 +87,7 @@
   height: 55%;
 }
 
+/* Class name text above the highlight layer. */
 .class-dashboard-header-title-text {
   position: relative;
   font-family: var(--font-display);
@@ -68,6 +98,7 @@
   overflow-wrap: anywhere;
 }
 
+/* Tab row with a bottom divider and horizontal scroll when space is tight. */
 .class-dashboard-tabs {
   display: flex;
   gap: var(--space-32);
@@ -75,6 +106,7 @@
   border-bottom: var(--border-width-sm) solid var(--border-default);
 }
 
+/* Inactive tab styling. */
 .class-dashboard-tabs-tab {
   flex-shrink: 0;
   padding-bottom: var(--space-12);
@@ -84,6 +116,7 @@
   border-bottom: 3px solid transparent;
 }
 
+/* Active tab underline. */
 .class-dashboard-tabs-tab-active {
   color: var(--text-on-light);
   border-bottom-color: var(--accent-yellow);

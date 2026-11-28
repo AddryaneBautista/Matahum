@@ -1,4 +1,6 @@
+/* Design tokens: global spacing, type, color, and layout values used across the app. */
 :root {
+  /* Spacing scale. */
   --space-4: 4px;
   --space-8: 8px;
   --space-12: 12px;
@@ -9,24 +11,29 @@
   --space-64: 64px;
   --space-80: 80px;
 
+  /* Responsive layout spacing. */
   --layout-padding-x: clamp(16px, 5vw, 80px);
   --container-padding: clamp(16px, 5vw, 80px);
   --content-gap: clamp(24px, 3vw, 48px);
   --section-spacing-y: clamp(48px, 8vw, 96px);
 
+  /* Text measure and card sizing. */
   --measure-sm: 20rem;
   --measure-md: 32.5rem;
   --card-min: 17.5rem;
 
+  /* Max container widths. */
   --container-sm: 640px;
   --container-md: 768px;
   --container-lg: 1024px;
   --container-xl: 1200px;
 
+  /* Breakpoint reference values. */
   --breakpoint-mobile: 35rem;
   --breakpoint-tablet: 48rem;
   --breakpoint-desktop: 80rem;
 
+  /* Corner radii. */
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -34,102 +41,125 @@
   --radius-xl: 24px;
   --radius-pill: 1000px;
 
+  /* Border widths. */
   --border-width-sm: 1px;
   --border-width-md: 2px;
 
+  /* Stacking layers for raised elements and the navbar. */
   --z-raised: 1;
   --z-nav: 100;
 
+  /* Shared elevation and motion timing. */
   --shadow-menu: 0 12px 24px rgb(20 33 61 / 8%);
   --transition-fast: 0.15s ease;
 
+  /* Icon and tap-target sizing. */
   --icon-sm: 16px;
   --icon-md: 18px;
   --icon-lg: 24px;
   --tap-target: 44px;
 
+  /* Logo lockup sizing. */
   --logo-height: 28px;
   --logo-width: 33.55px;
   --logo-text-size: clamp(1.125rem, 1vw + 1rem, 1.375rem);
 
+  /* Font families. */
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-body: "DM Sans", sans-serif;
 
+  /* Variable-font axis settings. */
   --fvs-display: "opsz" 14, "wdth" 100;
   --fvs-body: "opsz" 14;
 
+  /* Font weights. */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
   --weight-extrabold: 800;
 
+  /* Small heading scale. */
   --heading-s-size: clamp(1.125rem, 0.625vw + 1rem, 1.5rem);
   --heading-s-lh: 1.17;
   --heading-s-ls: -0.02em;
   --heading-s-weight: var(--weight-bold);
 
+  /* Medium heading scale. */
   --heading-m-size: clamp(1.5rem, 1.25vw + 1.25rem, 2.25rem);
   --heading-m-lh: 1.1;
   --heading-m-ls: -0.03em;
   --heading-m-weight: var(--weight-bold);
 
+  /* Large heading scale. */
   --heading-l-size: clamp(1.75rem, 1.25vw + 1.5rem, 2.5rem);
   --heading-l-lh: 1;
   --heading-l-ls: -0.025em;
   --heading-l-weight: var(--weight-bold);
 
+  /* Extra-large hero heading scale. */
   --heading-xl-size: clamp(2.25rem, 3.75vw + 1.5rem, 4.5rem);
   --heading-xl-lh: 1;
   --heading-xl-ls: -0.035em;
   --heading-xl-weight: var(--weight-extrabold);
 
+  /* Call-to-action heading scale. */
   --heading-cta-size: clamp(2rem, 2.5vw + 1.5rem, 3.5rem);
   --heading-cta-lh: 1.07;
   --heading-cta-ls: -0.035em;
   --heading-cta-weight: var(--weight-extrabold);
 
+  /* Medium body text scale. */
   --body-m-size: clamp(0.8125rem, 0.2vw + 0.75rem, 0.875rem);
   --body-m-lh: 1.7;
   --body-m-ls: 0;
   --body-m-regular-weight: var(--weight-regular);
   --body-m-bold-weight: var(--weight-bold);
 
+  /* Large body text scale. */
   --body-l-size: clamp(0.9375rem, 0.3125vw + 0.875rem, 1.125rem);
   --body-l-lh: 1.5;
   --body-l-ls: 0;
   --body-l-regular-weight: var(--weight-regular);
   --body-l-bold-weight: var(--weight-bold);
 
+  /* Caption text scale. */
   --caption-size: clamp(0.625rem, 0.2vw + 0.5625rem, 0.6875rem);
   --caption-lh: 2;
   --caption-ls: 0;
   --caption-regular-weight: var(--weight-medium);
   --caption-bold-weight: var(--weight-bold);
 
+  /* Label and chip text scale. */
   --label-size: clamp(0.6875rem, 0.2vw + 0.625rem, 0.75rem);
   --label-lh: 1.33;
   --label-ls: 0.1em;
   --chip-ls: 0.033em;
 
+  /* Display numeral scale. */
   --numeral-m-size: clamp(2rem, 2.5vw + 1.5rem, 3.5rem);
   --numeral-l-size: clamp(4.5rem, 5vw + 3.5rem, 7.5rem);
   --numeral-lh: 1;
   --numeral-ls: -0.035em;
 
+  /* Text colors for light and dark surfaces. */
   --text-on-light: #14213d;
   --text-on-light-muted: #555b6e;
   --text-on-dark: #faf7f2;
   --text-on-dark-muted: #b5b7bc;
 
+  /* Page and card backgrounds. */
   --bg-page: #faf7f2;
   --bg-card: #ffffff;
 
+  /* Default border color. */
   --border-default: #e4dccf;
 
+  /* Brand accent colors. */
   --accent-persimmon: #b5522f;
   --accent-yellow: #fad55a;
 
+  /* Decorative tint backgrounds. */
   --tint-sand: #efe7d8;
   --tint-blush: #f5ddd6;
   --tint-blue: #dce8f2;

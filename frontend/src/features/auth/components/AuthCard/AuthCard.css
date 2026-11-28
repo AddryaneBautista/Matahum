@@ -1,3 +1,4 @@
+/* Auth card container: centered column with a card surface and capped width. */
 .auth-card {
   display: flex;
   flex-direction: column;
@@ -11,18 +12,21 @@
   border-radius: var(--radius-lg);
 }
 
+/* Brand row at the top of the card. */
 .auth-card-logo {
   display: flex;
   gap: var(--space-8);
   align-items: center;
 }
 
+/* Logo mark keeps its aspect ratio at a fixed height. */
 .auth-card-logo-mark {
   flex-shrink: 0;
   width: var(--logo-width);
   height: var(--logo-height);
 }
 
+/* Wordmark styling. */
 .auth-card-logo-text {
   font-family: var(--font-display);
   font-size: var(--logo-text-size);
@@ -31,12 +35,14 @@
   letter-spacing: -0.03em;
 }
 
+/* Heading block for the title and optional description. */
 .auth-card-heading {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
 }
 
+/* Card title typography. */
 .auth-card-title {
   font-family: var(--font-display);
   font-size: var(--heading-l-size);
@@ -46,6 +52,7 @@
   letter-spacing: var(--heading-l-ls);
 }
 
+/* Yellow marker effect behind the title text. */
 .auth-card-title-text {
   padding-inline: var(--space-4);
   margin-inline: calc(-1 * var(--space-4));
@@ -54,12 +61,14 @@
   box-decoration-break: clone;
 }
 
+/* Muted supporting copy under the title. */
 .auth-card-description {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
   color: var(--text-on-light-muted);
 }
 
+/* Primary submit action spanning the card width. */
 .auth-card-submit {
   width: 100%;
   min-height: 48px;
@@ -72,10 +81,12 @@
   transition: opacity var(--transition-fast);
 }
 
+/* Submit hover feedback. */
 .auth-card-submit:hover {
   opacity: 0.9;
 }
 
+/* Inline error message shown after a failed submit. */
 .auth-card-error {
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
@@ -83,6 +94,7 @@
   color: var(--accent-persimmon);
 }
 
+/* Footer prompt and link row. */
 .auth-card-footer {
   display: flex;
   flex-wrap: wrap;
@@ -96,11 +108,13 @@
   text-align: center;
 }
 
+/* Muted "Don't have an account?" style prompt. */
 .auth-card-footer-prompt {
   font-weight: var(--weight-regular);
   color: var(--text-on-light-muted);
 }
 
+/* Footer action link rendered as a bare button. */
 .auth-card-footer-link {
   padding: 0;
   font-weight: var(--weight-medium);

@@ -1,3 +1,4 @@
+/* Assessment creation card. */
 .assessment-form {
   display: flex;
   flex-direction: column;
@@ -8,12 +9,14 @@
   border-radius: var(--radius-lg);
 }
 
+/* Form heading. */
 .assessment-form-title {
   font-size: var(--body-l-size);
   font-weight: var(--weight-semibold);
   line-height: var(--body-l-lh);
 }
 
+/* Action row defaults to a full-width button on small screens. */
 .assessment-form-actions {
   display: flex;
 }
@@ -22,6 +25,7 @@
   width: 100%;
 }
 
+/* Wider screens right-align the action at its natural width. */
 @media (min-width: 35rem) {
   .assessment-form-actions {
     justify-content: flex-end;

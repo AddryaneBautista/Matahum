@@ -1,3 +1,4 @@
+/* Class card base: colored surface with header and footer pushed apart. */
 .classes-card {
   box-sizing: border-box;
   display: flex;
@@ -9,6 +10,7 @@
   border-radius: var(--radius-lg);
 }
 
+/* Tint variants assigned by the classes grid in rotation. */
 .classes-card-butter {
   background: var(--tint-butter);
 }
@@ -25,6 +27,7 @@
   background: var(--tint-sand);
 }
 
+/* Header row: titles on the left, decorative dots on the right. */
 .classes-card-header {
   display: flex;
   gap: var(--space-12);
@@ -32,6 +35,7 @@
   justify-content: space-between;
 }
 
+/* Title stack must be allowed to shrink so long names wrap. */
 .classes-card-header-titles {
   display: flex;
   flex-direction: column;
@@ -39,6 +43,7 @@
   min-width: 0;
 }
 
+/* Section name. */
 .classes-card-header-name {
   font-size: var(--body-l-size);
   font-weight: var(--weight-medium);
@@ -46,17 +51,20 @@
   overflow-wrap: anywhere;
 }
 
+/* Subject line. */
 .classes-card-header-subject {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
 }
 
+/* Decorative dot cluster. */
 .classes-card-header-dots {
   flex-shrink: 0;
   width: var(--space-48);
   height: auto;
 }
 
+/* Footer row: count on the left, open action on the right. */
 .classes-card-footer {
   display: flex;
   gap: var(--space-12);
@@ -64,12 +72,14 @@
   justify-content: space-between;
 }
 
+/* Count number and label aligned on their baselines. */
 .classes-card-footer-count {
   display: flex;
   gap: var(--space-8);
   align-items: baseline;
 }
 
+/* Large display-style student number. */
 .classes-card-footer-number {
   font-family: var(--font-display);
   font-size: var(--heading-l-size);
@@ -78,11 +88,13 @@
   letter-spacing: var(--heading-l-ls);
 }
 
+/* "student"/"students" label. */
 .classes-card-footer-label {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
 }
 
+/* Circular open-class button. */
 .classes-card-footer-open {
   display: flex;
   flex-shrink: 0;
@@ -94,6 +106,7 @@
   border-radius: var(--radius-pill);
 }
 
+/* Arrow icon inside the open button. */
 .classes-card-footer-open-icon {
   width: var(--icon-lg);
   height: var(--icon-lg);

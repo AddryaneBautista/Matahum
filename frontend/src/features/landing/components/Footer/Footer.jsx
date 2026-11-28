@@ -1,8 +1,16 @@
+/**
+ * Feature: Landing footer
+ * Purpose: Closes the landing page with the brand, a short tagline, grouped links, and legal copy.
+ * Flow: render brand block -> map LINK_COLUMNS into link groups -> render bottom note and copyright.
+ * State: none; LINK_COLUMNS is a module-level constant.
+ * Dependencies: logo, ROUTES, Footer.css.
+ */
 import "./Footer.css";
 
 import logo from "../../../../assets/logo.svg";
 import { ROUTES } from "../../../../lib/constants";
 
+// TODO: verify intended targets; most footer hrefs are currently empty placeholders.
 const LINK_COLUMNS = [
   {
     heading: "Product",
@@ -41,6 +49,7 @@ export default function Footer() {
         </div>
 
         <nav className="footer-top-links">
+          {/* Each group renders its heading followed by its links. */}
           {LINK_COLUMNS.map((col) => (
             <div key={col.heading} className="footer-top-links-column">
               <p className="footer-top-links-column-heading">{col.heading}</p>

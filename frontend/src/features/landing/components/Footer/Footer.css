@@ -1,3 +1,4 @@
+/* Footer shell. */
 .footer {
   box-sizing: border-box;
   display: flex;
@@ -8,6 +9,7 @@
   background: var(--bg-page);
 }
 
+/* Top area: brand block plus link columns (stacks on mobile). */
 .footer-top {
   display: flex;
   flex-direction: column;
@@ -16,6 +18,7 @@
   width: 100%;
 }
 
+/* Brand block. */
 .footer-top-brand {
   display: flex;
   flex-direction: column;
@@ -23,6 +26,7 @@
   align-items: flex-start;
 }
 
+/* Brand link lockup. */
 .footer-top-brand-logo {
   display: flex;
   gap: var(--space-8);
@@ -30,12 +34,14 @@
   text-decoration: none;
 }
 
+/* Logo mark sizing. */
 .footer-top-brand-logo-mark {
   display: block;
   width: var(--logo-width);
   height: var(--logo-height);
 }
 
+/* Wordmark typography. */
 .footer-top-brand-logo-text {
   font-family: var(--font-display);
   font-size: var(--logo-text-size);
@@ -46,6 +52,7 @@
   white-space: nowrap;
 }
 
+/* Short brand description. */
 .footer-top-brand-tagline {
   width: 100%;
   max-width: var(--measure-sm);
@@ -58,6 +65,7 @@
   color: var(--text-on-light-muted);
 }
 
+/* Link columns wrap on narrow screens. */
 .footer-top-links {
   display: flex;
   flex-wrap: wrap;
@@ -66,6 +74,7 @@
   white-space: nowrap;
 }
 
+/* Single link column. */
 .footer-top-links-column {
   display: flex;
   flex-direction: column;
@@ -73,6 +82,7 @@
   align-items: flex-start;
 }
 
+/* Column heading. */
 .footer-top-links-column-heading {
   margin: 0;
   font-family: var(--font-body);
@@ -85,6 +95,7 @@
   letter-spacing: var(--label-ls);
 }
 
+/* Column link. */
 .footer-top-links-column-link {
   font-family: var(--font-body);
   font-size: var(--body-m-size);
@@ -96,11 +107,13 @@
   transition: color var(--transition-fast);
 }
 
+/* Link hover/focus emphasis. */
 .footer-top-links-column-link:hover,
 .footer-top-links-column-link:focus-visible {
   color: var(--text-on-light);
 }
 
+/* Bottom bar with the mission note and copyright. */
 .footer-bottom {
   display: flex;
   flex-direction: column;
@@ -120,6 +133,7 @@
   margin: 0;
 }
 
+/* Tablet: brand and links sit side by side, bottom bar becomes a row. */
 @media (min-width: 48rem) {
   .footer-top {
     flex-direction: row;
@@ -140,12 +154,14 @@
   }
 }
 
+/* Desktop: more breathing room between link columns. */
 @media (min-width: 64rem) {
   .footer-top-links {
     gap: var(--space-64);
   }
 }
 
+/* Respect reduced-motion preferences. */
 @media (prefers-reduced-motion: reduce) {
   .footer-top-links-column-link {
     transition: none;

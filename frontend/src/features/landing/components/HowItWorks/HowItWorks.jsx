@@ -1,3 +1,10 @@
+/**
+ * Feature: How it works
+ * Purpose: Explains the teacher workflow in three numbered steps.
+ * Flow: render the section header -> map the static STEPS list to cards -> add a connector arrow between adjacent steps.
+ * State: none; STEPS is a module-level constant.
+ * Dependencies: next icon, HowItWorks.css.
+ */
 import "./HowItWorks.css";
 
 import next from "../../../../assets/icons/next.svg";
@@ -44,6 +51,7 @@ export default function HowItWorks() {
             <h3 className="how-steps-card-title">{step.title}</h3>
             <p className="how-steps-card-text">{step.text}</p>
 
+            {/* Connector appears only between steps, never after the last card. */}
             {i < STEPS.length - 1 && (
               <span className="how-steps-card-arrow">
                 <img src={next} alt="" />

@@ -1,3 +1,4 @@
+/* Tinted circular badge that frames an icon. */
 .icon-badge {
   display: flex;
   flex-shrink: 0;
@@ -9,6 +10,7 @@
   border-radius: var(--radius-pill);
 }
 
+/* Icon sizing inside the badge. */
 .icon-badge img {
   width: var(--icon-lg);
   height: var(--icon-lg);
