@@ -22,6 +22,9 @@ public class SchoolClass {
   @Column(name = "id", nullable = false)
   private Long id;
 
+  @Column(name = "class_code", nullable = false, unique = true, length = 13)
+  private String classCode;
+
   @Column(name = "section", nullable = false, length = 100)
   private String section;
 
@@ -40,6 +43,14 @@ public class SchoolClass {
 
   public Long getId() {
     return id;
+  }
+
+  public String getClassCode() {
+    return classCode;
+  }
+
+  public void setClassCode(String classCode) {
+    this.classCode = classCode;
   }
 
   public String getSection() {

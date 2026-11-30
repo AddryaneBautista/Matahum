@@ -37,6 +37,19 @@ public class AccessService {
     return classes.findById(id).orElseThrow(() -> ApiException.notFound("Class not found"));
   }
 
+  public SchoolClass findClass(String classReference) {
+    var schoolClass = classes.findByClassCode(classReference);
+    if (schoolClass.isPresent()) {
+      return schoolClass.get();
+    }
+
+    try {
+      return findClass(Long.valueOf(classReference));
+    } catch (NumberFormatException e) {
+      throw ApiException.notFound("Class not found");
+    }
+  }
+
   public void requireOwner(SchoolClass schoolClass, Teacher teacher) {
     if (!schoolClass.getTeacher().getId().equals(teacher.getId())) {
       throw ApiException.forbidden("You do not own this class");
@@ -46,6 +59,13 @@ public class AccessService {
   public SchoolClass ownedClass(Long id, Authentication auth) {
     var t = currentTeacher(auth);
     var c = findClass(id);
+    requireOwner(c, t);
+    return c;
+  }
+
+  public SchoolClass ownedClass(String classReference, Authentication auth) {
+    var t = currentTeacher(auth);
+    var c = findClass(classReference);
     requireOwner(c, t);
     return c;
   }
