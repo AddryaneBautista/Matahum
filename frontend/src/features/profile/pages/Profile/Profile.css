@@ -17,8 +17,12 @@
   flex-direction: column;
   gap: var(--content-gap);
   align-items: flex-start;
+  width: 100%;
   min-width: 0;
-  padding: var(--space-32) var(--layout-padding-x) var(--space-48);
+  max-width: 800px;
+  padding: var(--space-32) calc((800px - var(--container-sm)) / 2) var(--space-48);
+  /* Center the column while side padding keeps the card at its own max-width. */
+  margin: 0 auto;
 }
 
 /* Back link to the classes list. */
@@ -93,4 +97,19 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-12);
+}
+
+/* On narrow screens, shrink the centered column and use standard side padding. */
+@media (max-width: 800px) {
+  .profile-content {
+    max-width: calc(var(--container-sm) + 2 * var(--space-16));
+    padding-inline: var(--space-16);
+  }
+}
+
+/* Stack the name fields into a single column on small screens. */
+@media (max-width: 600px) {
+  .profile-form-names {
+    grid-template-columns: 1fr;
+  }
 }
