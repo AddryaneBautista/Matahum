@@ -37,7 +37,9 @@ public class AssessmentController {
 
   @PostMapping("/api/classrooms/{classId}/assessments")
   public ResponseEntity<AssessmentResponse> create(
-      @PathVariable Long classId, @Valid @RequestBody AssessmentRequest req, Authentication auth) {
+      @PathVariable String classId,
+      @Valid @RequestBody AssessmentRequest req,
+      Authentication auth) {
     Assessment a = new Assessment();
     a.setSchoolClass(access.ownedClass(classId, auth));
     a.setTitle(req.title());
@@ -47,9 +49,9 @@ public class AssessmentController {
   }
 
   @GetMapping("/api/classrooms/{classId}/assessments")
-  public List<AssessmentResponse> list(@PathVariable Long classId, Authentication auth) {
-    access.ownedClass(classId, auth);
-    return assessments.findBySchoolClassIdOrderByIdDesc(classId).stream()
+  public List<AssessmentResponse> list(@PathVariable String classId, Authentication auth) {
+    SchoolClass schoolClass = access.ownedClass(classId, auth);
+    return assessments.findBySchoolClassIdOrderByIdDesc(schoolClass.getId()).stream()
         .map(AssessmentResponse::from)
         .toList();
   }
