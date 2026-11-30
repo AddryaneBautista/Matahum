@@ -19,6 +19,11 @@
   align-items: center;
 }
 
+.auth-card-logo:focus-visible {
+  outline: 2px solid var(--text-on-light);
+  outline-offset: 2px;
+}
+
 /* Logo mark keeps its aspect ratio at a fixed height. */
 .auth-card-logo-mark {
   flex-shrink: 0;
@@ -50,15 +55,6 @@
   line-height: var(--heading-l-lh);
   color: var(--text-on-light);
   letter-spacing: var(--heading-l-ls);
-}
-
-/* Yellow marker effect behind the title text. */
-.auth-card-title-text {
-  padding-inline: var(--space-4);
-  margin-inline: calc(-1 * var(--space-4));
-  background: linear-gradient(transparent 50%, var(--accent-yellow) 50%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 /* Muted supporting copy under the title. */

@@ -10,8 +10,8 @@ import "./ClassDashboard.css";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate, useParams } from "react-router-dom";
 
-import highlight from "../../../../assets/highlight.svg";
 import Button from "../../../../components/Button/Button";
+import CircleButton from "../../../../components/CircleButton/CircleButton";
 import ConfirmDialog from "../../../../components/ConfirmDialog/ConfirmDialog";
 import TopBar from "../../../../components/TopBar/TopBar";
 import { api } from "../../../../lib/api";
@@ -46,7 +46,8 @@ export default function ClassDashboard() {
       <main className="class-dashboard-content">
         <div className="class-dashboard-header">
           <Link className="class-dashboard-header-back" to={ROUTES.CLASSES}>
-            ← All classes
+            <CircleButton back />
+            <span>Back</span>
           </Link>
           <div className="class-dashboard-header-row">
             <div className="class-dashboard-header-titles">
@@ -55,8 +56,9 @@ export default function ClassDashboard() {
                 Class dashboard{classroom ? ` · ${classroom.subject}` : ""}
               </p>
               <h1 className="class-dashboard-header-title">
-                <img className="class-dashboard-header-title-highlight" src={highlight} alt="" />
-                <span className="class-dashboard-header-title-text">{classroom?.name}</span>
+                <span className="class-dashboard-header-title-text title-highlight">
+                  {classroom ? `Grade ${classroom.name}` : ""}
+                </span>
               </h1>
             </div>
             {classroom && (
@@ -73,7 +75,7 @@ export default function ClassDashboard() {
             Overview
           </NavLink>
           <NavLink className={tabClass} to="materials">
-            Uploads
+            Class materials
           </NavLink>
         </nav>
 

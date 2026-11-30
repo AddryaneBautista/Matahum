@@ -95,3 +95,14 @@ h6,
 p {
   margin: 0;
 }
+
+.title-highlight {
+  padding-inline: var(--space-4);
+  margin-inline: calc(-1 * var(--space-4));
+  background-image: linear-gradient(var(--accent-yellow), var(--accent-yellow));
+  background-repeat: no-repeat;
+  background-position: 0 22px;
+  background-size: 100% 23px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

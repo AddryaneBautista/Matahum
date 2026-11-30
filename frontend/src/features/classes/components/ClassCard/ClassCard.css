@@ -10,6 +10,11 @@
   border-radius: var(--radius-lg);
 }
 
+.classes-card:focus-visible {
+  outline: 2px solid var(--text-on-light);
+  outline-offset: 2px;
+}
+
 /* Tint variants assigned by the classes grid in rotation. */
 .classes-card-butter {
   background: var(--tint-butter);
@@ -92,22 +97,4 @@
 .classes-card-footer-label {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
-}
-
-/* Circular open-class button. */
-.classes-card-footer-open {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: var(--tap-target);
-  height: var(--tap-target);
-  background: var(--bg-page);
-  border-radius: var(--radius-pill);
-}
-
-/* Arrow icon inside the open button. */
-.classes-card-footer-open-icon {
-  width: var(--icon-lg);
-  height: var(--icon-lg);
 }

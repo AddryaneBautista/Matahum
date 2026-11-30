@@ -8,12 +8,10 @@
 import "./Classes.css";
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 
-import highlight from "../../../../assets/highlight.svg";
 import TopBar from "../../../../components/TopBar/TopBar";
 import { api } from "../../../../lib/api";
-import { ROUTES } from "../../../../lib/constants";
+import { getSchoolYear } from "../../../../lib/schoolYear";
 import AddClass from "../../components/AddClass/AddClass";
 import ClassCard from "../../components/ClassCard/ClassCard";
 
@@ -21,7 +19,6 @@ import ClassCard from "../../components/ClassCard/ClassCard";
 const TINTS = ["butter", "blue", "blush", "sand"];
 
 export default function Classes() {
-  const navigate = useNavigate();
   const [classes, setClasses] = useState([]);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
@@ -58,26 +55,22 @@ export default function Classes() {
 
       <main className="classes-content">
         <div className="classes-content-header">
-          <p className="classes-content-header-eyebrow">School year 2026–2027</p>
+          <p className="classes-content-header-eyebrow">School year {getSchoolYear()}</p>
           <h1 className="classes-content-header-title">
-            <img className="classes-content-header-title-highlight" src={highlight} alt="" />
-            <span className="classes-content-header-title-text">Classes</span>
+            <span className="classes-content-header-title-text title-highlight">Your classes</span>
           </h1>
         </div>
 
         {error && <p className="classes-content-status">{error}</p>}
         {loaded && !error && !classes.length && (
-          <p className="classes-content-status">No classes yet. Add your first class to get started.</p>
+          <p className="classes-content-status">
+            No classes yet. Add your first class to get started.
+          </p>
         )}
 
         <div className="classes-grid">
           {classes.map((item, index) => (
-            <ClassCard
-              key={item.id}
-              item={item}
-              tint={TINTS[index % TINTS.length]}
-              onOpen={(id) => navigate(`${ROUTES.CLASSES}/${id}`)}
-            />
+            <ClassCard key={item.id} item={item} tint={TINTS[index % TINTS.length]} />
           ))}
           <AddClass onAdd={addClass} />
         </div>
