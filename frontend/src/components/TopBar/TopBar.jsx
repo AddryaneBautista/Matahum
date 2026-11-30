@@ -8,7 +8,7 @@
 import "./TopBar.css";
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import logo from "../../assets/logo.svg";
 import { api } from "../../lib/api";
@@ -35,10 +35,10 @@ export default function TopBar() {
 
   return (
     <header className="top-bar">
-      <div className="top-bar-logo">
+      <Link className="top-bar-logo" to={ROUTES.CLASSES}>
         <img className="top-bar-logo-mark" src={logo} alt="" />
         <span className="top-bar-logo-text">Matahum</span>
-      </div>
+      </Link>
       <UserMenu user={user} onProfile={() => navigate(ROUTES.PROFILE)} onLogout={logout} />
     </header>
   );

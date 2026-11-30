@@ -7,12 +7,15 @@
  */
 import "./ClassCard.css";
 
-import dot from "../../../../assets/dot.svg";
-import next from "../../../../assets/icons/next.svg";
+import { Link } from "react-router-dom";
 
-export default function ClassCard({ item, tint, onOpen }) {
+import dot from "../../../../assets/dot.svg";
+import CircleButton from "../../../../components/CircleButton/CircleButton";
+import { ROUTES } from "../../../../lib/constants";
+
+export default function ClassCard({ item, tint }) {
   return (
-    <article className={`classes-card classes-card-${tint}`}>
+    <Link className={`classes-card classes-card-${tint}`} to={`${ROUTES.CLASSES}/${item.id}`}>
       <div className="classes-card-header">
         <div className="classes-card-header-titles">
           <h2 className="classes-card-header-name">{item.section}</h2>
@@ -28,15 +31,8 @@ export default function ClassCard({ item, tint, onOpen }) {
             {item.studentCount === 1 ? "student" : "students"}
           </span>
         </p>
-        {/* aria-label keeps the icon-only button meaningful to screen readers. */}
-        <button
-          className="classes-card-footer-open"
-          aria-label={`Open ${item.section}`}
-          onClick={() => onOpen(item.id)}
-        >
-          <img className="classes-card-footer-open-icon" src={next} alt="" />
-        </button>
+        <CircleButton />
       </div>
-    </article>
+    </Link>
   );
 }

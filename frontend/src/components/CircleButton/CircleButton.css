@@ -1,0 +1,19 @@
+.circle-button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--bg-page);
+  border-radius: var(--radius-pill);
+}
+
+.circle-button-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.circle-button-icon-back {
+  transform: rotate(180deg);
+}

@@ -33,10 +33,16 @@
 /* Back link to the classes list with a full tap target. */
 .class-dashboard-header-back {
   display: inline-flex;
+  gap: var(--space-8);
   align-items: center;
   min-height: var(--tap-target);
   font-weight: var(--weight-medium);
   white-space: nowrap;
+}
+
+.class-dashboard-header-back:focus-visible {
+  outline: 2px solid var(--text-on-light);
+  outline-offset: 2px;
 }
 
 .class-dashboard-header-row {
@@ -70,26 +76,11 @@
   letter-spacing: var(--label-ls);
 }
 
-/* Positioning context for the highlight image behind the title. */
 .class-dashboard-header-title {
-  position: relative;
-  display: flex;
   max-width: 100%;
 }
 
-/* Marker highlight sits behind the lower half of the class name. */
-.class-dashboard-header-title-highlight {
-  position: absolute;
-  top: 55%;
-  left: calc(var(--space-4) * -1);
-  width: calc(100% + var(--space-8));
-  max-width: none;
-  height: 55%;
-}
-
-/* Class name text above the highlight layer. */
 .class-dashboard-header-title-text {
-  position: relative;
   font-family: var(--font-display);
   font-size: var(--heading-m-size);
   font-weight: var(--heading-m-weight);
