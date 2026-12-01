@@ -1,11 +1,11 @@
 package com.example.backend.service;
 
 import com.example.backend.entity.Assessment;
-import com.example.backend.entity.SchoolClass;
 import com.example.backend.entity.Teacher;
+import com.example.backend.entity.TeacherClass;
 import com.example.backend.exception.ApiException;
 import com.example.backend.repository.AssessmentRepository;
-import com.example.backend.repository.SchoolClassRepository;
+import com.example.backend.repository.TeacherClassRepository;
 import com.example.backend.repository.TeacherRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
@@ -14,11 +14,13 @@ import org.springframework.stereotype.Service;
 public class AccessService {
 
   private final TeacherRepository teachers;
-  private final SchoolClassRepository classes;
+  private final TeacherClassRepository classes;
   private final AssessmentRepository assessments;
 
   public AccessService(
-      TeacherRepository teachers, SchoolClassRepository classes, AssessmentRepository assessments) {
+      TeacherRepository teachers,
+      TeacherClassRepository classes,
+      AssessmentRepository assessments) {
     this.teachers = teachers;
     this.classes = classes;
     this.assessments = assessments;
@@ -33,14 +35,14 @@ public class AccessService {
         .orElseThrow(() -> ApiException.unauthorized("Teacher account no longer exists"));
   }
 
-  public SchoolClass findClass(Long id) {
+  public TeacherClass findClass(Long id) {
     return classes.findById(id).orElseThrow(() -> ApiException.notFound("Class not found"));
   }
 
-  public SchoolClass findClass(String classReference) {
-    var schoolClass = classes.findByClassCode(classReference);
-    if (schoolClass.isPresent()) {
-      return schoolClass.get();
+  public TeacherClass findClass(String classReference) {
+    var classroom = classes.findByClassCode(classReference);
+    if (classroom.isPresent()) {
+      return classroom.get();
     }
 
     try {
@@ -50,20 +52,20 @@ public class AccessService {
     }
   }
 
-  public void requireOwner(SchoolClass schoolClass, Teacher teacher) {
-    if (!schoolClass.getTeacher().getId().equals(teacher.getId())) {
+  public void requireOwner(TeacherClass classroom, Teacher teacher) {
+    if (!classroom.getTeacher().getId().equals(teacher.getId())) {
       throw ApiException.forbidden("You do not own this class");
     }
   }
 
-  public SchoolClass ownedClass(Long id, Authentication auth) {
+  public TeacherClass ownedClass(Long id, Authentication auth) {
     var t = currentTeacher(auth);
     var c = findClass(id);
     requireOwner(c, t);
     return c;
   }
 
-  public SchoolClass ownedClass(String classReference, Authentication auth) {
+  public TeacherClass ownedClass(String classReference, Authentication auth) {
     var t = currentTeacher(auth);
     var c = findClass(classReference);
     requireOwner(c, t);
@@ -78,7 +80,7 @@ public class AccessService {
 
   public Assessment ownedAssessment(Long id, Authentication auth) {
     var a = findAssessment(id);
-    requireOwner(a.getSchoolClass(), currentTeacher(auth));
+    requireOwner(a.getTeacherClass(), currentTeacher(auth));
     return a;
   }
 }

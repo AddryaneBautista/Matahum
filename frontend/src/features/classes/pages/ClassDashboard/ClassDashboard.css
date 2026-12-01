@@ -21,7 +21,7 @@
   padding: var(--space-32) var(--layout-padding-x) var(--space-48);
 }
 
-/* Header block: back link, eyebrow, and highlighted class name. */
+/* Header block: back link and highlighted class name. */
 .class-dashboard-header {
   display: flex;
   flex-direction: column;
@@ -56,8 +56,6 @@
 
 .class-dashboard-header-titles {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
   min-width: 0;
 }
 
@@ -65,15 +63,6 @@
   height: var(--tap-target);
   padding-inline: var(--space-24);
   margin-left: auto;
-}
-
-/* Uppercase eyebrow above the class name. */
-.class-dashboard-header-eyebrow {
-  font-size: var(--label-size);
-  font-weight: var(--weight-bold);
-  line-height: var(--label-lh);
-  text-transform: uppercase;
-  letter-spacing: var(--label-ls);
 }
 
 .class-dashboard-header-title {

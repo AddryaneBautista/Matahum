@@ -88,6 +88,18 @@ export default function StudentList() {
       .catch((err) => setError(err.message));
   };
 
+  const reviewAnswer = async (answerId, teacherFeedback, finalScore) => {
+    const updated = await api(`/api/student-answers/${answerId}`, {
+      method: "PATCH",
+      body: { teacherFeedback, finalScore },
+    });
+    setData((d) => ({
+      ...d,
+      answers: d.answers.map((answer) => (answer.id === answerId ? updated : answer)),
+    }));
+    return updated;
+  };
+
   const addStudent = (body) =>
     api(`/api/classrooms/${classId}/students`, { method: "POST", body })
       .then((created) => {
@@ -178,6 +190,7 @@ export default function StudentList() {
             // Toggle: opening a row closes the previously expanded one.
             onToggle={() => setExpandedId(expandedId === s.id ? null : s.id)}
             onUpload={pick}
+            onReview={reviewAnswer}
             onDrop={setDropping}
           />
         ))}
@@ -185,7 +198,7 @@ export default function StudentList() {
 
       {dropping && (
         <ConfirmDialog
-          title={`Delete ${dropping.name} from ${classroom?.name}?`}
+          title={`Delete ${dropping.name} from ${classroom?.section}?`}
           description="Their scores will be removed. This can't be undone."
           confirmLabel="Delete student"
           onCancel={() => setDropping(null)}

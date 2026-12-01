@@ -234,6 +234,37 @@
   justify-content: flex-end;
 }
 
+/* Compact score editor for an uploaded answer. */
+.overview-score-editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.overview-score-editor-label {
+  font-size: var(--label-size);
+  color: var(--text-on-light-muted);
+}
+
+.overview-score-editor-input {
+  width: 5rem;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-8);
+  font-size: max(16px, 1rem);
+  color: var(--text-on-light);
+  background: var(--bg-card);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.overview-score-editor-error {
+  flex-basis: 100%;
+  color: var(--accent-persimmon);
+  text-align: right;
+}
+
 /* Delete action sits below the assessment list, aligned right. */
 .overview-breakdown-actions {
   display: flex;

@@ -25,37 +25,23 @@
   margin: 0 auto;
 }
 
-/* Back link to the classes list. */
+/* Back link to the classes list, matching the class dashboard control. */
 .profile-back {
   display: inline-flex;
+  gap: var(--space-8);
   align-items: center;
   min-height: var(--tap-target);
-  font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
-  line-height: var(--body-m-lh);
   white-space: nowrap;
 }
 
-/* Positioning context for the title highlight. */
-.profile-title {
-  position: relative;
-  display: flex;
-  width: fit-content;
+.profile-back:focus-visible {
+  outline: 2px solid var(--text-on-light);
+  outline-offset: 2px;
 }
 
-/* Marker highlight behind the page title. */
-.profile-title-highlight {
-  position: absolute;
-  top: 55%;
-  left: calc(var(--space-4) * -1);
-  width: calc(100% + var(--space-8));
-  max-width: none;
-  height: 55%;
-}
-
-/* Page title above the highlight layer. */
+/* Page title typography; title-highlight supplies the shared login marker. */
 .profile-title-text {
-  position: relative;
   font-family: var(--font-display);
   font-size: var(--heading-l-size);
   font-weight: var(--heading-l-weight);

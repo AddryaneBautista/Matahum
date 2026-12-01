@@ -11,7 +11,6 @@ import { useEffect, useState } from "react";
 
 import TopBar from "../../../../components/TopBar/TopBar";
 import { api } from "../../../../lib/api";
-import { getSchoolYear } from "../../../../lib/schoolYear";
 import AddClass from "../../components/AddClass/AddClass";
 import ClassCard from "../../components/ClassCard/ClassCard";
 
@@ -55,7 +54,6 @@ export default function Classes() {
 
       <main className="classes-content">
         <div className="classes-content-header">
-          <p className="classes-content-header-eyebrow">School year {getSchoolYear()}</p>
           <h1 className="classes-content-header-title">
             <span className="classes-content-header-title-text title-highlight">Your classes</span>
           </h1>

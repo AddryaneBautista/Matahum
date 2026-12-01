@@ -6,6 +6,7 @@
   gap: var(--space-8);
   align-items: center;
   justify-content: center;
+  height: 11rem;
   min-height: 11rem;
   padding: var(--space-24);
   background: var(--bg-page);
@@ -47,12 +48,13 @@
 /* Expanded form keeps the same dashed card footprint as the tile. */
 .classes-add-form {
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  align-content: center;
+  height: 11rem;
   min-height: 11rem;
-  padding: var(--space-24);
+  padding: var(--space-12);
   background: var(--bg-page);
   border: var(--border-width-sm) dashed var(--text-on-light);
   border-radius: var(--radius-lg);
@@ -62,6 +64,7 @@
 .classes-add-form-actions {
   display: flex;
   flex-wrap: wrap;
+  grid-column: 1 / -1;
   gap: var(--space-8);
 }
 

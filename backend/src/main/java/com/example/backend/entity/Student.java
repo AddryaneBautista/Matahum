@@ -10,7 +10,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-@Entity
+@Entity(name = "students")
 @Table(name = "students")
 public class Student {
 
@@ -30,7 +30,7 @@ public class Student {
 
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "class_id", nullable = false)
-  private SchoolClass schoolClass;
+  private TeacherClass teacherClass;
 
   public Long getId() {
     return id;
@@ -60,11 +60,11 @@ public class Student {
     lastName = v;
   }
 
-  public SchoolClass getSchoolClass() {
-    return schoolClass;
+  public TeacherClass getTeacherClass() {
+    return teacherClass;
   }
 
-  public void setSchoolClass(SchoolClass v) {
-    schoolClass = v;
+  public void setTeacherClass(TeacherClass v) {
+    teacherClass = v;
   }
 }

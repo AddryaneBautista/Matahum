@@ -4,10 +4,11 @@ import com.example.backend.dto.ClassroomRequest;
 import com.example.backend.dto.ClassroomResponse;
 import com.example.backend.dto.StudentRequest;
 import com.example.backend.dto.StudentResponse;
-import com.example.backend.entity.SchoolClass;
 import com.example.backend.entity.Student;
+import com.example.backend.entity.TeacherClass;
 import com.example.backend.exception.ApiException;
-import com.example.backend.repository.SchoolClassRepository;
+import com.example.backend.repository.StudentRepository;
+import com.example.backend.repository.TeacherClassRepository;
 import com.example.backend.service.AccessService;
 import jakarta.validation.Valid;
 import java.security.SecureRandom;
@@ -33,14 +34,12 @@ public class ClassroomController {
   private static final String CLASS_CODE_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789";
   private static final SecureRandom RANDOM = new SecureRandom();
 
-  private final SchoolClassRepository classes;
-  private final com.example.backend.repository.StudentRepository students;
+  private final TeacherClassRepository classes;
+  private final StudentRepository students;
   private final AccessService access;
 
   public ClassroomController(
-      SchoolClassRepository classes,
-      com.example.backend.repository.StudentRepository students,
-      AccessService access) {
+      TeacherClassRepository classes, StudentRepository students, AccessService access) {
     this.classes = classes;
     this.students = students;
     this.access = access;
@@ -49,7 +48,7 @@ public class ClassroomController {
   @PostMapping
   public ResponseEntity<ClassroomResponse> create(
       @Valid @RequestBody ClassroomRequest req, Authentication auth) {
-    SchoolClass c = new SchoolClass();
+    TeacherClass c = new TeacherClass();
     c.setSection(req.section());
     c.setSubject(req.subject());
     c.setClassCode(generateClassCode());
@@ -72,7 +71,7 @@ public class ClassroomController {
   @PutMapping("/{id}")
   public ClassroomResponse update(
       @PathVariable String id, @Valid @RequestBody ClassroomRequest req, Authentication auth) {
-    SchoolClass c = access.ownedClass(id, auth);
+    TeacherClass c = access.ownedClass(id, auth);
     c.setSection(req.section());
     c.setSubject(req.subject());
     return ClassroomResponse.from(classes.save(c));
@@ -86,7 +85,7 @@ public class ClassroomController {
 
   @GetMapping("/{id}/students")
   public List<StudentResponse> students(@PathVariable String id, Authentication auth) {
-    SchoolClass c = access.ownedClass(id, auth);
+    TeacherClass c = access.ownedClass(id, auth);
     return c.getStudents().stream().map(StudentResponse::from).toList();
   }
 
@@ -97,7 +96,7 @@ public class ClassroomController {
     s.setFirstName(req.firstName());
     s.setMiddleName(req.middleName());
     s.setLastName(req.lastName());
-    s.setSchoolClass(access.ownedClass(id, auth));
+    s.setTeacherClass(access.ownedClass(id, auth));
     return ResponseEntity.status(HttpStatus.CREATED).body(StudentResponse.from(students.save(s)));
   }
 
@@ -107,11 +106,11 @@ public class ClassroomController {
       @PathVariable Long studentId,
       @Valid @RequestBody StudentRequest req,
       Authentication auth) {
-    SchoolClass classroom = access.ownedClass(classId, auth);
+    TeacherClass classroom = access.ownedClass(classId, auth);
     Student s =
         students
             .findById(studentId)
-            .filter(x -> x.getSchoolClass().getId().equals(classroom.getId()))
+            .filter(x -> x.getTeacherClass().getId().equals(classroom.getId()))
             .orElseThrow(() -> ApiException.notFound("Student not found"));
     s.setFirstName(req.firstName());
     s.setMiddleName(req.middleName());
@@ -122,11 +121,11 @@ public class ClassroomController {
   @DeleteMapping("/{classId}/students/{studentId}")
   public ResponseEntity<Void> deleteStudent(
       @PathVariable String classId, @PathVariable Long studentId, Authentication auth) {
-    SchoolClass classroom = access.ownedClass(classId, auth);
+    TeacherClass classroom = access.ownedClass(classId, auth);
     Student s =
         students
             .findById(studentId)
-            .filter(x -> x.getSchoolClass().getId().equals(classroom.getId()))
+            .filter(x -> x.getTeacherClass().getId().equals(classroom.getId()))
             .orElseThrow(() -> ApiException.notFound("Student not found"));
     students.delete(s);
     return ResponseEntity.noContent().build();

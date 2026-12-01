@@ -1,16 +1,38 @@
 package com.example.backend.controller;
 
-import com.example.backend.dto.*;
-import com.example.backend.entity.*;
+import com.example.backend.dto.AssessmentFileRequest;
+import com.example.backend.dto.AssessmentFileResponse;
+import com.example.backend.dto.AssessmentRequest;
+import com.example.backend.dto.AssessmentResponse;
+import com.example.backend.dto.StudentAnswerRequest;
+import com.example.backend.dto.StudentAnswerResponse;
+import com.example.backend.dto.StudentAnswerReviewRequest;
+import com.example.backend.entity.Assessment;
+import com.example.backend.entity.AssessmentFile;
+import com.example.backend.entity.AssessmentFileType;
+import com.example.backend.entity.Student;
+import com.example.backend.entity.StudentAnswer;
+import com.example.backend.entity.TeacherClass;
 import com.example.backend.exception.ApiException;
-import com.example.backend.repository.*;
+import com.example.backend.repository.AssessmentFileRepository;
+import com.example.backend.repository.AssessmentRepository;
+import com.example.backend.repository.StudentAnswerRepository;
+import com.example.backend.repository.StudentRepository;
 import com.example.backend.service.AccessService;
 import jakarta.validation.Valid;
 import java.util.List;
-import org.springframework.http.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @Transactional
@@ -41,7 +63,7 @@ public class AssessmentController {
       @Valid @RequestBody AssessmentRequest req,
       Authentication auth) {
     Assessment a = new Assessment();
-    a.setSchoolClass(access.ownedClass(classId, auth));
+    a.setTeacherClass(access.ownedClass(classId, auth));
     a.setTitle(req.title());
     a.setDescription(req.description());
     return ResponseEntity.status(HttpStatus.CREATED)
@@ -50,8 +72,8 @@ public class AssessmentController {
 
   @GetMapping("/api/classrooms/{classId}/assessments")
   public List<AssessmentResponse> list(@PathVariable String classId, Authentication auth) {
-    SchoolClass schoolClass = access.ownedClass(classId, auth);
-    return assessments.findBySchoolClassIdOrderByIdDesc(schoolClass.getId()).stream()
+    TeacherClass classroom = access.ownedClass(classId, auth);
+    return assessments.findByTeacherClassIdOrderByIdDesc(classroom.getId()).stream()
         .map(AssessmentResponse::from)
         .toList();
   }
@@ -122,7 +144,7 @@ public class AssessmentController {
     Student student =
         students
             .findById(req.studentId())
-            .filter(s -> s.getSchoolClass().getId().equals(a.getSchoolClass().getId()))
+            .filter(s -> s.getTeacherClass().getId().equals(a.getTeacherClass().getId()))
             .orElseThrow(
                 () -> ApiException.badRequest("Student must belong to the assessment class"));
     StudentAnswer ans = new StudentAnswer();

@@ -36,13 +36,6 @@
   gap: var(--space-16);
 }
 
-/* Small uppercase school-year label. */
-.classes-content-header-eyebrow {
-  font-size: var(--label-size);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--chip-ls);
-}
-
 .classes-content-header-title {
   width: fit-content;
   max-width: 100%;

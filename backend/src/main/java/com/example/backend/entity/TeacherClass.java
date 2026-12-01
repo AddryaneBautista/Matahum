@@ -13,9 +13,9 @@ import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
+@Entity(name = "classes")
 @Table(name = "classes")
-public class SchoolClass {
+public class TeacherClass {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,10 +35,10 @@ public class SchoolClass {
   @JoinColumn(name = "teacher_id", nullable = false)
   private Teacher teacher;
 
-  @OneToMany(mappedBy = "schoolClass")
+  @OneToMany(mappedBy = "teacherClass")
   private List<Student> students = new ArrayList<>();
 
-  @OneToMany(mappedBy = "schoolClass")
+  @OneToMany(mappedBy = "teacherClass")
   private List<Assessment> assessments = new ArrayList<>();
 
   public Long getId() {

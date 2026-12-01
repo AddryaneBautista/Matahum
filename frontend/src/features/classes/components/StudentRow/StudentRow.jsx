@@ -7,6 +7,8 @@
  */
 import "./StudentRow.css";
 
+import { useId, useState } from "react";
+
 import dropdown from "../../../../assets/icons/dropdown.svg";
 import Button from "../../../../components/Button/Button";
 
@@ -30,6 +32,53 @@ const answerStatus = (answer) => {
   return { label: "Scored", tone: "passing" };
 };
 
+function ScoreEditor({ answer, onSave }) {
+  const [score, setScore] = useState(answer.finalScore ?? "");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const inputId = useId();
+
+  const submit = async (event) => {
+    event.preventDefault();
+    setSaving(true);
+    setError("");
+    try {
+      const updated = await onSave(
+        answer.id,
+        answer.teacherFeedback,
+        score === "" ? null : Number(score),
+      );
+      setScore(updated.finalScore ?? "");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <form className="overview-score-editor" onSubmit={submit}>
+      <label className="overview-score-editor-label" htmlFor={inputId}>
+        Score (%)
+      </label>
+      <input
+        className="overview-score-editor-input"
+        id={inputId}
+        type="number"
+        min="0"
+        max="100"
+        step="0.01"
+        value={score}
+        onChange={(event) => setScore(event.target.value)}
+      />
+      <Button type="submit" variant="secondary" disabled={saving}>
+        {saving ? "Saving…" : "Save score"}
+      </Button>
+      {error && <span className="overview-score-editor-error">{error}</span>}
+    </form>
+  );
+}
+
 export default function StudentRow({
   student: s,
   assessments,
@@ -37,6 +86,7 @@ export default function StudentRow({
   open,
   onToggle,
   onUpload,
+  onReview,
   onDrop,
 }) {
   const chip = standing(s.overall);
@@ -132,6 +182,7 @@ export default function StudentRow({
                         Upload answer
                       </Button>
                     )}
+                    {answer && <ScoreEditor answer={answer} onSave={onReview} />}
                   </span>
                 </div>
               );

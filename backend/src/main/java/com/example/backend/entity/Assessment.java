@@ -13,7 +13,7 @@ import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
+@Entity(name = "assessments")
 @Table(name = "assessments")
 public class Assessment {
 
@@ -30,7 +30,7 @@ public class Assessment {
 
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
   @JoinColumn(name = "class_id", nullable = false)
-  private SchoolClass schoolClass;
+  private TeacherClass teacherClass;
 
   @OneToMany(mappedBy = "assessment")
   private List<AssessmentFile> files = new ArrayList<>();
@@ -58,12 +58,12 @@ public class Assessment {
     description = v;
   }
 
-  public SchoolClass getSchoolClass() {
-    return schoolClass;
+  public TeacherClass getTeacherClass() {
+    return teacherClass;
   }
 
-  public void setSchoolClass(SchoolClass v) {
-    schoolClass = v;
+  public void setTeacherClass(TeacherClass v) {
+    teacherClass = v;
   }
 
   public List<AssessmentFile> getFiles() {

@@ -7,7 +7,7 @@ public record AssessmentResponse(
   public static AssessmentResponse from(Assessment a) {
     return new AssessmentResponse(
         a.getId(),
-        a.getSchoolClass().getId(),
+        a.getTeacherClass().getId(),
         a.getTitle(),
         a.getDescription(),
         a.getFiles().size(),

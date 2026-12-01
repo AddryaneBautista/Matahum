@@ -95,7 +95,7 @@ export default function MaterialList() {
         <h2 className="material-section-title">Uploads</h2>
         <p className="material-muted">
           Create assessments and upload their files
-          {classroom ? ` for ${classroom.name} · ${classroom.subject}` : ""}.
+          {classroom ? ` for ${classroom.section} · ${classroom.subject}` : ""}.
         </p>
       </section>
 

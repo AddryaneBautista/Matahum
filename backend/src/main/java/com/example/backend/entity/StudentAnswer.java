@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.math.BigDecimal;
 
-@Entity
+@Entity(name = "student_answers")
 @Table(
     name = "student_answers",
     uniqueConstraints =

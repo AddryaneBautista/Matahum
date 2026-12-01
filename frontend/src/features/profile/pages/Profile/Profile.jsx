@@ -10,8 +10,8 @@ import "./Profile.css";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import highlight from "../../../../assets/highlight.svg";
 import Button from "../../../../components/Button/Button";
+import CircleButton from "../../../../components/CircleButton/CircleButton";
 import Field from "../../../../components/Field/Field";
 import TopBar from "../../../../components/TopBar/TopBar";
 import { api } from "../../../../lib/api";
@@ -61,11 +61,11 @@ export default function Profile() {
 
       <main className="profile-content">
         <Link className="profile-back" to={ROUTES.CLASSES}>
-          ← All classes
+          <CircleButton back />
+          <span>Back</span>
         </Link>
         <h1 className="profile-title">
-          <img className="profile-title-highlight" src={highlight} alt="" />
-          <span className="profile-title-text">Profile</span>
+          <span className="profile-title-text title-highlight">Profile</span>
         </h1>
 
         {error && <p className="profile-status">{error}</p>}

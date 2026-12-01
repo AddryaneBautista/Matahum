@@ -7,7 +7,7 @@ public record StudentResponse(
   public static StudentResponse from(Student s) {
     return new StudentResponse(
         s.getId(),
-        s.getSchoolClass().getId(),
+        s.getTeacherClass().getId(),
         s.getFirstName(),
         s.getMiddleName(),
         s.getLastName());

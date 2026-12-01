@@ -51,13 +51,9 @@ export default function ClassDashboard() {
           </Link>
           <div className="class-dashboard-header-row">
             <div className="class-dashboard-header-titles">
-              {/* Subject is appended only after the class request resolves. */}
-              <p className="class-dashboard-header-eyebrow">
-                Class dashboard{classroom ? ` · ${classroom.subject}` : ""}
-              </p>
               <h1 className="class-dashboard-header-title">
                 <span className="class-dashboard-header-title-text title-highlight">
-                  {classroom ? `Grade ${classroom.name}` : ""}
+                  {classroom ? `Grade ${classroom.section}` : ""}
                 </span>
               </h1>
             </div>
@@ -85,7 +81,7 @@ export default function ClassDashboard() {
 
       {dropping && (
         <ConfirmDialog
-          title={`Delete ${classroom?.name}?`}
+          title={`Delete ${classroom?.section}?`}
           description={`This also removes its ${classroom?.studentCount ?? 0} students and their scores. This can't be undone.`}
           confirmLabel="Delete class"
           onCancel={() => setDropping(false)}
