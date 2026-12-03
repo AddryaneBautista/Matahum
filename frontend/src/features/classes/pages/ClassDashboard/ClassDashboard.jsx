@@ -52,7 +52,7 @@ export default function ClassDashboard() {
             <div className="class-dashboard-header-titles">
               <h1 className="class-dashboard-header-title">
                 <span className="class-dashboard-header-title-text title-highlight">
-                  {classroom ? `Grade ${classroom.section}` : ""}
+                  {classroom ? `${classroom.section}` : ""}
                 </span>
               </h1>
             </div>
