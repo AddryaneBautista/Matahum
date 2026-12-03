@@ -7,15 +7,14 @@
  */
 import "./ClassDashboard.css";
 
+import { api } from "@shared/api/http";
+import Button from "@shared/components/Button/Button";
+import CircleButton from "@shared/components/CircleButton/CircleButton";
+import ConfirmDialog from "@shared/components/ConfirmDialog/ConfirmDialog";
+import TopBar from "@shared/components/TopBar/TopBar";
+import { ROUTES } from "@shared/constants/constants";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useNavigate, useParams } from "react-router-dom";
-
-import Button from "../../../../components/Button/Button";
-import CircleButton from "../../../../components/CircleButton/CircleButton";
-import ConfirmDialog from "../../../../components/ConfirmDialog/ConfirmDialog";
-import TopBar from "../../../../components/TopBar/TopBar";
-import { api } from "../../../../lib/api";
-import { ROUTES } from "../../../../lib/constants";
 
 // NavLink adds the active modifier so the current tab can be underlined.
 const tabClass = ({ isActive }) =>

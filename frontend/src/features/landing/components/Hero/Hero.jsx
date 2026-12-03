@@ -7,10 +7,11 @@
  */
 import "./Hero.css";
 
-import highlight from "../../../../assets/highlight.svg";
-import Button from "../../../../components/Button/Button";
-import { ROUTES } from "../../../../lib/constants";
-import arrow from "../../assets/arrow.svg";
+import arrow from "@features/landing/assets/arrow.svg";
+import Button from "@shared/components/Button/Button";
+import { ROUTES } from "@shared/constants/constants";
+
+import highlight from "@/assets/highlight.svg";
 
 export default function Hero() {
   return (

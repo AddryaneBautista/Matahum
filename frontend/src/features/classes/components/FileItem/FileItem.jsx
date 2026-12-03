@@ -7,9 +7,11 @@
  */
 import "./FileItem.css";
 
-import upload from "../../../../assets/icons/upload.svg";
-import Button from "../../../../components/Button/Button";
-import { FILE_TYPES } from "../../../../lib/constants";
+import Button from "@shared/components/Button/Button";
+import { FILE_TYPES } from "@shared/constants/constants";
+
+import upload from "@/assets/icons/upload.svg";
+
 import IconBadge from "../IconBadge/IconBadge";
 
 export default function FileItem({ file, onRemove }) {

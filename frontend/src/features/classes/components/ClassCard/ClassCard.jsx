@@ -7,11 +7,11 @@
  */
 import "./ClassCard.css";
 
+import CircleButton from "@shared/components/CircleButton/CircleButton";
+import { ROUTES } from "@shared/constants/constants";
 import { Link } from "react-router-dom";
 
-import dot from "../../../../assets/dot.svg";
-import CircleButton from "../../../../components/CircleButton/CircleButton";
-import { ROUTES } from "../../../../lib/constants";
+import dot from "@/assets/dot.svg";
 
 export default function ClassCard({ item, tint }) {
   return (

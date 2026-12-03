@@ -1,18 +1,18 @@
 /**
  * Feature: Login
  * Purpose: Lets an existing teacher sign in and enter the classes area.
- * Flow: submit form -> clear previous error -> POST /api/auth/login with email/password -> store the returned token -> navigate to classes; on failure show the API message.
+ * Flow: submit form -> clear previous error -> POST /api/auth/login with email/password -> navigate to classes; on failure show the API message.
  * State: error holds the message rendered inside AuthCard; field values are read from the form elements.
  * Dependencies: React useState, useNavigate, Field, api, ROUTES, AuthCard, LoginForm.css.
  */
 import "./LoginForm.css";
 
+import { api } from "@shared/api/http";
+import Field from "@shared/components/Field/Field";
+import { ROUTES } from "@shared/constants/constants";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import Field from "../../../../components/Field/Field";
-import { api } from "../../../../lib/api";
-import { ROUTES } from "../../../../lib/constants";
 import AuthCard from "../AuthCard/AuthCard";
 
 export default function LoginForm() {
@@ -25,12 +25,10 @@ export default function LoginForm() {
     setError("");
     const { email, password } = e.target.elements;
     try {
-      const { token } = await api("/api/auth/login", {
+      await api("/api/auth/login", {
         method: "POST",
         body: { email: email.value, password: password.value },
       });
-      // Persisting the token is what makes the route guard allow protected pages.
-      localStorage.setItem("token", token);
       navigate(ROUTES.CLASSES);
     } catch (err) {
       // Surface the normalized API error inside the card instead of leaving the form silent.

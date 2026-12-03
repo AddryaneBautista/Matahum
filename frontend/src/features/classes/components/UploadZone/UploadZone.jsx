@@ -7,12 +7,13 @@
  */
 import "./UploadZone.css";
 
+import Button from "@shared/components/Button/Button";
+import Select from "@shared/components/Select/Select";
+import { FILE_TYPES } from "@shared/constants/constants";
 import { useRef, useState } from "react";
 
-import upload from "../../../../assets/icons/upload.svg";
-import Button from "../../../../components/Button/Button";
-import Select from "../../../../components/Select/Select";
-import { FILE_TYPES } from "../../../../lib/constants";
+import upload from "@/assets/icons/upload.svg";
+
 import IconBadge from "../IconBadge/IconBadge";
 
 export default function UploadZone({ onFiles }) {

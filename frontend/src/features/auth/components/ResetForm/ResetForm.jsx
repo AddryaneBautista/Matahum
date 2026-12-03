@@ -5,10 +5,10 @@
  * State: none; the email input is uncontrolled.
  * Dependencies: useNavigate, Field, ROUTES, AuthCard.
  */
+import Field from "@shared/components/Field/Field";
+import { ROUTES } from "@shared/constants/constants";
 import { useNavigate } from "react-router-dom";
 
-import Field from "../../../../components/Field/Field";
-import { ROUTES } from "../../../../lib/constants";
 import AuthCard from "../AuthCard/AuthCard";
 
 export default function ResetForm() {

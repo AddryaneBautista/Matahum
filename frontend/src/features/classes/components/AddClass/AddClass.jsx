@@ -7,10 +7,10 @@
  */
 import "./AddClass.css";
 
+import Field from "@shared/components/Field/Field";
 import { useState } from "react";
 
-import plus from "../../../../assets/icons/plus.svg";
-import Field from "../../../../components/Field/Field";
+import plus from "@/assets/icons/plus.svg";
 
 const EMPTY_FORM = { section: "", subject: "" };
 

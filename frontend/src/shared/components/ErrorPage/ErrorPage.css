@@ -1,0 +1,42 @@
+.error-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--space-24);
+  background:
+    radial-gradient(circle at 15% 20%, var(--tint-butter) 0, transparent 18rem),
+    radial-gradient(circle at 85% 80%, var(--tint-blush) 0, transparent 20rem), var(--bg-page);
+}
+
+.error-page-card {
+  width: min(32rem, 100%);
+  padding: clamp(var(--space-32), 8vw, var(--space-64));
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgb(20 33 61 / 10%);
+}
+
+.error-page-code {
+  margin: 0 0 var(--space-8);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 18vw, 8rem);
+  font-variation-settings: var(--fvs-display);
+  font-weight: var(--weight-bold);
+  line-height: 0.85;
+  color: var(--accent-persimmon);
+}
+
+.error-page-title {
+  margin: var(--space-24) 0 var(--space-12);
+  font-family: var(--font-display);
+  font-size: var(--heading-m-size);
+  line-height: var(--heading-m-lh);
+}
+
+.error-page-description {
+  max-width: 26rem;
+  margin: 0 auto var(--space-32);
+  color: var(--text-secondary);
+}

@@ -7,10 +7,9 @@
  */
 import "./AddStudent.css";
 
+import Button from "@shared/components/Button/Button";
+import Field from "@shared/components/Field/Field";
 import { useState } from "react";
-
-import Button from "../../../../components/Button/Button";
-import Field from "../../../../components/Field/Field";
 
 const EMPTY_FORM = { firstName: "", middleName: "", lastName: "" };
 

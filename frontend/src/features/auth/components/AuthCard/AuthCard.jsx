@@ -7,11 +7,10 @@
  */
 import "./AuthCard.css";
 
+import { ROUTES } from "@shared/constants/constants";
 import { Link } from "react-router-dom";
 
-import logoMark from "../../../../assets/logo.svg";
-import { getToken } from "../../../../lib/api";
-import { ROUTES } from "../../../../lib/constants";
+import logoMark from "@/assets/logo.svg";
 
 export default function AuthCard({
   title,
@@ -26,7 +25,7 @@ export default function AuthCard({
 }) {
   return (
     <form className="auth-card" onSubmit={onSubmit}>
-      <Link className="auth-card-logo" to={getToken() ? ROUTES.CLASSES : ROUTES.HOME}>
+      <Link className="auth-card-logo" to={ROUTES.HOME}>
         <img className="auth-card-logo-mark" src={logoMark} alt="" />
         <span className="auth-card-logo-text">Matahum</span>
       </Link>

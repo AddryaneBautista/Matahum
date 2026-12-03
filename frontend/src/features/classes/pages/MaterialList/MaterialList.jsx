@@ -7,11 +7,11 @@
  */
 import "./MaterialList.css";
 
+import { api } from "@shared/api/http";
+import Select from "@shared/components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 
-import Select from "../../../../components/Select/Select";
-import { api } from "../../../../lib/api";
 import AssessmentForm from "../../components/AssessmentForm/AssessmentForm";
 import FileItem from "../../components/FileItem/FileItem";
 import UploadZone from "../../components/UploadZone/UploadZone";

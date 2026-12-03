@@ -7,8 +7,9 @@
  */
 import "./Footer.css";
 
-import logo from "../../../../assets/logo.svg";
-import { ROUTES } from "../../../../lib/constants";
+import { ROUTES } from "@shared/constants/constants";
+
+import logo from "@/assets/logo.svg";
 
 const LINK_COLUMNS = [
   {

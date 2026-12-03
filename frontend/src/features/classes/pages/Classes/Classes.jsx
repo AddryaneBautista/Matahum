@@ -7,10 +7,10 @@
  */
 import "./Classes.css";
 
+import { api } from "@shared/api/http";
+import TopBar from "@shared/components/TopBar/TopBar";
 import { useEffect, useState } from "react";
 
-import TopBar from "../../../../components/TopBar/TopBar";
-import { api } from "../../../../lib/api";
 import AddClass from "../../components/AddClass/AddClass";
 import ClassCard from "../../components/ClassCard/ClassCard";
 

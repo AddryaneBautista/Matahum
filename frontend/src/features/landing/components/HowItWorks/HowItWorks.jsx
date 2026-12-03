@@ -7,7 +7,7 @@
  */
 import "./HowItWorks.css";
 
-import next from "../../../../assets/icons/next.svg";
+import next from "@/assets/icons/next.svg";
 
 const STEPS = [
   {

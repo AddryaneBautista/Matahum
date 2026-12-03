@@ -8,10 +8,9 @@
 import "./styles/index.css";
 import "./styles/tokens.css";
 
+import App from "@app/App";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
-import App from "./App.jsx";
 
 // Global styles load before the app so tokens and resets are available to every component.
 createRoot(document.getElementById("root")).render(

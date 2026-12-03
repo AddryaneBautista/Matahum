@@ -1,16 +1,16 @@
 /**
  * Feature: Register
  * Purpose: Creates a teacher account and signs the new user straight into the classes area.
- * Flow: submit form -> clear error -> check password confirmation -> split full name into first/last -> POST /api/auth/register -> store token -> navigate to classes; on failure show the API message.
+ * Flow: submit form -> clear error -> check password confirmation -> split full name into first/last -> POST /api/auth/register -> navigate to classes; on failure show the API message.
  * State: error holds the message rendered inside AuthCard; field values are read from the form elements.
  * Dependencies: React useState, useNavigate, Field, api, ROUTES, AuthCard.
  */
+import { api } from "@shared/api/http";
+import Field from "@shared/components/Field/Field";
+import { ROUTES } from "@shared/constants/constants";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import Field from "../../../../components/Field/Field";
-import { api } from "../../../../lib/api";
-import { ROUTES } from "../../../../lib/constants";
 import AuthCard from "../AuthCard/AuthCard";
 
 export default function RegisterForm() {
@@ -27,7 +27,7 @@ export default function RegisterForm() {
     // First whitespace-separated token becomes the first name; the rest form the last name.
     const [firstName, ...rest] = fullName.value.trim().split(/\s+/);
     try {
-      const { token } = await api("/api/auth/register", {
+      await api("/api/auth/register", {
         method: "POST",
         body: {
           firstName,
@@ -37,8 +37,6 @@ export default function RegisterForm() {
           password: password.value,
         },
       });
-      // Storing the token immediately signs the new account in.
-      localStorage.setItem("token", token);
       navigate(ROUTES.CLASSES);
     } catch (err) {
       // Show backend validation or duplicate-email errors in the card.

@@ -7,8 +7,8 @@
  */
 import "./CallToAction.css";
 
-import Button from "../../../../components/Button/Button";
-import { ROUTES } from "../../../../lib/constants";
+import Button from "@shared/components/Button/Button";
+import { ROUTES } from "@shared/constants/constants";
 
 export default function CallToAction() {
   return (

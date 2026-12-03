@@ -7,10 +7,10 @@
  */
 import "./StudentRow.css";
 
+import Button from "@shared/components/Button/Button";
 import { useId, useState } from "react";
 
-import dropdown from "../../../../assets/icons/dropdown.svg";
-import Button from "../../../../components/Button/Button";
+import dropdown from "@/assets/icons/dropdown.svg";
 
 // Overall averages at or above this value count as passing.
 const PASSING_SCORE = 75;

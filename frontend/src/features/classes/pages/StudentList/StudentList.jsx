@@ -7,12 +7,12 @@
  */
 import "./StudentList.css";
 
+import { api } from "@shared/api/http";
+import Button from "@shared/components/Button/Button";
+import ConfirmDialog from "@shared/components/ConfirmDialog/ConfirmDialog";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 
-import Button from "../../../../components/Button/Button";
-import ConfirmDialog from "../../../../components/ConfirmDialog/ConfirmDialog";
-import { api } from "../../../../lib/api";
 import AddStudent from "../../components/AddStudent/AddStudent";
 import StudentRow from "../../components/StudentRow/StudentRow";
 

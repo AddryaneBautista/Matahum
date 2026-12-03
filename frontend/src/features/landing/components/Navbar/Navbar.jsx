@@ -7,12 +7,12 @@
  */
 import "./Navbar.css";
 
+import Button from "@shared/components/Button/Button";
+import { ROUTES } from "@shared/constants/constants";
 import { useState } from "react";
 
-import menu from "../../../../assets/icons/menu.svg";
-import logo from "../../../../assets/logo.svg";
-import Button from "../../../../components/Button/Button";
-import { ROUTES } from "../../../../lib/constants";
+import menu from "@/assets/icons/menu.svg";
+import logo from "@/assets/logo.svg";
 
 const LINKS = [
   { label: "Home", href: "#home" },

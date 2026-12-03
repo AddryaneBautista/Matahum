@@ -1,21 +1,20 @@
 /**
  * Feature: Profile
  * Purpose: Lets a signed-in teacher view and update their name and email.
- * Flow: on mount GET /api/auth/me -> fill the editable form -> submit PUT /api/auth/me -> store the returned token -> navigate to classes; load/save failures show an inline message.
+ * Flow: on mount GET /api/auth/me -> fill the editable form -> submit PUT /api/auth/me -> refresh the cookie-backed session -> navigate to classes; load/save failures show an inline message.
  * State: form is null until the profile loads, then holds firstName/middleName/lastName/email; error shows load or save failures.
  * Dependencies: React useEffect/useState, react-router-dom Link/useNavigate, TopBar, Field, Button, api, ROUTES, Profile.css.
  */
 import "./Profile.css";
 
+import { api } from "@shared/api/http";
+import Button from "@shared/components/Button/Button";
+import CircleButton from "@shared/components/CircleButton/CircleButton";
+import Field from "@shared/components/Field/Field";
+import TopBar from "@shared/components/TopBar/TopBar";
+import { ROUTES } from "@shared/constants/constants";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
-import Button from "../../../../components/Button/Button";
-import CircleButton from "../../../../components/CircleButton/CircleButton";
-import Field from "../../../../components/Field/Field";
-import TopBar from "../../../../components/TopBar/TopBar";
-import { api } from "../../../../lib/api";
-import { ROUTES } from "../../../../lib/constants";
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -47,9 +46,7 @@ export default function Profile() {
       method: "PUT",
       body: { ...form, middleName: form.middleName.trim() || null },
     })
-      .then(({ token }) => {
-        // The update returns a fresh token, so replace the stored one before navigating.
-        localStorage.setItem("token", token);
+      .then(() => {
         navigate(ROUTES.CLASSES);
       })
       .catch((err) => setError(err.message));
