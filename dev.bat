@@ -7,7 +7,15 @@ echo Usage: dev.bat start ^| stop
 exit /b 1
 
 :start
-start "Backend" /D "%ROOT%backend" cmd /k "title Backend && mvnw.cmd spring-boot:run"
+if not defined DB_URL set "DB_URL=jdbc:mysql://localhost:3306/dbmatahum?serverTimezone=Asia/Manila&allowPublicKeyRetrieval=true&useSSL=false"
+if not defined DB_USERNAME set "DB_USERNAME=root"
+if not defined JWT_SECRET set "JWT_SECRET=dev-only-matahum-secret-not-for-production"
+if not defined COOKIE_SECURE set "COOKIE_SECURE=false"
+if defined DB_PASSWORD (
+  start "Backend" /D "%ROOT%backend" cmd /k "title Backend && mvnw.cmd spring-boot:run"
+) else (
+  start "Backend" /D "%ROOT%backend" cmd /k "title Backend && mvnw.cmd spring-boot:run -Dspring-boot.run.arguments=--spring.datasource.password="
+)
 start "Frontend" /D "%ROOT%frontend" cmd /k "title Frontend && npm run dev"
 exit /b
 

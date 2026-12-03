@@ -1,5 +1,7 @@
 /* Design tokens: global spacing, type, color, and layout values used across the app. */
 :root {
+  color-scheme: light;
+
   /* Spacing scale. */
   --space-4: 4px;
   --space-8: 8px;
@@ -168,24 +170,4 @@
   --tint-blush: #f5ddd6;
   --tint-blue: #dce8f2;
   --tint-butter: #f6ebc8;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text-on-light: #f4f1ea;
-    --text-on-light-muted: #bbbcc4;
-    --text-on-dark: #14213d;
-    --text-on-dark-muted: #555b6e;
-    --surface-dark: #14213d;
-    --text-inverse: #faf7f2;
-    --bg-page: #171b26;
-    --bg-card: #202636;
-    --border-default: #353c50;
-    --tint-sand: #34302b;
-    --tint-blush: #493238;
-    --tint-blue: #263847;
-    --tint-butter: #4a4430;
-    --shadow-menu: 0 12px 24px rgb(0 0 0 / 24%);
-    --shadow-card: 0 16px 40px rgb(0 0 0 / 28%);
-  }
 }
