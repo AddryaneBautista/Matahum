@@ -110,11 +110,6 @@ public class GlobalExceptionHandler {
   }
 
   private ResponseEntity<Map<String, Object>> build(
-      HttpStatus status, String message, Object errors) {
-    return build(status, message, errors, status.name());
-  }
-
-  private ResponseEntity<Map<String, Object>> build(
       HttpStatus status, String message, Object errors, String code) {
     Map<String, Object> body = new LinkedHashMap<>();
     body.put("timestamp", LocalDateTime.now(ZoneId.systemDefault()).toString());

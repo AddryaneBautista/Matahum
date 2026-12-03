@@ -13,7 +13,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.web.cors.CorsConfiguration;
@@ -55,7 +54,7 @@ public class SecurityConfig {
         .headers(headers ->
             headers
                 .contentTypeOptions(org.springframework.security.config.Customizer.withDefaults())
-                .frameOptions(HeadersConfigurer.FrameOptionsConfig::deny)
+                .frameOptions(frameOptions -> frameOptions.deny())
                 .httpStrictTransportSecurity(hsts ->
                     hsts.includeSubDomains(true).preload(true)))
         .exceptionHandling(

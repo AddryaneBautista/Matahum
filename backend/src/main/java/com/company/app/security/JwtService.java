@@ -51,10 +51,10 @@ public class JwtService {
     } catch (JwtException | IllegalArgumentException e) {
       return false;
     }
+  }
 
-    public long getExpirationMs() {
-      return expirationMs;
-    }
+  public long getExpirationMs() {
+    return expirationMs;
   }
 
   private Claims parse(String token) {
