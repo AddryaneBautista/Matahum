@@ -33,25 +33,25 @@ const LINK_COLUMNS = [
 export default function Footer() {
   return (
     <footer className="footer" id="about">
-      <div className="footer-top">
-        <div className="footer-top-brand">
-          <a href="#home" className="footer-top-brand-logo">
-            <img src={logo} alt="" className="footer-top-brand-logo-mark" />
-            <span className="footer-top-brand-logo-text">Matahum</span>
+      <div className="footer-main">
+        <div className="footer-brand">
+          <a href="#home" className="footer-brand-logo">
+            <img src={logo} alt="" className="footer-brand-mark" />
+            <span className="footer-brand-name">Matahum</span>
           </a>
-          <p className="footer-top-brand-tagline">
+          <p className="footer-brand-tagline">
             An AI-assisted literacy assistant that helps teachers find reading comprehension gaps
             early.
           </p>
         </div>
 
-        <nav className="footer-top-links">
+        <nav className="footer-links">
           {/* Each group renders its heading followed by its links. */}
           {LINK_COLUMNS.map((col) => (
-            <div key={col.heading} className="footer-top-links-column">
-              <p className="footer-top-links-column-heading">{col.heading}</p>
+            <div key={col.heading} className="footer-links-column">
+              <p className="footer-column-heading">{col.heading}</p>
               {col.links.map((link) => (
-                <a key={link.label} href={link.href} className="footer-top-links-column-link">
+                <a key={link.label} href={link.href} className="footer-column-link">
                   {link.label}
                 </a>
               ))}

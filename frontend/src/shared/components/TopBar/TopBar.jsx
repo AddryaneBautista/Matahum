@@ -36,8 +36,8 @@ export default function TopBar() {
   return (
     <header className="top-bar">
       <Link className="top-bar-logo" to={ROUTES.CLASSES}>
-        <img className="top-bar-logo-mark" src={logo} alt="" />
-        <span className="top-bar-logo-text">Matahum</span>
+        <img className="top-bar-mark" src={logo} alt="" />
+        <span className="top-bar-name">Matahum</span>
       </Link>
       <UserMenu user={user} onProfile={() => navigate(ROUTES.PROFILE)} onLogout={logout} />
     </header>

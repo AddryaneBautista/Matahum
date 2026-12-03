@@ -22,7 +22,7 @@
 }
 
 /* Header block: back link and highlighted class name. */
-.class-dashboard-header {
+.dashboard-header {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
@@ -31,7 +31,7 @@
 }
 
 /* Back link to the classes list with a full tap target. */
-.class-dashboard-header-back {
+.dashboard-back {
   display: inline-flex;
   gap: var(--space-8);
   align-items: center;
@@ -40,12 +40,12 @@
   white-space: nowrap;
 }
 
-.class-dashboard-header-back:focus-visible {
+.dashboard-back:focus-visible {
   outline: 2px solid var(--text-on-light);
   outline-offset: 2px;
 }
 
-.class-dashboard-header-row {
+.dashboard-heading {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-16);
@@ -54,22 +54,22 @@
   width: 100%;
 }
 
-.class-dashboard-header-titles {
+.dashboard-heading-text {
   display: flex;
   min-width: 0;
 }
 
-.class-dashboard-header-row .btn {
+.dashboard-heading .btn {
   height: var(--tap-target);
   padding-inline: var(--space-24);
   margin-left: auto;
 }
 
-.class-dashboard-header-title {
+.dashboard-title {
   max-width: 100%;
 }
 
-.class-dashboard-header-title-text {
+.dashboard-title {
   font-family: var(--font-display);
   font-size: var(--heading-m-size);
   font-weight: var(--heading-m-weight);
@@ -87,7 +87,7 @@
 }
 
 /* Inactive tab styling. */
-.class-dashboard-tabs-tab {
+.dashboard-tab {
   flex-shrink: 0;
   padding-bottom: var(--space-12);
   font-weight: var(--weight-medium);
@@ -97,7 +97,7 @@
 }
 
 /* Active tab underline. */
-.class-dashboard-tabs-tab-active {
+.dashboard-tab-active {
   color: var(--text-on-light);
   border-bottom-color: var(--accent-yellow);
 }

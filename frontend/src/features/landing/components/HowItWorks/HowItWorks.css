@@ -10,14 +10,14 @@
 }
 
 /* Section header stack. */
-.how-header {
+.how-heading {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
 }
 
 /* Uppercase eyebrow label. */
-.how-header-eyebrow {
+.how-eyebrow {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--label-size);
@@ -30,7 +30,7 @@
 }
 
 /* Headline allows phrases to wrap. */
-.how-header-title {
+.how-title {
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--space-8);
@@ -46,13 +46,13 @@
 }
 
 /* Positioning context for the yellow highlight block. */
-.how-header-title-highlight {
+.how-highlight {
   position: relative;
   display: inline-flex;
 }
 
 /* Yellow marker behind the highlighted phrase. */
-.how-header-title-highlight-bg {
+.how-highlight-bg {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -64,12 +64,12 @@
 }
 
 /* Highlighted phrase above its marker. */
-.how-header-title-highlight-text {
+.how-highlight-text {
   position: relative;
 }
 
 /* Steps stack in a single column on mobile. */
-.how-steps {
+.how-step-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-24);
@@ -80,7 +80,7 @@
 }
 
 /* Step card; the offset variable positions the connector arrow over the gap. */
-.how-steps-card {
+.how-step {
   --arrow-offset: calc((var(--space-24) + var(--space-4)) * -1);
   position: relative;
   box-sizing: border-box;
@@ -98,20 +98,20 @@
     box-shadow 220ms var(--ease-out);
 }
 
-.how-steps-card:hover {
+.how-step:hover {
   box-shadow: var(--shadow-card);
   transform: translateY(-4px);
 }
 
 /* Number row. */
-.how-steps-card-header {
+.how-step-header {
   display: flex;
   align-items: center;
   width: 100%;
 }
 
 /* Large display numeral. */
-.how-steps-card-header-number {
+.step-number {
   font-family: var(--font-display);
   font-size: var(--numeral-m-size);
   font-variation-settings: var(--fvs-display);
@@ -123,7 +123,7 @@
 }
 
 /* Step title. */
-.how-steps-card-title {
+.how-step-title {
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--heading-s-size);
@@ -135,7 +135,7 @@
 }
 
 /* Step description. */
-.how-steps-card-text {
+.how-step-text {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--body-m-size);
@@ -146,7 +146,7 @@
 }
 
 /* Mobile connector: centered at the bottom edge, rotated to point downward. */
-.how-steps-card-arrow {
+.how-step-arrow {
   position: absolute;
   bottom: var(--arrow-offset);
   left: calc(50% - var(--space-16));
@@ -164,7 +164,7 @@
 }
 
 /* Arrow icon sizing. */
-.how-steps-card-arrow img {
+.how-step-arrow img {
   display: block;
   width: var(--icon-sm);
   height: var(--icon-sm);
@@ -172,15 +172,15 @@
 
 /* Desktop: three columns with the connector moved to the right edge. */
 @media (min-width: 64rem) {
-  .how-steps {
+  .how-step-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .how-steps-card {
+  .how-step {
     padding: var(--space-32);
   }
 
-  .how-steps-card-arrow {
+  .how-step-arrow {
     top: calc(var(--space-32) + var(--space-12));
     right: var(--arrow-offset);
     bottom: auto;

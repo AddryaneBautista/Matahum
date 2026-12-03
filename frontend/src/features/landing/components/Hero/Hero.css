@@ -10,7 +10,7 @@
 }
 
 /* Centered text column capped at the large container width. */
-.hero-text {
+.hero-content {
   display: flex;
   flex-direction: column;
   gap: var(--content-gap);
@@ -21,7 +21,7 @@
 }
 
 /* Headline stack in the display font. */
-.hero-text-headline {
+.hero-headline {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -49,17 +49,17 @@
 }
 
 /* Each headline phrase is its own line. */
-.hero-text-headline-line {
+.hero-line {
   display: block;
 }
 
 /* Positioning context for the marker image behind the highlighted word. */
-.hero-text-headline-line-highlight {
+.hero-line-highlight {
   position: relative;
 }
 
 /* Marker image centered behind the highlighted text. */
-.hero-text-headline-line-highlight-image {
+.hero-highlight-image {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -70,18 +70,18 @@
 }
 
 /* Highlighted word sits above the marker image. */
-.hero-text-headline-line-highlight-text {
+.hero-highlight-text {
   position: relative;
 }
 
 /* Annotation note and arrow are hidden on smaller screens. */
-.hero-text-headline-note,
-.hero-text-headline-arrow {
+.hero-note,
+.hero-arrow {
   display: none;
 }
 
 /* Handwritten-style note beside the headline on wide screens. */
-.hero-text-headline-note {
+.hero-note {
   position: absolute;
   top: 50%;
   left: calc(100% + var(--space-12));
@@ -96,7 +96,7 @@
 }
 
 /* Decorative arrow pointing from the note toward the headline. */
-.hero-text-headline-arrow {
+.hero-arrow {
   position: absolute;
   top: calc(50% + var(--space-24));
   left: calc(100% + var(--space-48));
@@ -104,14 +104,14 @@
 }
 
 /* Arrow image fills its container. */
-.hero-text-headline-arrow img {
+.hero-arrow img {
   display: block;
   width: 100%;
   height: auto;
 }
 
 /* Supporting paragraph under the headline. */
-.hero-text-description {
+.hero-description {
   width: 100%;
   max-width: var(--container-sm);
   margin: 0;
@@ -125,7 +125,7 @@
 }
 
 /* CTA buttons stack full-width on mobile. */
-.hero-text-buttons {
+.hero-actions {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
@@ -136,7 +136,7 @@
 
 /* Small screens and up: buttons sit side by side at their natural width. */
 @media (min-width: 35rem) {
-  .hero-text-buttons {
+  .hero-actions {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
@@ -146,15 +146,15 @@
 
 /* Medium screens: keep each headline phrase on one line. */
 @media (min-width: 48rem) {
-  .hero-text-headline-line {
+  .hero-line {
     white-space: nowrap;
   }
 }
 
 /* Wide screens have room for the annotation note and arrow. */
 @media (min-width: 64rem) {
-  .hero-text-headline-note,
-  .hero-text-headline-arrow {
+  .hero-note,
+  .hero-arrow {
     display: block;
   }
 }

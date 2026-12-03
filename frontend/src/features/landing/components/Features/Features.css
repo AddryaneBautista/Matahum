@@ -10,14 +10,14 @@
 }
 
 /* Section header stack. */
-.features-header {
+.features-heading {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
 }
 
 /* Uppercase eyebrow label. */
-.features-header-eyebrow {
+.features-eyebrow {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--label-size);
@@ -30,7 +30,7 @@
 }
 
 /* Headline allows phrases to wrap onto separate lines. */
-.features-header-title {
+.features-title {
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--space-8);
@@ -46,13 +46,13 @@
 }
 
 /* Positioning context for the yellow highlight block. */
-.features-header-title-highlight {
+.features-highlight {
   position: relative;
   display: inline-flex;
 }
 
 /* Yellow marker block behind the highlighted phrase. */
-.features-header-title-highlight-bg {
+.feature-highlight-bg {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -64,7 +64,7 @@
 }
 
 /* Highlighted phrase above its marker. */
-.features-header-title-highlight-text {
+.feature-highlight-text {
   position: relative;
 }
 
@@ -77,7 +77,7 @@
 }
 
 /* Card base: relative positioning for the decorative dots. */
-.features-grid-card {
+.feature-card {
   position: relative;
   box-sizing: border-box;
   display: flex;
@@ -93,24 +93,24 @@
     box-shadow 220ms var(--ease-out);
 }
 
-.features-grid-card:hover {
+.feature-card:hover {
   box-shadow: var(--shadow-card);
   transform: translateY(-6px);
 }
 
 /* Card tint variants. */
-.features-grid-card-butter {
+.feature-card-butter {
   background: var(--tint-butter);
 }
-.features-grid-card-blue {
+.feature-card-blue {
   background: var(--tint-blue);
 }
-.features-grid-card-blush {
+.feature-card-blush {
   background: var(--tint-blush);
 }
 
 /* Icon frame. */
-.features-grid-card-icon {
+.feature-icon {
   position: relative;
   display: block;
   flex-shrink: 0;
@@ -120,13 +120,13 @@
 }
 
 /* Smaller icon variant used by these cards. */
-.features-grid-card-icon-16 {
+.feature-icon-16 {
   width: var(--icon-sm);
   height: var(--icon-sm);
 }
 
 /* Slight overhang keeps the icon artwork visually full-bleed in its frame. */
-.features-grid-card-icon img {
+.feature-icon img {
   position: absolute;
   inset: -4.17%;
   display: block;
@@ -136,14 +136,14 @@
 }
 
 /* Matching overhang adjustment for the smaller icon variant. */
-.features-grid-card-icon-16 img {
+.feature-icon-16 img {
   inset: -4.69%;
   width: 109.38%;
   height: 109.38%;
 }
 
 /* Card title. */
-.features-grid-card-title {
+.feature-card-title {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--body-l-size);
@@ -154,7 +154,7 @@
 }
 
 /* Card description. */
-.features-grid-card-text {
+.feature-card-text {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--body-m-size);
@@ -165,7 +165,7 @@
 }
 
 /* Decorative dot cluster in the card's top-right corner. */
-.features-grid-card-dots {
+.feature-card-dots {
   position: absolute;
   top: var(--space-24);
   right: var(--space-24);

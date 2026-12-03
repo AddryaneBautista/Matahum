@@ -6,7 +6,7 @@ export default function CircleButton({ back = false }) {
   return (
     <span className="circle-button">
       <img
-        className={`circle-button-icon${back ? " circle-button-icon-back" : ""}`}
+        className={`circle-icon${back ? " circle-icon-back" : ""}`}
         src={next}
         alt=""
       />

@@ -10,7 +10,7 @@
 }
 
 /* Main content column below the top bar. */
-.profile-content {
+.profile-layout {
   box-sizing: border-box;
   display: flex;
   flex: 1;
@@ -41,7 +41,7 @@
 }
 
 /* Page title typography; title-highlight supplies the shared login marker. */
-.profile-title-text {
+.profile-name {
   font-family: var(--font-display);
   font-size: var(--heading-l-size);
   font-weight: var(--heading-l-weight);
@@ -87,7 +87,7 @@
 
 /* On narrow screens, shrink the centered column and use standard side padding. */
 @media (max-width: 800px) {
-  .profile-content {
+  .profile-layout {
     max-width: calc(var(--container-sm) + 2 * var(--space-16));
     padding-inline: var(--space-16);
   }

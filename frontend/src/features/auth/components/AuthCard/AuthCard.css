@@ -14,26 +14,26 @@
 }
 
 /* Brand row at the top of the card. */
-.auth-card-logo {
+.auth-logo {
   display: flex;
   gap: var(--space-8);
   align-items: center;
 }
 
-.auth-card-logo:focus-visible {
+.auth-logo:focus-visible {
   outline: 2px solid var(--text-on-light);
   outline-offset: 2px;
 }
 
 /* Logo mark keeps its aspect ratio at a fixed height. */
-.auth-card-logo-mark {
+.auth-logo-mark {
   flex-shrink: 0;
   width: var(--logo-width);
   height: var(--logo-height);
 }
 
 /* Wordmark styling. */
-.auth-card-logo-text {
+.auth-logo-name {
   font-family: var(--font-display);
   font-size: var(--logo-text-size);
   font-weight: var(--weight-extrabold);
@@ -42,14 +42,14 @@
 }
 
 /* Heading block for the title and optional description. */
-.auth-card-heading {
+.auth-heading {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
 }
 
 /* Card title typography. */
-.auth-card-title {
+.auth-title {
   font-family: var(--font-display);
   font-size: var(--heading-l-size);
   font-weight: var(--heading-l-weight);
@@ -59,14 +59,14 @@
 }
 
 /* Muted supporting copy under the title. */
-.auth-card-description {
+.auth-description {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
   color: var(--text-on-light-muted);
 }
 
 /* Primary submit action spanning the card width. */
-.auth-card-submit {
+.auth-submit {
   width: 100%;
   min-height: 48px;
   padding: var(--space-12) var(--space-24);
@@ -79,12 +79,12 @@
 }
 
 /* Submit hover feedback. */
-.auth-card-submit:hover {
+.auth-submit:hover {
   opacity: 0.9;
 }
 
 /* Inline error message shown after a failed submit. */
-.auth-card-error {
+.auth-error {
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
   line-height: 1.5;
@@ -92,7 +92,7 @@
 }
 
 /* Footer prompt and link row. */
-.auth-card-footer {
+.auth-footer {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
@@ -106,13 +106,13 @@
 }
 
 /* Muted "Don't have an account?" style prompt. */
-.auth-card-footer-prompt {
+.auth-footer-prompt {
   font-weight: var(--weight-regular);
   color: var(--text-on-light-muted);
 }
 
 /* Footer action link rendered as a bare button. */
-.auth-card-footer-link {
+.auth-footer-link {
   padding: 0;
   font-weight: var(--weight-medium);
   color: var(--text-on-light);

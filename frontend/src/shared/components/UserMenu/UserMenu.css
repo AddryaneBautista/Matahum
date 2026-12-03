@@ -51,7 +51,7 @@
 }
 
 /* Open state flips the chevron to point upward. */
-.user-menu-chevron-open {
+.chevron-open {
   transform: rotate(180deg);
 }
 
@@ -71,7 +71,7 @@
 }
 
 /* Full-width menu action. */
-.user-menu-dropdown-item {
+.user-menu-item {
   width: 100%;
   min-height: var(--tap-target);
   padding: var(--space-8) var(--space-12);
@@ -83,6 +83,6 @@
 }
 
 /* Hover highlight for menu actions. */
-.user-menu-dropdown-item:hover {
+.user-menu-item:hover {
   background: var(--tint-sand);
 }

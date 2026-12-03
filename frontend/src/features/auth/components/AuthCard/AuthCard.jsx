@@ -25,32 +25,32 @@ export default function AuthCard({
 }) {
   return (
     <form className="auth-card" onSubmit={onSubmit}>
-      <Link className="auth-card-logo" to={ROUTES.HOME}>
-        <img className="auth-card-logo-mark" src={logoMark} alt="" />
-        <span className="auth-card-logo-text">Matahum</span>
+      <Link className="auth-logo" to={ROUTES.HOME}>
+        <img className="auth-logo-mark" src={logoMark} alt="" />
+        <span className="auth-logo-name">Matahum</span>
       </Link>
 
-      <div className="auth-card-heading">
-        <h1 className="auth-card-title">
+      <div className="auth-heading">
+        <h1 className="auth-title">
           <span className="title-highlight">{title}</span>
         </h1>
         {/* Description is optional; login and register screens omit it. */}
-        {description && <p className="auth-card-description">{description}</p>}
+        {description && <p className="auth-description">{description}</p>}
       </div>
 
       {/* Form-specific fields are composed by the parent form component. */}
       {children}
 
-      <button className="auth-card-submit" type="submit">
+      <button className="auth-submit" type="submit">
         {submitLabel}
       </button>
       {/* Only render the error region when there is a message to show. */}
-      {error && <p className="auth-card-error">{error}</p>}
+      {error && <p className="auth-error">{error}</p>}
 
-      <p className="auth-card-footer">
-        <span className="auth-card-footer-prompt">{footerPrompt}</span>
+      <p className="auth-footer">
+        <span className="auth-footer-prompt">{footerPrompt}</span>
         {/* type="button" keeps the footer link from submitting the auth form. */}
-        <button className="auth-card-footer-link" type="button" onClick={onFooterClick}>
+        <button className="auth-footer-link" type="button" onClick={onFooterClick}>
           {footerLabel}
         </button>
       </p>

@@ -16,18 +16,18 @@ import dot from "@/assets/dot.svg";
 export default function ClassCard({ item, tint }) {
   return (
     <Link className={`classes-card classes-card-${tint}`} to={`${ROUTES.CLASSES}/${item.id}`}>
-      <div className="classes-card-header">
-        <div className="classes-card-header-titles">
-          <h2 className="classes-card-header-name">{item.section}</h2>
-          <p className="classes-card-header-subject">{item.subject}</p>
+      <div className="class-card-header">
+        <div className="class-card-heading">
+          <h2 className="class-card-name">{item.section}</h2>
+          <p className="class-card-subject">{item.subject}</p>
         </div>
-        <img className="classes-card-header-dots" src={dot} alt="" />
+        <img className="class-card-dots" src={dot} alt="" />
       </div>
-      <div className="classes-card-footer">
-        <p className="classes-card-footer-count">
-          <span className="classes-card-footer-number">{item.studentCount}</span>
+      <div className="class-card-footer">
+        <p className="class-card-count">
+          <span className="class-card-number">{item.studentCount}</span>
           {/* Pluralize the label based on the exact student count. */}
-          <span className="classes-card-footer-label">
+          <span className="class-card-label">
             {item.studentCount === 1 ? "student" : "students"}
           </span>
         </p>

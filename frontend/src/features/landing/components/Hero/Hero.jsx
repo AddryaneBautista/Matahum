@@ -16,27 +16,27 @@ import highlight from "@/assets/highlight.svg";
 export default function Hero() {
   return (
     <section className="hero" data-reveal>
-      <div className="hero-text">
-        <h1 className="hero-text-headline">
-          <span className="hero-text-headline-line">Reading is not</span>
-          <span className="hero-text-headline-line">the same as</span>
-          <span className="hero-text-headline-line hero-text-headline-line-highlight">
-            <img src={highlight} alt="" className="hero-text-headline-line-highlight-image" />
-            <span className="hero-text-headline-line-highlight-text">understanding.</span>
+      <div className="hero-content">
+        <h1 className="hero-headline">
+          <span className="hero-line">Reading is not</span>
+          <span className="hero-line">the same as</span>
+          <span className="hero-line hero-line-highlight">
+            <img src={highlight} alt="" className="hero-highlight-image" />
+            <span className="hero-highlight-text">understanding.</span>
           </span>
           {/* Note and arrow are hidden until the widest breakpoint (see Hero.css). */}
-          <span className="hero-text-headline-note">Fluent, but missing the point?</span>
-          <span className="hero-text-headline-arrow">
+          <span className="hero-note">Fluent, but missing the point?</span>
+          <span className="hero-arrow">
             <img src={arrow} alt="" />
           </span>
         </h1>
 
-        <p className="hero-text-description">
+        <p className="hero-description">
           Matahum helps teachers check answer sheets, verify scores, and see which comprehension
           skills need more support.
         </p>
 
-        <div className="hero-text-buttons">
+        <div className="hero-actions">
           {/* Internal paths are handled by the shared Button as router links. */}
           <Button href={ROUTES.LOGIN}>Sign in</Button>
           <Button href={ROUTES.REGISTER} variant="secondary">

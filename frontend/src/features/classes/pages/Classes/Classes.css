@@ -30,18 +30,18 @@
 }
 
 /* Page header stack. */
-.classes-content-header {
+.classes-heading {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
 }
 
-.classes-content-header-title {
+.classes-heading-title {
   width: fit-content;
   max-width: 100%;
 }
 
-.classes-content-header-title-text {
+.classes-title {
   font-family: var(--font-display);
   font-size: var(--heading-l-size);
   font-weight: var(--heading-l-weight);

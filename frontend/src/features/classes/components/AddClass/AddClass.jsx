@@ -34,18 +34,18 @@ export default function AddClass({ onAdd }) {
 
   if (!adding) {
     return (
-      <button className="classes-add" onClick={() => setAdding(true)}>
-        <span className="classes-add-icon">
-          <img className="classes-add-icon-image" src={plus} alt="" />
+      <button className="add-class" onClick={() => setAdding(true)}>
+        <span className="add-class-icon">
+          <img className="add-class-icon-image" src={plus} alt="" />
         </span>
-        <span className="classes-add-title">Add class</span>
-        <span className="classes-add-caption">Set up a new section</span>
+        <span className="add-class-title">Add class</span>
+        <span className="add-class-caption">Set up a new section</span>
       </button>
     );
   }
 
   return (
-    <form className="classes-add-form" onSubmit={submit}>
+    <form className="add-class-form" onSubmit={submit}>
       {/* required and maxLength rely on native browser validation. */}
       <Field
         id="section"
@@ -65,11 +65,11 @@ export default function AddClass({ onAdd }) {
         required
         onChange={change}
       />
-      <div className="classes-add-form-actions">
-        <button className="classes-add-form-submit" type="submit">
+      <div className="add-class-actions">
+        <button className="add-class-submit" type="submit">
           Add class
         </button>
-        <button className="classes-add-form-cancel" type="button" onClick={cancel}>
+        <button className="add-class-cancel" type="button" onClick={cancel}>
           Cancel
         </button>
       </div>

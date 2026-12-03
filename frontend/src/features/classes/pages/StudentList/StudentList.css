@@ -1,5 +1,5 @@
 /* Student overview card. Container queries let child rows adapt to this panel's width. */
-.overview-list {
+.student-list {
   --overview-grid: minmax(0, 1fr) 6rem 8rem 8.5rem 13rem;
   display: flex;
   flex-direction: column;
@@ -12,21 +12,21 @@
 }
 
 /* Header row with the "Students" heading and add/count controls. */
-.overview-list-header {
+.student-list-header {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4) var(--space-16);
   align-items: center;
   justify-content: space-between;
 }
-.overview-list-header-heading {
+.student-list-title {
   font-size: var(--body-l-size);
   font-weight: var(--weight-semibold);
   line-height: var(--body-l-lh);
 }
 
 /* Count and add button group. */
-.overview-list-header-actions {
+.student-list-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4) var(--space-16);
@@ -34,14 +34,14 @@
 }
 
 /* Add student button tap-target sizing. */
-.overview-list-header-actions .btn {
+.student-list-actions .btn {
   height: var(--tap-target);
   padding-inline: var(--space-24);
 }
 
 /* Student count and empty/error status text. */
-.overview-list-header-count,
-.overview-list-status {
+.student-list-count,
+.student-list-status {
   font-size: var(--label-size);
   font-weight: var(--weight-medium);
   line-height: var(--label-lh);
@@ -50,19 +50,19 @@
 }
 
 /* Column headers are hidden on narrow containers where rows stack. */
-.overview-list-columns {
+.student-list-columns {
   display: none;
 }
 
 /* Student row stack. */
-.overview-list-rows {
+.student-list-rows {
   display: flex;
   flex-direction: column;
 }
 
 /* Wide container: reveal the column headers and use the shared desktop grid. */
 @container (min-width: 48rem) {
-  .overview-list-columns {
+  .student-list-columns {
     display: grid;
     grid-template-columns: var(--overview-grid);
     gap: var(--space-16);
@@ -76,7 +76,7 @@
   }
 
   /* Right-align the Actions header to match its buttons. */
-  .overview-list-columns-cell:last-child {
+  .student-list-column:last-child {
     text-align: right;
   }
 }

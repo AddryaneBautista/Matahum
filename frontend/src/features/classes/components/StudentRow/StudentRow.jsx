@@ -57,12 +57,12 @@ function ScoreEditor({ answer, onSave }) {
   };
 
   return (
-    <form className="overview-score-editor" onSubmit={submit}>
-      <label className="overview-score-editor-label" htmlFor={inputId}>
+    <form className="score-editor" onSubmit={submit}>
+      <label className="score-editor-label" htmlFor={inputId}>
         Score (%)
       </label>
       <input
-        className="overview-score-editor-input"
+        className="score-editor-input"
         id={inputId}
         type="number"
         min="0"
@@ -74,7 +74,7 @@ function ScoreEditor({ answer, onSave }) {
       <Button type="submit" variant="secondary" disabled={saving}>
         {saving ? "Saving…" : "Save score"}
       </Button>
-      {error && <span className="overview-score-editor-error">{error}</span>}
+      {error && <span className="score-editor-error">{error}</span>}
     </form>
   );
 }
@@ -94,23 +94,23 @@ export default function StudentRow({
   const canUpload = !!latest && !s.mine.some((a) => a.assessmentId === latest.id);
 
   return (
-    <div className="overview-list-rows-item">
-      <div className="overview-list-row">
-        <span className="overview-list-row-name">{s.name}</span>
+    <div className="student-row">
+      <div className="student-summary">
+        <span className="student-name">{s.name}</span>
         {/* Below-passing scores get the persimmon accent color. */}
         <span
-          className={`overview-list-row-score${chip.tone === "below" ? " overview-accent" : ""}`}
+          className={`student-score${chip.tone === "below" ? " score-accent" : ""}`}
           data-label="Average score"
         >
           {percent(s.overall)}
         </span>
-        <span className="overview-list-row-scored" data-label="Assessments scored">
+        <span className="student-assessment-count" data-label="Assessments scored">
           {s.scoredCount} of {assessments.length}
         </span>
-        <span className="overview-list-row-status">
-          <span className={`overview-chip overview-chip-${chip.tone}`}>{chip.label}</span>
+        <span className="student-status">
+          <span className={`status-chip status-chip-${chip.tone}`}>{chip.label}</span>
         </span>
-        <span className="overview-list-row-actions">
+        <span className="student-actions">
           {canUpload && (
             <Button variant="secondary" onClick={() => onUpload(s.id, latest.id)}>
               Upload answer
@@ -118,13 +118,13 @@ export default function StudentRow({
           )}
           {/* aria-expanded reflects the breakdown visibility for assistive tech. */}
           <button
-            className="overview-list-row-actions-toggle"
+            className="row-toggle"
             aria-expanded={open}
             onClick={onToggle}
           >
             <img
-              className={`overview-list-row-actions-toggle-icon${
-                open ? " overview-list-row-actions-toggle-icon-open" : ""
+              className={`row-toggle-icon${
+                open ? " row-toggle-icon-open" : ""
               }`}
               src={dropdown}
               alt=""
@@ -134,9 +134,9 @@ export default function StudentRow({
       </div>
 
       {open && (
-        <div className="overview-breakdown">
-          <p className="overview-breakdown-title">{s.name} · Performance breakdown</p>
-          <div className="overview-breakdown-tiles">
+        <div className="student-breakdown">
+          <p className="breakdown-title">{s.name} · Performance breakdown</p>
+          <div className="breakdown-tiles">
             {/* Summary tiles: overall score, scored count, and uploaded answer count. */}
             {[
               { label: "Overall score", value: percent(s.overall), accent: true },
@@ -146,11 +146,11 @@ export default function StudentRow({
                 value: `${s.mine.length} of ${assessments.length}`,
               },
             ].map((t) => (
-              <div className="overview-breakdown-tiles-item" key={t.label}>
-                <p className="overview-breakdown-tiles-item-label">{t.label}</p>
+              <div className="breakdown-tile" key={t.label}>
+                <p className="breakdown-tile-label">{t.label}</p>
                 <p
-                  className={`overview-breakdown-tiles-item-value${
-                    t.accent && chip.tone === "below" ? " overview-accent" : ""
+                  className={`breakdown-tile-value${
+                    t.accent && chip.tone === "below" ? " score-accent" : ""
                   }`}
                 >
                   {t.value}
@@ -158,24 +158,24 @@ export default function StudentRow({
               </div>
             ))}
           </div>
-          <div className="overview-breakdown-assessments">
+          <div className="breakdown-assessments">
             {/* One row per assessment, matching the student's answer by assessmentId. */}
             {assessments.map((a) => {
               const answer = s.mine.find((x) => x.assessmentId === a.id);
               const state = answerStatus(answer);
               return (
-                <div className="overview-breakdown-assessments-item" key={a.id}>
-                  <span className="overview-breakdown-assessments-item-name">{a.title}</span>
-                  <span className="overview-breakdown-assessments-item-score">
+                <div className="assessment-row" key={a.id}>
+                  <span className="assessment-name">{a.title}</span>
+                  <span className="assessment-score">
                     {/* Only show a percentage once the answer has a final score. */}
                     {percent(answer?.finalScore == null ? null : Number(answer.finalScore))}
                   </span>
-                  <span className="overview-breakdown-assessments-item-status">
-                    <span className={`overview-chip overview-chip-${state.tone}`}>
+                  <span className="assessment-status">
+                    <span className={`status-chip status-chip-${state.tone}`}>
                       {state.label}
                     </span>
                   </span>
-                  <span className="overview-breakdown-assessments-item-action">
+                  <span className="assessment-action">
                     {/* Offer upload only while this assessment has no answer yet. */}
                     {!answer && (
                       <Button variant="secondary" onClick={() => onUpload(s.id, a.id)}>
@@ -188,7 +188,7 @@ export default function StudentRow({
               );
             })}
           </div>
-          <div className="overview-breakdown-actions">
+          <div className="breakdown-actions">
             <Button variant="danger-outline" onClick={() => onDrop(s)}>
               Delete student
             </Button>

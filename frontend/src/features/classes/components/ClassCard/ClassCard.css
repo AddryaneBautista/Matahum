@@ -41,7 +41,7 @@
 }
 
 /* Header row: titles on the left, decorative dots on the right. */
-.classes-card-header {
+.class-card-header {
   display: flex;
   gap: var(--space-12);
   align-items: flex-start;
@@ -49,7 +49,7 @@
 }
 
 /* Title stack must be allowed to shrink so long names wrap. */
-.classes-card-header-titles {
+.class-card-heading {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -57,7 +57,7 @@
 }
 
 /* Section name. */
-.classes-card-header-name {
+.class-card-name {
   font-size: var(--body-l-size);
   font-weight: var(--weight-medium);
   line-height: var(--body-l-lh);
@@ -65,20 +65,20 @@
 }
 
 /* Subject line. */
-.classes-card-header-subject {
+.class-card-subject {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
 }
 
 /* Decorative dot cluster. */
-.classes-card-header-dots {
+.class-card-dots {
   flex-shrink: 0;
   width: var(--space-48);
   height: auto;
 }
 
 /* Footer row: count on the left, open action on the right. */
-.classes-card-footer {
+.class-card-footer {
   display: flex;
   gap: var(--space-12);
   align-items: flex-end;
@@ -86,14 +86,14 @@
 }
 
 /* Count number and label aligned on their baselines. */
-.classes-card-footer-count {
+.class-card-count {
   display: flex;
   gap: var(--space-8);
   align-items: baseline;
 }
 
 /* Large display-style student number. */
-.classes-card-footer-number {
+.class-card-number {
   font-family: var(--font-display);
   font-size: var(--heading-l-size);
   font-weight: var(--heading-l-weight);
@@ -102,7 +102,7 @@
 }
 
 /* "student"/"students" label. */
-.classes-card-footer-label {
+.class-card-label {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
 }

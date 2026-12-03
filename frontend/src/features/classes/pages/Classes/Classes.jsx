@@ -53,9 +53,9 @@ export default function Classes() {
       <TopBar />
 
       <main className="classes-content">
-        <div className="classes-content-header">
-          <h1 className="classes-content-header-title">
-            <span className="classes-content-header-title-text title-highlight">Your classes</span>
+        <div className="classes-heading">
+          <h1 className="classes-heading-title">
+            <span className="classes-title title-highlight">Your classes</span>
           </h1>
         </div>
 

@@ -56,13 +56,13 @@ export default function Profile() {
     <div className="profile-page">
       <TopBar />
 
-      <main className="profile-content">
+      <main className="profile-layout">
         <Link className="profile-back" to={ROUTES.CLASSES}>
           <CircleButton back />
           <span>Back</span>
         </Link>
-        <h1 className="profile-title">
-          <span className="profile-title-text title-highlight">Profile</span>
+        <h1 className="profile-heading">
+          <span className="profile-name title-highlight">Profile</span>
         </h1>
 
         {error && <p className="profile-status">{error}</p>}

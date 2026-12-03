@@ -18,7 +18,7 @@ import { Link, NavLink, Outlet, useNavigate, useParams } from "react-router-dom"
 
 // NavLink adds the active modifier so the current tab can be underlined.
 const tabClass = ({ isActive }) =>
-  `class-dashboard-tabs-tab${isActive ? " class-dashboard-tabs-tab-active" : ""}`;
+`dashboard-tab${isActive ? " dashboard-tab-active" : ""}`;
 
 export default function ClassDashboard() {
   const { classId } = useParams();
@@ -43,15 +43,15 @@ export default function ClassDashboard() {
     <div className="class-dashboard">
       <TopBar />
       <main className="class-dashboard-content">
-        <div className="class-dashboard-header">
-          <Link className="class-dashboard-header-back" to={ROUTES.CLASSES}>
+        <div className="dashboard-header">
+          <Link className="dashboard-back" to={ROUTES.CLASSES}>
             <CircleButton back />
             <span>Back</span>
           </Link>
-          <div className="class-dashboard-header-row">
-            <div className="class-dashboard-header-titles">
-              <h1 className="class-dashboard-header-title">
-                <span className="class-dashboard-header-title-text title-highlight">
+          <div className="dashboard-heading">
+            <div className="dashboard-heading-text">
+              <h1 className="dashboard-title">
+                <span className="dashboard-title title-highlight">
                   {classroom ? `${classroom.section}` : ""}
                 </span>
               </h1>

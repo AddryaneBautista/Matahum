@@ -9,11 +9,11 @@
   border-radius: var(--radius-pill);
 }
 
-.circle-button-icon {
+.circle-icon {
   width: 20px;
   height: 20px;
 }
 
-.circle-button-icon-back {
+.circle-icon-back {
   transform: rotate(180deg);
 }

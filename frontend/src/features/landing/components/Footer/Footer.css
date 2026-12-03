@@ -10,7 +10,7 @@
 }
 
 /* Top area: brand block plus link columns (stacks on mobile). */
-.footer-top {
+.footer-main {
   display: flex;
   flex-direction: column;
   gap: var(--space-32);
@@ -19,7 +19,7 @@
 }
 
 /* Brand block. */
-.footer-top-brand {
+.footer-brand {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
@@ -27,7 +27,7 @@
 }
 
 /* Brand link lockup. */
-.footer-top-brand-logo {
+.footer-brand-logo {
   display: flex;
   gap: var(--space-8);
   align-items: center;
@@ -35,14 +35,14 @@
 }
 
 /* Logo mark sizing. */
-.footer-top-brand-logo-mark {
+.footer-brand-mark {
   display: block;
   width: var(--logo-width);
   height: var(--logo-height);
 }
 
 /* Wordmark typography. */
-.footer-top-brand-logo-text {
+.footer-brand-name {
   font-family: var(--font-display);
   font-size: var(--logo-text-size);
   font-variation-settings: var(--fvs-display);
@@ -53,7 +53,7 @@
 }
 
 /* Short brand description. */
-.footer-top-brand-tagline {
+.footer-brand-tagline {
   width: 100%;
   max-width: var(--measure-sm);
   margin: 0;
@@ -66,7 +66,7 @@
 }
 
 /* Link columns wrap on narrow screens. */
-.footer-top-links {
+.footer-links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-32) var(--space-48);
@@ -75,7 +75,7 @@
 }
 
 /* Single link column. */
-.footer-top-links-column {
+.footer-links-column {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
@@ -83,7 +83,7 @@
 }
 
 /* Column heading. */
-.footer-top-links-column-heading {
+.footer-column-heading {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--label-size);
@@ -96,7 +96,7 @@
 }
 
 /* Column link. */
-.footer-top-links-column-link {
+.footer-column-link {
   font-family: var(--font-body);
   font-size: var(--body-m-size);
   font-variation-settings: var(--fvs-body);
@@ -108,8 +108,8 @@
 }
 
 /* Link hover/focus emphasis. */
-.footer-top-links-column-link:hover,
-.footer-top-links-column-link:focus-visible {
+.footer-column-link:hover,
+.footer-column-link:focus-visible {
   color: var(--text-on-light);
 }
 
@@ -135,13 +135,13 @@
 
 /* Tablet: brand and links sit side by side, bottom bar becomes a row. */
 @media (min-width: 48rem) {
-  .footer-top {
+  .footer-main {
     flex-direction: row;
     gap: var(--space-48);
     justify-content: space-between;
   }
 
-  .footer-top-links {
+  .footer-links {
     flex-wrap: nowrap;
     gap: var(--space-32);
   }
@@ -156,14 +156,14 @@
 
 /* Desktop: more breathing room between link columns. */
 @media (min-width: 64rem) {
-  .footer-top-links {
+  .footer-links {
     gap: var(--space-64);
   }
 }
 
 /* Respect reduced-motion preferences. */
 @media (prefers-reduced-motion: reduce) {
-  .footer-top-links-column-link {
+  .footer-column-link {
     transition: none;
   }
 }

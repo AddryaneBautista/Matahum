@@ -14,22 +14,22 @@ export default function CallToAction() {
   return (
     <section className="cta" id="for-teachers" data-reveal>
       <div className="cta-card">
-        <div className="cta-card-text">
-          <p className="cta-card-text-eyebrow">For teachers</p>
+        <div className="cta-content">
+          <p className="cta-eyebrow">For teachers</p>
 
-          <h2 className="cta-card-text-headline">
-            <span className="cta-card-text-headline-line">Ready to see who</span>
-            <span className="cta-card-text-headline-line cta-card-text-headline-line-accent">
+          <h2 className="cta-headline">
+            <span className="cta-line">Ready to see who</span>
+            <span className="cta-line cta-line-accent">
               needs support?
             </span>
           </h2>
 
-          <p className="cta-card-text-description">
+          <p className="cta-description">
             Sign in, upload your first answer sheets, and find comprehension gaps while there’s
             still time to help.
           </p>
 
-          <div className="cta-card-text-buttons">
+          <div className="cta-actions">
             {/* tone="dark" switches the buttons to the dark-surface palette. */}
             <Button href={ROUTES.LOGIN} tone="dark">
               Sign in

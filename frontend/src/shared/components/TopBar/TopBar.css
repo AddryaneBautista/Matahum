@@ -18,13 +18,13 @@
 }
 
 /* Fixed logo mark dimensions. */
-.top-bar-logo-mark {
+.top-bar-mark {
   width: var(--logo-width);
   height: var(--logo-height);
 }
 
 /* Wordmark typography. */
-.top-bar-logo-text {
+.top-bar-name {
   font-family: var(--font-display);
   font-size: var(--logo-text-size);
   font-weight: var(--weight-extrabold);

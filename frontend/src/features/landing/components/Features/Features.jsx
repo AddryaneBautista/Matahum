@@ -70,13 +70,13 @@ const FEATURES = [
 export default function Features() {
   return (
     <section className="features" id="features" data-reveal>
-      <header className="features-header">
-        <p className="features-header-eyebrow">Features</p>
-        <h2 className="features-header-title">
+      <header className="features-heading">
+        <p className="features-eyebrow">Features</p>
+        <h2 className="features-title">
           <span>Built to help you</span>
-          <span className="features-header-title-highlight">
-            <span className="features-header-title-highlight-bg" />
-            <span className="features-header-title-highlight-text">catch the gap</span>
+          <span className="features-highlight">
+            <span className="feature-highlight-bg" />
+            <span className="feature-highlight-text">catch the gap</span>
           </span>
           <span>early.</span>
         </h2>
@@ -85,13 +85,13 @@ export default function Features() {
       <div className="features-grid">
         {/* Tint is appended as a class modifier to pick the card background. */}
         {FEATURES.map((f) => (
-          <article key={f.id} className={`features-grid-card features-grid-card-${f.tint}`}>
-            <span className={`features-grid-card-icon ${f.iconClass}`}>
+          <article key={f.id} className={`feature-card feature-card-${f.tint}`}>
+            <span className={`feature-icon ${f.iconClass}`}>
               <img src={f.icon} alt="" />
             </span>
-            <h3 className="features-grid-card-title">{f.title}</h3>
-            <p className="features-grid-card-text">{f.text}</p>
-            <img src={dot} alt="" className="features-grid-card-dots" />
+            <h3 className="feature-card-title">{f.title}</h3>
+            <p className="feature-card-text">{f.text}</p>
+            <img src={dot} alt="" className="feature-card-dots" />
           </article>
         ))}
       </div>

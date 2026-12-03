@@ -32,7 +32,7 @@ export default function UserMenu({ user, onProfile, onLogout }) {
         <span className="user-menu-avatar">{user ? user.firstName[0] + user.lastName[0] : ""}</span>
         <span className="user-menu-name">{user ? user.lastName : ""}</span>
         <img
-          className={`user-menu-chevron${open ? " user-menu-chevron-open" : ""}`}
+          className={`user-menu-chevron${open ? " chevron-open" : ""}`}
           src={dropdown}
           alt=""
         />
@@ -40,10 +40,10 @@ export default function UserMenu({ user, onProfile, onLogout }) {
       {open && (
         // Dropdown actions are buttons; the parent decides where each one navigates.
         <div className="user-menu-dropdown">
-          <button className="user-menu-dropdown-item" onClick={onProfile}>
+          <button className="user-menu-item" onClick={onProfile}>
             Profile
           </button>
-          <button className="user-menu-dropdown-item" onClick={onLogout}>
+          <button className="user-menu-item" onClick={onLogout}>
             Log out
           </button>
         </div>

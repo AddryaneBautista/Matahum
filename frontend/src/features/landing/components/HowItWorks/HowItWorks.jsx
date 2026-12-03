@@ -30,30 +30,30 @@ const STEPS = [
 export default function HowItWorks() {
   return (
     <section className="how" id="how-it-works" data-reveal>
-      <header className="how-header">
-        <p className="how-header-eyebrow">How it works</p>
-        <h2 className="how-header-title">
+      <header className="how-heading">
+        <p className="how-eyebrow">How it works</p>
+        <h2 className="how-title">
           <span>Three steps from</span>
-          <span className="how-header-title-highlight">
-            <span className="how-header-title-highlight-bg" />
-            <span className="how-header-title-highlight-text">answer sheet</span>
+          <span className="how-highlight">
+            <span className="how-highlight-bg" />
+            <span className="how-highlight-text">answer sheet</span>
           </span>
           <span>to action.</span>
         </h2>
       </header>
 
-      <ol className="how-steps">
+      <ol className="how-step-list">
         {STEPS.map((step, i) => (
-          <li key={step.number} className="how-steps-card">
-            <div className="how-steps-card-header">
-              <span className="how-steps-card-header-number">{step.number}</span>
+          <li key={step.number} className="how-step">
+            <div className="how-step-header">
+              <span className="step-number">{step.number}</span>
             </div>
-            <h3 className="how-steps-card-title">{step.title}</h3>
-            <p className="how-steps-card-text">{step.text}</p>
+            <h3 className="how-step-title">{step.title}</h3>
+            <p className="how-step-text">{step.text}</p>
 
             {/* Connector appears only between steps, never after the last card. */}
             {i < STEPS.length - 1 && (
-              <span className="how-steps-card-arrow">
+              <span className="how-step-arrow">
                 <img src={next} alt="" />
               </span>
             )}

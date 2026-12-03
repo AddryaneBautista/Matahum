@@ -144,14 +144,14 @@ export default function StudentList() {
     .sort((a, b) => a.lastName.localeCompare(b.lastName));
 
   return (
-    <section className="overview-list">
+    <section className="student-list">
       {/* Single hidden input reused by every Upload answer button. */}
       <input ref={inputRef} type="file" hidden onChange={upload} />
 
-      <div className="overview-list-header">
-        <h2 className="overview-list-header-heading">Students</h2>
-        <div className="overview-list-header-actions">
-          <p className="overview-list-header-count">
+      <div className="student-list-header">
+        <h2 className="student-list-title">Students</h2>
+        <div className="student-list-actions">
+          <p className="student-list-count">
             {rows.length} {rows.length === 1 ? "student" : "students"}
           </p>
           {/* Hide the trigger while the inline add form is already open. */}
@@ -165,21 +165,21 @@ export default function StudentList() {
 
       {adding && <AddStudent onAdd={addStudent} onCancel={() => setAdding(false)} />}
 
-      {error && <p className="overview-list-status">{error}</p>}
+      {error && <p className="student-list-status">{error}</p>}
       {/* Show the empty state only when there is no error competing for the same area. */}
       {!error && !rows.length && (
-        <p className="overview-list-status">No students in this class yet.</p>
+        <p className="student-list-status">No students in this class yet.</p>
       )}
 
-      <div className="overview-list-columns">
+      <div className="student-list-columns">
         {COLUMNS.map((c) => (
-          <span className="overview-list-columns-cell" key={c}>
+          <span className="student-list-column" key={c}>
             {c}
           </span>
         ))}
       </div>
 
-      <div className="overview-list-rows">
+      <div className="student-list-rows">
         {rows.map((s) => (
           <StudentRow
             key={s.id}
@@ -203,7 +203,7 @@ export default function StudentList() {
           confirmLabel="Delete student"
           onCancel={() => setDropping(null)}
           onConfirm={dropStudent}
-          fallbackSelector=".overview-list-row-actions-toggle"
+          fallbackSelector=".row-toggle"
         />
       )}
     </section>

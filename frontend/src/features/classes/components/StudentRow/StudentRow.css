@@ -1,22 +1,22 @@
 /* Shared accent for below-passing scores. */
-.overview-accent {
+.score-accent {
   color: var(--accent-persimmon);
 }
 
 /* Row group wrapper: separates students with a bottom border. */
-.overview-list-rows-item {
+.student-row {
   display: flex;
   flex-direction: column;
   border-bottom: var(--border-width-sm) solid var(--border-default);
 }
 
 /* Remove the divider from the last student row. */
-.overview-list-rows-item:last-child {
+.student-row:last-child {
   border-bottom: 0;
 }
 
 /* Mobile layout: name/status on the first line, other metrics stacked below. */
-.overview-list-row {
+.student-summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-8) var(--space-16);
@@ -27,21 +27,21 @@
 }
 
 /* Student name occupies the first grid cell. */
-.overview-list-row-name {
+.student-name {
   grid-column: 1;
   font-weight: var(--weight-medium);
   overflow-wrap: anywhere;
 }
 
 /* Status chip sits opposite the name. */
-.overview-list-row-status {
+.student-status {
   grid-row: 1;
   grid-column: 2;
 }
 
 /* Score and scored-count span the full width on mobile. */
-.overview-list-row-score,
-.overview-list-row-scored {
+.student-score,
+.student-assessment-count {
   display: flex;
   grid-column: 1 / -1;
   gap: var(--space-16);
@@ -49,20 +49,20 @@
   color: var(--text-on-light-muted);
 }
 
-.overview-list-row-score {
+.student-score {
   font-weight: var(--weight-medium);
 }
 
 /* Mobile labels come from data-label so the stacked values stay understandable. */
-.overview-list-row-score::before,
-.overview-list-row-scored::before {
+.student-score::before,
+.student-assessment-count::before {
   font-weight: var(--weight-regular);
   color: var(--text-on-light-muted);
   content: attr(data-label);
 }
 
 /* Upload and expand controls span the row and align right. */
-.overview-list-row-actions {
+.student-actions {
   display: flex;
   grid-column: 1 / -1;
   gap: var(--space-12);
@@ -71,15 +71,15 @@
 }
 
 /* Upload buttons match the tap target height. */
-.overview-list-row-actions .btn,
-.overview-breakdown-actions .btn,
-.overview-breakdown-assessments-item-action .btn {
+.student-actions .btn,
+.breakdown-actions .btn,
+.assessment-action .btn {
   height: var(--tap-target);
   padding-inline: var(--space-24);
 }
 
 /* Expand/collapse icon button. */
-.overview-list-row-actions-toggle {
+.row-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -90,19 +90,19 @@
 }
 
 /* Chevron rotates when the breakdown is open. */
-.overview-list-row-actions-toggle-icon {
+.row-toggle-icon {
   width: 1.25rem;
   height: 1.25rem;
   transition: transform var(--transition-fast);
 }
 
 /* Open state flips the chevron. */
-.overview-list-row-actions-toggle-icon-open {
+.row-toggle-icon-open {
   transform: rotate(180deg);
 }
 
 /* Status chip base. */
-.overview-chip {
+.status-chip {
   display: inline-block;
   padding: var(--space-4) var(--space-8);
   font-size: var(--label-size);
@@ -115,28 +115,28 @@
 }
 
 /* Passing status tint. */
-.overview-chip-passing {
+.status-chip-passing {
   background: var(--tint-blue);
 }
 
 /* Below-passing status tint. */
-.overview-chip-below {
+.status-chip-below {
   background: var(--tint-blush);
 }
 
 /* Submitted-but-unscored status tint. */
-.overview-chip-pending {
+.status-chip-pending {
   background: var(--tint-butter);
 }
 
 /* Neutral outline chip for "No scores" and "Not uploaded". */
-.overview-chip-outline {
+.status-chip-outline {
   color: var(--text-on-light-muted);
   border: var(--border-width-sm) solid var(--text-on-light-muted);
 }
 
 /* Expanded breakdown panel. */
-.overview-breakdown {
+.student-breakdown {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
@@ -147,7 +147,7 @@
 }
 
 /* Breakdown heading. */
-.overview-breakdown-title {
+.breakdown-title {
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
   line-height: var(--body-m-lh);
@@ -155,14 +155,14 @@
 }
 
 /* Responsive summary tile grid. */
-.overview-breakdown-tiles {
+.breakdown-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: var(--space-12);
 }
 
 /* Individual summary tile. */
-.overview-breakdown-tiles-item {
+.breakdown-tile {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -174,7 +174,7 @@
 }
 
 /* Tile label. */
-.overview-breakdown-tiles-item-label {
+.breakdown-tile-label {
   font-size: var(--label-size);
   font-weight: var(--weight-medium);
   line-height: var(--label-lh);
@@ -183,14 +183,14 @@
 }
 
 /* Tile value. */
-.overview-breakdown-tiles-item-value {
+.breakdown-tile-value {
   font-size: var(--body-l-size);
   font-weight: var(--weight-semibold);
   line-height: var(--body-l-lh);
 }
 
 /* Per-assessment list container. */
-.overview-breakdown-assessments {
+.breakdown-assessments {
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -200,7 +200,7 @@
 }
 
 /* Assessment row: stacked on mobile, columns on wider containers. */
-.overview-breakdown-assessments-item {
+.assessment-row {
   display: grid;
   grid-template-columns: auto auto 1fr;
   gap: var(--space-8) var(--space-12);
@@ -212,30 +212,30 @@
 }
 
 /* Remove the divider from the last assessment row. */
-.overview-breakdown-assessments-item:last-child {
+.assessment-row:last-child {
   border-bottom: 0;
 }
 
 /* Assessment title spans the full width on mobile. */
-.overview-breakdown-assessments-item-name {
+.assessment-name {
   grid-column: 1 / -1;
   font-weight: var(--weight-medium);
   overflow-wrap: anywhere;
 }
 
 /* Muted score cell. */
-.overview-breakdown-assessments-item-score {
+.assessment-score {
   color: var(--text-on-light-muted);
 }
 
 /* Upload action cell aligns to the right. */
-.overview-breakdown-assessments-item-action {
+.assessment-action {
   display: flex;
   justify-content: flex-end;
 }
 
 /* Compact score editor for an uploaded answer. */
-.overview-score-editor {
+.score-editor {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4) var(--space-8);
@@ -243,12 +243,12 @@
   justify-content: flex-end;
 }
 
-.overview-score-editor-label {
+.score-editor-label {
   font-size: var(--label-size);
   color: var(--text-on-light-muted);
 }
 
-.overview-score-editor-input {
+.score-editor-input {
   width: 5rem;
   min-height: var(--tap-target);
   padding: 0 var(--space-8);
@@ -259,54 +259,54 @@
   border-radius: var(--radius-md);
 }
 
-.overview-score-editor-error {
+.score-editor-error {
   flex-basis: 100%;
   color: var(--accent-persimmon);
   text-align: right;
 }
 
 /* Delete action sits below the assessment list, aligned right. */
-.overview-breakdown-actions {
+.breakdown-actions {
   display: flex;
   justify-content: flex-end;
 }
 
 /* Container query: switch rows to the desktop column layout when the list is wide enough. */
 @container (min-width: 48rem) {
-  .overview-list-row {
+  .student-summary {
     grid-template-columns: var(--overview-grid);
     min-height: 3rem;
     padding: 0 var(--space-16);
   }
 
-  .overview-list-row-name,
-  .overview-list-row-status {
+  .student-name,
+  .student-status {
     grid-row: auto;
     grid-column: auto;
   }
 
-  .overview-list-row-score,
-  .overview-list-row-scored {
+  .student-score,
+  .student-assessment-count {
     display: block;
     grid-column: auto;
   }
 
   /* Hide the mobile data-labels once the column headers are visible. */
-  .overview-list-row-score::before,
-  .overview-list-row-scored::before {
+  .student-score::before,
+  .student-assessment-count::before {
     content: none;
   }
 
-  .overview-list-row-actions {
+  .student-actions {
     grid-column: auto;
   }
 
-  .overview-breakdown-assessments-item {
+  .assessment-row {
     grid-template-columns: minmax(0, 1fr) 6rem 8.5rem 13rem;
     min-height: 3rem;
   }
 
-  .overview-breakdown-assessments-item-name {
+  .assessment-name {
     grid-column: auto;
   }
 }
