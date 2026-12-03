@@ -1,4 +1,3 @@
-/* Class card base: colored surface with header and footer pushed apart. */
 .classes-card {
   box-sizing: border-box;
   display: flex;
@@ -23,7 +22,6 @@
   outline-offset: 2px;
 }
 
-/* Tint variants assigned by the classes grid in rotation. */
 .classes-card-butter {
   background: var(--tint-butter);
 }
@@ -40,7 +38,6 @@
   background: var(--tint-sand);
 }
 
-/* Header row: titles on the left, decorative dots on the right. */
 .class-card-header {
   display: flex;
   gap: var(--space-12);
@@ -48,7 +45,6 @@
   justify-content: space-between;
 }
 
-/* Title stack must be allowed to shrink so long names wrap. */
 .class-card-heading {
   display: flex;
   flex-direction: column;
@@ -56,7 +52,6 @@
   min-width: 0;
 }
 
-/* Section name. */
 .class-card-name {
   font-size: var(--body-l-size);
   font-weight: var(--weight-medium);
@@ -64,20 +59,17 @@
   overflow-wrap: anywhere;
 }
 
-/* Subject line. */
 .class-card-subject {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
 }
 
-/* Decorative dot cluster. */
 .class-card-dots {
   flex-shrink: 0;
   width: var(--space-48);
   height: auto;
 }
 
-/* Footer row: count on the left, open action on the right. */
 .class-card-footer {
   display: flex;
   gap: var(--space-12);
@@ -85,14 +77,12 @@
   justify-content: space-between;
 }
 
-/* Count number and label aligned on their baselines. */
 .class-card-count {
   display: flex;
   gap: var(--space-8);
   align-items: baseline;
 }
 
-/* Large display-style student number. */
 .class-card-number {
   font-family: var(--font-display);
   font-size: var(--heading-l-size);
@@ -101,7 +91,6 @@
   letter-spacing: var(--heading-l-ls);
 }
 
-/* "student"/"students" label. */
 .class-card-label {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);

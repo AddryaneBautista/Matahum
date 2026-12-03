@@ -1,4 +1,3 @@
-/* Scoped reset so menu buttons inherit the bar's typography and stay unstyled. */
 :where(.user-menu button) {
   padding: 0;
   font-family: inherit;
@@ -8,12 +7,10 @@
   border: 0;
 }
 
-/* Positioning context for the absolute dropdown. */
 .user-menu {
   position: relative;
 }
 
-/* Trigger row containing avatar, name, and chevron. */
 .user-menu-trigger {
   display: flex;
   gap: var(--space-12);
@@ -21,7 +18,6 @@
   min-height: var(--tap-target);
 }
 
-/* Circular initials badge. */
 .user-menu-avatar {
   display: flex;
   align-items: center;
@@ -35,7 +31,6 @@
   border-radius: var(--radius-pill);
 }
 
-/* Last-name label next to the avatar. */
 .user-menu-name {
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
@@ -43,19 +38,16 @@
   white-space: nowrap;
 }
 
-/* Chevron rotates when the menu opens. */
 .user-menu-chevron {
   width: var(--icon-md);
   height: var(--icon-md);
   transition: transform var(--transition-fast);
 }
 
-/* Open state flips the chevron to point upward. */
 .chevron-open {
   transform: rotate(180deg);
 }
 
-/* Dropdown panel anchored below the trigger and kept inside the viewport width. */
 .user-menu-dropdown {
   position: absolute;
   top: calc(100% + var(--space-8));
@@ -70,7 +62,6 @@
   box-shadow: var(--shadow-menu);
 }
 
-/* Full-width menu action. */
 .user-menu-item {
   width: 100%;
   min-height: var(--tap-target);
@@ -82,7 +73,6 @@
   transition: background-color var(--transition-fast);
 }
 
-/* Hover highlight for menu actions. */
 .user-menu-item:hover {
   background: var(--tint-sand);
 }

@@ -1,4 +1,3 @@
-/* Auth page: centers the active auth card and fills at least the viewport height. */
 .auth-page {
   --auth-page-padding: clamp(var(--space-16), 4vw, var(--space-24));
   display: flex;
@@ -6,7 +5,7 @@
   justify-content: center;
   min-height: 100vh;
   min-height: 100dvh;
-  /* Safe-area padding keeps the card clear of notches on mobile devices. */
+
   padding-block: max(var(--auth-page-padding), env(safe-area-inset-top))
     max(var(--auth-page-padding), env(safe-area-inset-bottom));
   padding-inline: max(var(--auth-page-padding), env(safe-area-inset-left))

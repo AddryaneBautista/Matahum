@@ -1,10 +1,3 @@
-/**
- * Feature: Landing footer
- * Purpose: Closes the landing page with the brand, a short tagline, grouped links, and legal copy.
- * Flow: render brand block -> map LINK_COLUMNS into link groups -> render bottom note and copyright.
- * State: none; LINK_COLUMNS is a module-level constant.
- * Dependencies: logo, ROUTES, Footer.css.
- */
 import "./Footer.css";
 
 import { ROUTES } from "@shared/constants/constants";
@@ -46,7 +39,6 @@ export default function Footer() {
         </div>
 
         <nav className="footer-links">
-          {/* Each group renders its heading followed by its links. */}
           {LINK_COLUMNS.map((col) => (
             <div key={col.heading} className="footer-links-column">
               <p className="footer-column-heading">{col.heading}</p>

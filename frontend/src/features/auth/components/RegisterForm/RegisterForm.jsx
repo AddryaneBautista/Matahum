@@ -1,10 +1,3 @@
-/**
- * Feature: Register
- * Purpose: Creates a teacher account and signs the new user straight into the classes area.
- * Flow: submit form -> clear error -> check password confirmation -> split full name into first/last -> POST /api/auth/register -> navigate to classes; on failure show the API message.
- * State: error holds the message rendered inside AuthCard; field values are read from the form elements.
- * Dependencies: React useState, useNavigate, Field, api, ROUTES, AuthCard.
- */
 import { api } from "@shared/api/http";
 import Field from "@shared/components/Field/Field";
 import { ROUTES } from "@shared/constants/constants";
@@ -18,20 +11,16 @@ export default function RegisterForm() {
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
-    // Take over submission so validation and the API call happen in order.
     e.preventDefault();
     setError("");
     const { fullName, email, password, confirmPassword } = e.target.elements;
-    // Client-side confirmation check runs before any network request.
     if (password.value !== confirmPassword.value) return setError("Passwords do not match");
-    // First whitespace-separated token becomes the first name; the rest form the last name.
     const [firstName, ...rest] = fullName.value.trim().split(/\s+/);
     try {
       await api("/api/auth/register", {
         method: "POST",
         body: {
           firstName,
-          // The API requires a last name, so a single-word name falls back to "-".
           lastName: rest.join(" ") || "-",
           email: email.value,
           password: password.value,
@@ -39,7 +28,6 @@ export default function RegisterForm() {
       });
       navigate(ROUTES.CLASSES);
     } catch (err) {
-      // Show backend validation or duplicate-email errors in the card.
       setError(err.message);
     }
   };
@@ -54,7 +42,6 @@ export default function RegisterForm() {
       onFooterClick={() => navigate(ROUTES.LOGIN)}
       onSubmit={handleSubmit}
     >
-      {/* Full name is collected once and split by the submit handler. */}
       <Field
         id="fullName"
         label="Full name"
@@ -70,7 +57,7 @@ export default function RegisterForm() {
         placeholder="name@school.edu"
         required
       />
-      {/* minLength lets the browser enforce the 8-character minimum before submit. */}
+
       <Field
         id="password"
         label="Password"
@@ -79,7 +66,7 @@ export default function RegisterForm() {
         placeholder="Create a password"
         minLength={8}
       />
-      {/* confirmPassword is only compared in handleSubmit and is not sent to the API. */}
+
       <Field
         id="confirmPassword"
         label="Confirm password"

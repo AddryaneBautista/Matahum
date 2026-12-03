@@ -1,4 +1,3 @@
-/* Field wrapper: stacks label above the input control. */
 .field {
   display: flex;
   flex-direction: column;
@@ -7,7 +6,6 @@
   font-family: var(--font-body);
 }
 
-/* Field label typography. */
 .field-label {
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
@@ -15,7 +13,6 @@
   color: var(--text-on-light);
 }
 
-/* Input shell that also holds the password Show/Hide button. */
 .field-control {
   display: flex;
   gap: var(--space-8);
@@ -30,13 +27,11 @@
     box-shadow var(--transition-fast);
 }
 
-/* Focus state is applied to the shell so the ring wraps the input and toggle together. */
 .field-control:focus-within {
   border-color: var(--text-on-light);
   box-shadow: 0 0 0 3px rgb(20 33 61 / 12%);
 }
 
-/* The input fills the shell and keeps at least 16px text to avoid mobile zoom. */
 .field-input {
   flex: 1;
   align-self: stretch;
@@ -50,12 +45,10 @@
   border: 0;
 }
 
-/* Placeholder uses the muted text color. */
 .field-input::placeholder {
   color: var(--text-on-light-muted);
 }
 
-/* Password visibility toggle sized for a comfortable tap target. */
 .field-toggle {
   flex-shrink: 0;
   min-height: var(--tap-target);

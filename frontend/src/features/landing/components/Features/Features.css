@@ -1,4 +1,3 @@
-/* Features section: header plus responsive card grid. */
 .features {
   box-sizing: border-box;
   display: flex;
@@ -9,14 +8,12 @@
   background: var(--bg-page);
 }
 
-/* Section header stack. */
 .features-heading {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
 }
 
-/* Uppercase eyebrow label. */
 .features-eyebrow {
   margin: 0;
   font-family: var(--font-body);
@@ -29,7 +26,6 @@
   letter-spacing: var(--label-ls);
 }
 
-/* Headline allows phrases to wrap onto separate lines. */
 .features-title {
   display: flex;
   flex-wrap: wrap;
@@ -45,13 +41,11 @@
   letter-spacing: var(--heading-m-ls);
 }
 
-/* Positioning context for the yellow highlight block. */
 .features-highlight {
   position: relative;
   display: inline-flex;
 }
 
-/* Yellow marker block behind the highlighted phrase. */
 .feature-highlight-bg {
   position: absolute;
   top: 50%;
@@ -63,12 +57,10 @@
   transform: translate(-50%, -50%);
 }
 
-/* Highlighted phrase above its marker. */
 .feature-highlight-text {
   position: relative;
 }
 
-/* Responsive grid of capability cards. */
 .features-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
@@ -76,7 +68,6 @@
   width: 100%;
 }
 
-/* Card base: relative positioning for the decorative dots. */
 .feature-card {
   position: relative;
   box-sizing: border-box;
@@ -98,7 +89,6 @@
   transform: translateY(-6px);
 }
 
-/* Card tint variants. */
 .feature-card-butter {
   background: var(--tint-butter);
 }
@@ -109,7 +99,6 @@
   background: var(--tint-blush);
 }
 
-/* Icon frame. */
 .feature-icon {
   position: relative;
   display: block;
@@ -119,13 +108,11 @@
   margin-bottom: var(--space-4);
 }
 
-/* Smaller icon variant used by these cards. */
 .feature-icon-16 {
   width: var(--icon-sm);
   height: var(--icon-sm);
 }
 
-/* Slight overhang keeps the icon artwork visually full-bleed in its frame. */
 .feature-icon img {
   position: absolute;
   inset: -4.17%;
@@ -135,14 +122,12 @@
   height: 108.34%;
 }
 
-/* Matching overhang adjustment for the smaller icon variant. */
 .feature-icon-16 img {
   inset: -4.69%;
   width: 109.38%;
   height: 109.38%;
 }
 
-/* Card title. */
 .feature-card-title {
   margin: 0;
   font-family: var(--font-body);
@@ -153,7 +138,6 @@
   color: var(--text-on-light);
 }
 
-/* Card description. */
 .feature-card-text {
   margin: 0;
   font-family: var(--font-body);
@@ -164,7 +148,6 @@
   color: var(--text-on-light-muted);
 }
 
-/* Decorative dot cluster in the card's top-right corner. */
 .feature-card-dots {
   position: absolute;
   top: var(--space-24);

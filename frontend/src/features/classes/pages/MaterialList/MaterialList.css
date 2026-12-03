@@ -1,25 +1,21 @@
-/* Uploads tab header: title plus supporting copy. */
 .material-header {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-/* Section headings used for both "Uploads" and "Uploaded materials". */
 .material-section-title {
   font-size: var(--body-l-size);
   font-weight: var(--weight-medium);
   line-height: var(--body-l-lh);
 }
 
-/* Muted helper/empty-state text. */
 .material-muted {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
   color: var(--text-on-light-muted);
 }
 
-/* Error message shown when an assessment or file request fails. */
 .material-status {
   font-size: var(--body-m-size);
   font-weight: var(--weight-medium);
@@ -27,7 +23,6 @@
   color: var(--accent-persimmon);
 }
 
-/* Assessment selector, upload zone, and file list stack. */
 .material-body {
   display: flex;
   flex-direction: column;

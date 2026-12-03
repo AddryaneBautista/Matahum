@@ -1,4 +1,3 @@
-/* Collapsed "Add class" tile: dashed drop-zone style card. */
 .add-class {
   box-sizing: border-box;
   display: flex;
@@ -14,7 +13,6 @@
   border-radius: var(--radius-lg);
 }
 
-/* Circular plus icon container. */
 .add-class-icon {
   display: flex;
   align-items: center;
@@ -25,27 +23,23 @@
   border-radius: var(--radius-pill);
 }
 
-/* Invert the plus icon so it reads as white on the dark circle. */
 .add-class-icon-image {
   width: var(--icon-lg);
   height: var(--icon-lg);
   filter: brightness(0) invert(1);
 }
 
-/* Tile title text. */
 .add-class-title {
   font-size: var(--body-l-size);
   font-weight: var(--weight-medium);
   line-height: var(--body-l-lh);
 }
 
-/* Tile supporting caption. */
 .add-class-caption {
   font-size: var(--body-m-size);
   line-height: var(--body-m-lh);
 }
 
-/* Expanded form keeps the same dashed card footprint as the tile. */
 .add-class-form {
   box-sizing: border-box;
   display: grid;
@@ -60,7 +54,6 @@
   border-radius: var(--radius-lg);
 }
 
-/* Submit/cancel row inside the form. */
 .add-class-actions {
   display: flex;
   flex-wrap: wrap;
@@ -68,7 +61,6 @@
   gap: var(--space-8);
 }
 
-/* Shared pill sizing for both form actions. */
 .add-class-submit,
 .add-class-cancel {
   min-height: var(--tap-target);
@@ -78,13 +70,11 @@
   border-radius: var(--radius-pill);
 }
 
-/* Filled submit action. */
 .add-class-submit {
   color: var(--text-on-dark);
   background: var(--text-on-light);
 }
 
-/* Outlined cancel action. */
 .add-class-cancel {
   border: var(--border-width-sm) solid var(--text-on-light);
 }

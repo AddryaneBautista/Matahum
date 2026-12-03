@@ -5,11 +5,7 @@ import next from "@/assets/icons/next.svg";
 export default function CircleButton({ back = false }) {
   return (
     <span className="circle-button">
-      <img
-        className={`circle-icon${back ? " circle-icon-back" : ""}`}
-        src={next}
-        alt=""
-      />
+      <img className={`circle-icon${back ? " circle-icon-back" : ""}`} src={next} alt="" />
     </span>
   );
 }

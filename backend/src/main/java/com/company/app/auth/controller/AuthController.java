@@ -108,7 +108,6 @@ public class AuthController {
     t.setLastName(req.lastName());
     t.setEmail(req.email());
     t = teachers.save(t);
-    // the JWT subject is the email, so a changed email needs a fresh token
     return withSessionCookie(HttpStatus.OK, jwt.generateToken(t), new AuthResponse(response(t)));
   }
 

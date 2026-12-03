@@ -1,16 +1,34 @@
-# React + Vite
+# Matahum Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Matahum frontend is a React single-page application for teacher authentication, class management, assessments, student records, and profile settings.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bat
+npm install
+npm run dev
+```
 
-## React Compiler
+The development server is available at `http://localhost:5173`. Requests beginning with `/api` are proxied to `http://localhost:8080`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Set `VITE_API_BASE_URL` to use a different API origin:
 
-## Expanding the ESLint configuration
+```properties
+VITE_API_BASE_URL=replace-with-api-base-url
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Commands
+
+- `npm run dev` - Start the development server
+- `npm run build` - Create a production build
+- `npm run preview` - Preview the production build
+- `npm run lint` - Run ESLint and Stylelint
+- `npm run format` - Format JavaScript, JSX, and CSS
+- `npm run format:check` - Check source formatting
+
+## Structure
+
+- `src/app/` - application shell and routes
+- `src/features/` - feature pages and components
+- `src/shared/` - API client, reusable components, constants, and utilities
+- `src/styles/` - global styles and design tokens

@@ -1,4 +1,3 @@
-/* Hero section: full-width centered intro with section spacing. */
 .hero {
   box-sizing: border-box;
   display: flex;
@@ -9,7 +8,6 @@
   background: var(--bg-page);
 }
 
-/* Centered text column capped at the large container width. */
 .hero-content {
   display: flex;
   flex-direction: column;
@@ -20,7 +18,6 @@
   max-width: var(--container-lg);
 }
 
-/* Headline stack in the display font. */
 .hero-headline {
   position: relative;
   display: flex;
@@ -48,17 +45,14 @@
   }
 }
 
-/* Each headline phrase is its own line. */
 .hero-line {
   display: block;
 }
 
-/* Positioning context for the marker image behind the highlighted word. */
 .hero-line-highlight {
   position: relative;
 }
 
-/* Marker image centered behind the highlighted text. */
 .hero-highlight-image {
   position: absolute;
   top: 50%;
@@ -69,18 +63,15 @@
   transform: translate(-50%, -50%);
 }
 
-/* Highlighted word sits above the marker image. */
 .hero-highlight-text {
   position: relative;
 }
 
-/* Annotation note and arrow are hidden on smaller screens. */
 .hero-note,
 .hero-arrow {
   display: none;
 }
 
-/* Handwritten-style note beside the headline on wide screens. */
 .hero-note {
   position: absolute;
   top: 50%;
@@ -95,7 +86,6 @@
   white-space: nowrap;
 }
 
-/* Decorative arrow pointing from the note toward the headline. */
 .hero-arrow {
   position: absolute;
   top: calc(50% + var(--space-24));
@@ -103,14 +93,12 @@
   width: var(--space-24);
 }
 
-/* Arrow image fills its container. */
 .hero-arrow img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-/* Supporting paragraph under the headline. */
 .hero-description {
   width: 100%;
   max-width: var(--container-sm);
@@ -124,7 +112,6 @@
   letter-spacing: var(--body-l-ls);
 }
 
-/* CTA buttons stack full-width on mobile. */
 .hero-actions {
   display: flex;
   flex-direction: column;
@@ -134,7 +121,6 @@
   width: 100%;
 }
 
-/* Small screens and up: buttons sit side by side at their natural width. */
 @media (min-width: 35rem) {
   .hero-actions {
     flex-direction: row;
@@ -144,14 +130,12 @@
   }
 }
 
-/* Medium screens: keep each headline phrase on one line. */
 @media (min-width: 48rem) {
   .hero-line {
     white-space: nowrap;
   }
 }
 
-/* Wide screens have room for the annotation note and arrow. */
 @media (min-width: 64rem) {
   .hero-note,
   .hero-arrow {

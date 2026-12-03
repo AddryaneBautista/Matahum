@@ -1,10 +1,3 @@
-/**
- * Feature: Shared confirmation dialog
- * Purpose: Asks the user to confirm a destructive action before it runs.
- * Flow: focus the panel -> trap Tab inside it -> close on Escape or backdrop click -> run onConfirm with a pending state -> show an inline error if it fails -> restore focus on close.
- * State: pending disables the confirm button while the request runs; error shows a failure message.
- * Dependencies: React useEffect/useId/useRef/useState, Button, ConfirmDialog.css.
- */
 import "./ConfirmDialog.css";
 
 import { useEffect, useId, useRef, useState } from "react";

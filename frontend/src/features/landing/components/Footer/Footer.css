@@ -1,4 +1,3 @@
-/* Footer shell. */
 .footer {
   box-sizing: border-box;
   display: flex;
@@ -9,7 +8,6 @@
   background: var(--bg-page);
 }
 
-/* Top area: brand block plus link columns (stacks on mobile). */
 .footer-main {
   display: flex;
   flex-direction: column;
@@ -18,7 +16,6 @@
   width: 100%;
 }
 
-/* Brand block. */
 .footer-brand {
   display: flex;
   flex-direction: column;
@@ -26,7 +23,6 @@
   align-items: flex-start;
 }
 
-/* Brand link lockup. */
 .footer-brand-logo {
   display: flex;
   gap: var(--space-8);
@@ -34,14 +30,12 @@
   text-decoration: none;
 }
 
-/* Logo mark sizing. */
 .footer-brand-mark {
   display: block;
   width: var(--logo-width);
   height: var(--logo-height);
 }
 
-/* Wordmark typography. */
 .footer-brand-name {
   font-family: var(--font-display);
   font-size: var(--logo-text-size);
@@ -52,7 +46,6 @@
   white-space: nowrap;
 }
 
-/* Short brand description. */
 .footer-brand-tagline {
   width: 100%;
   max-width: var(--measure-sm);
@@ -65,7 +58,6 @@
   color: var(--text-on-light-muted);
 }
 
-/* Link columns wrap on narrow screens. */
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -74,7 +66,6 @@
   white-space: nowrap;
 }
 
-/* Single link column. */
 .footer-links-column {
   display: flex;
   flex-direction: column;
@@ -82,7 +73,6 @@
   align-items: flex-start;
 }
 
-/* Column heading. */
 .footer-column-heading {
   margin: 0;
   font-family: var(--font-body);
@@ -95,7 +85,6 @@
   letter-spacing: var(--label-ls);
 }
 
-/* Column link. */
 .footer-column-link {
   font-family: var(--font-body);
   font-size: var(--body-m-size);
@@ -107,13 +96,11 @@
   transition: color var(--transition-fast);
 }
 
-/* Link hover/focus emphasis. */
 .footer-column-link:hover,
 .footer-column-link:focus-visible {
   color: var(--text-on-light);
 }
 
-/* Bottom bar with the mission note and copyright. */
 .footer-bottom {
   display: flex;
   flex-direction: column;
@@ -133,7 +120,6 @@
   margin: 0;
 }
 
-/* Tablet: brand and links sit side by side, bottom bar becomes a row. */
 @media (min-width: 48rem) {
   .footer-main {
     flex-direction: row;
@@ -154,14 +140,12 @@
   }
 }
 
-/* Desktop: more breathing room between link columns. */
 @media (min-width: 64rem) {
   .footer-links {
     gap: var(--space-64);
   }
 }
 
-/* Respect reduced-motion preferences. */
 @media (prefers-reduced-motion: reduce) {
   .footer-column-link {
     transition: none;

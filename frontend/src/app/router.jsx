@@ -1,9 +1,3 @@
-/**
- * Feature: Routing and route guards
- * Purpose: Maps URLs to pages and keeps class and profile pages behind a signed-in session.
- * Flow: verify the HttpOnly session -> render public routes freely -> protect private pages -> redirect unauthenticated visitors to login -> show an error page for unknown URLs.
- * State: session holds the server verification result for the route guard.
- */
 import { Auth } from "@features/auth";
 import { ClassDashboard, Classes, MaterialList, StudentList } from "@features/classes";
 import { LandingPage } from "@features/landing";
@@ -35,7 +29,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route path={ROUTES.HOME} element={<LandingPage />} />
-      {/* All auth screens share one page and switch form content via the view prop. */}
+
       <Route path={ROUTES.LOGIN} element={<Auth view="login" />} />
       <Route path={ROUTES.REGISTER} element={<Auth view="register" />} />
       <Route path={ROUTES.RESET} element={<Auth view="reset" />} />
@@ -56,7 +50,7 @@ export default function AppRoutes() {
           </Protected>
         }
       />
-      {/* Nested class routes render inside ClassDashboard; the index tab is the student overview. */}
+
       <Route
         path={ROUTES.CLASS}
         element={

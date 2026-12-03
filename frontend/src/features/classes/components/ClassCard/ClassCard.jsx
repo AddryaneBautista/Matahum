@@ -1,10 +1,3 @@
-/**
- * Feature: Class card
- * Purpose: Displays one class section, its subject, and student count, with a shortcut into the class dashboard.
- * Flow: parent supplies class data and a tint -> render name/subject/count -> open button calls onOpen with the class id.
- * State: none; item, tint, and onOpen come from props.
- * Dependencies: dot and next icons, ClassCard.css.
- */
 import "./ClassCard.css";
 
 import CircleButton from "@shared/components/CircleButton/CircleButton";
@@ -26,7 +19,7 @@ export default function ClassCard({ item, tint }) {
       <div className="class-card-footer">
         <p className="class-card-count">
           <span className="class-card-number">{item.studentCount}</span>
-          {/* Pluralize the label based on the exact student count. */}
+
           <span className="class-card-label">
             {item.studentCount === 1 ? "student" : "students"}
           </span>

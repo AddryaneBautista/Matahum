@@ -1,11 +1,9 @@
-/* Row of OTP digit inputs that share the available width. */
 .otp-form-digits {
   display: flex;
   gap: clamp(var(--space-4), 2vw, 10px);
   width: 100%;
 }
 
-/* Single digit box: centered text, capped height, and a bordered input surface. */
 .otp-form-digit {
   flex: 1 1 0;
   width: 100%;
@@ -25,7 +23,6 @@
     box-shadow var(--transition-fast);
 }
 
-/* Focused digit gets the same emphasis ring as other form controls. */
 .otp-form-digit:focus {
   border-color: var(--text-on-light);
   box-shadow: 0 0 0 3px rgb(20 33 61 / 12%);

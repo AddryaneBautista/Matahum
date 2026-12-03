@@ -1,4 +1,3 @@
-/* Dashboard page: top bar above a full-height content column. */
 .class-dashboard {
   display: flex;
   flex-direction: column;
@@ -11,7 +10,6 @@
   background: var(--bg-page);
 }
 
-/* Main content column below the top bar. */
 .class-dashboard-content {
   display: flex;
   flex: 1;
@@ -21,7 +19,6 @@
   padding: var(--space-32) var(--layout-padding-x) var(--space-48);
 }
 
-/* Header block: back link and highlighted class name. */
 .dashboard-header {
   display: flex;
   flex-direction: column;
@@ -30,7 +27,6 @@
   min-width: 0;
 }
 
-/* Back link to the classes list with a full tap target. */
 .dashboard-back {
   display: inline-flex;
   gap: var(--space-8);
@@ -78,7 +74,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Tab row with a bottom divider and horizontal scroll when space is tight. */
 .class-dashboard-tabs {
   display: flex;
   gap: var(--space-32);
@@ -86,7 +81,6 @@
   border-bottom: var(--border-width-sm) solid var(--border-default);
 }
 
-/* Inactive tab styling. */
 .dashboard-tab {
   flex-shrink: 0;
   padding-bottom: var(--space-12);
@@ -96,7 +90,6 @@
   border-bottom: 3px solid transparent;
 }
 
-/* Active tab underline. */
 .dashboard-tab-active {
   color: var(--text-on-light);
   border-bottom-color: var(--accent-yellow);

@@ -1,10 +1,3 @@
-/**
- * Feature: Add class
- * Purpose: Lets a teacher create a new class section from the classes grid.
- * Flow: show an "Add class" tile -> click to reveal the form -> edit section/subject -> submit calls the parent's onAdd -> the form closes only when the API call resolves truthy.
- * State: adding toggles between tile and form; form stores the section and subject inputs.
- * Dependencies: React useState, Field, plus icon, AddClass.css.
- */
 import "./AddClass.css";
 
 import Field from "@shared/components/Field/Field";
@@ -17,8 +10,6 @@ const EMPTY_FORM = { section: "", subject: "" };
 export default function AddClass({ onAdd }) {
   const [adding, setAdding] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
-
-  // One handler updates whichever field matches its name attribute.
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const cancel = () => {
@@ -28,7 +19,6 @@ export default function AddClass({ onAdd }) {
 
   const submit = (e) => {
     e.preventDefault();
-    // onAdd resolves true on success; only then reset and collapse the form.
     onAdd(form).then((ok) => ok && cancel());
   };
 
@@ -46,7 +36,6 @@ export default function AddClass({ onAdd }) {
 
   return (
     <form className="add-class-form" onSubmit={submit}>
-      {/* required and maxLength rely on native browser validation. */}
       <Field
         id="section"
         label="Section"

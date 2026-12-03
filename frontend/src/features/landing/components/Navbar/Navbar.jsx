@@ -1,10 +1,3 @@
-/**
- * Feature: Landing navbar
- * Purpose: Gives visitors the brand, section links, and a Sign in action, with a collapsible menu on mobile.
- * Flow: toggle menu state on the hamburger -> show/hide the link panel -> clicking any link closes the panel -> desktop layout always shows links and the desktop Sign in button.
- * State: isMenuOpen controls the mobile link panel and the is-open class.
- * Dependencies: React useState, menu/logo icons, Button, ROUTES, Navbar.css.
- */
 import "./Navbar.css";
 
 import Button from "@shared/components/Button/Button";
@@ -31,7 +24,6 @@ export default function Navbar() {
         <span className="navbar-brand-name">Matahum</span>
       </a>
 
-      {/* is-open is only meaningful below the desktop breakpoint. */}
       <nav
         id="primary-navigation"
         className={`navbar-links ${isMenuOpen ? "is-open" : ""}`}
@@ -42,7 +34,6 @@ export default function Navbar() {
             key={label}
             href={href}
             className="navbar-links-link"
-            // Any navigation closes the mobile panel.
             onClick={() => setIsMenuOpen(false)}
           >
             {label}
@@ -55,7 +46,6 @@ export default function Navbar() {
 
       <div className="navbar-actions">
         <div className="navbar-actions-desktop">
-          {/* Separate desktop Sign in button because the link panel is hidden there. */}
           <Button href={ROUTES.LOGIN}>Sign in</Button>
         </div>
         <button

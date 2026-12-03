@@ -1,9 +1,3 @@
-/**
- * Feature: API client
- * Purpose: Gives every page one consistent way to call the backend with the HttpOnly session cookie.
- * Flow: send an axios request with credentials -> return the response body -> normalize network and HTTP failures.
- * State: none.
- */
 import axios from "axios";
 
 const HTTP_TIMEOUT_MS = 15000;
@@ -32,7 +26,6 @@ export async function api(path, { method = "GET", body } = {}) {
       headers: {},
       validateStatus: (status) => status >= 200 && status < 300,
     });
-    // Normalize missing or falsy response bodies to null so callers can rely on a value.
     return data || null;
   } catch (err) {
     if (err.code === "ECONNABORTED") {

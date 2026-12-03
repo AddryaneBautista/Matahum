@@ -1,4 +1,3 @@
-/* Inline add-student panel shown above the student list. */
 .add-student {
   display: flex;
   flex-direction: column;
@@ -8,14 +7,12 @@
   border-radius: var(--radius-md);
 }
 
-/* Name fields wrap into a responsive grid of at least 12rem columns. */
 .add-student-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: var(--space-12);
 }
 
-/* Add/cancel button row. */
 .add-student-actions {
   display: flex;
   flex-wrap: wrap;

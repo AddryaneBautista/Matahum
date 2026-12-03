@@ -1,10 +1,3 @@
-/**
- * Feature: Classes list
- * Purpose: Shows every class the teacher owns and lets them create a new one.
- * Flow: on mount GET /api/classrooms -> render a tinted card per class plus the add tile -> AddClass POSTs a new class -> append and sort the list by section; an empty list shows a first-class prompt and failures show an inline message.
- * State: classes holds the loaded/created list; error shows load or create failures.
- * Dependencies: React useEffect/useState, useNavigate, TopBar, api, ROUTES, AddClass, ClassCard, Classes.css.
- */
 import "./Classes.css";
 
 import { api } from "@shared/api/http";
@@ -13,8 +6,6 @@ import { useEffect, useState } from "react";
 
 import AddClass from "../../components/AddClass/AddClass";
 import ClassCard from "../../components/ClassCard/ClassCard";
-
-// Card colors cycle through this list so neighboring classes look distinct.
 const TINTS = ["butter", "blue", "blush", "sand"];
 
 export default function Classes() {
@@ -37,10 +28,8 @@ export default function Classes() {
   const addClass = (form) =>
     api("/api/classrooms", { method: "POST", body: form })
       .then((created) => {
-        // Insert locally and re-sort so the grid updates without a full refetch.
         setClasses((list) => [...list, created].sort((a, b) => a.section.localeCompare(b.section)));
         setError("");
-        // Truthy result tells AddClass it can reset and collapse its form.
         return true;
       })
       .catch((err) => {

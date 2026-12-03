@@ -1,10 +1,3 @@
-/**
- * Feature: Landing features grid
- * Purpose: Communicates the product's main capabilities as a set of tinted cards.
- * Flow: iterate the static FEATURES list -> render icon, title, description, and decorative dots with the card's assigned tint.
- * State: none; FEATURES is a module-level constant.
- * Dependencies: dot and feature icons, Features.css.
- */
 import "./Features.css";
 
 import dot from "@/assets/dot.svg";
@@ -14,8 +7,6 @@ import iconClasses from "@/assets/icons/classes.svg";
 import iconGaps from "@/assets/icons/gaps.svg";
 import iconMaterials from "@/assets/icons/materials.svg";
 import iconScore from "@/assets/icons/score.svg";
-
-// Card content and color assignments for the six capability cards.
 const FEATURES = [
   {
     id: "classes",
@@ -83,7 +74,6 @@ export default function Features() {
       </header>
 
       <div className="features-grid">
-        {/* Tint is appended as a class modifier to pick the card background. */}
         {FEATURES.map((f) => (
           <article key={f.id} className={`feature-card feature-card-${f.tint}`}>
             <span className={`feature-icon ${f.iconClass}`}>
