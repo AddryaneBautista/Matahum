@@ -6,7 +6,7 @@ export const ROUTES = {
   OTP: "/otp",
   PROFILE: "/profile",
   CLASSES: "/classes",
-  CLASS: "/classes/:classId",
+  CLASS: "/classes/:classCode",
   NOT_FOUND: "/404",
   SERVER_ERROR: "/500",
 };

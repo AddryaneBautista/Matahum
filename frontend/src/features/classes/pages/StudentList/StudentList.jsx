@@ -13,7 +13,7 @@ const average = (values) =>
   values.length ? values.reduce((sum, v) => sum + v, 0) / values.length : null;
 
 export default function StudentList() {
-  const { classId } = useParams();
+  const { classCode } = useParams();
   const { classroom } = useOutletContext();
   const inputRef = useRef(null);
   const targetRef = useRef(null);
@@ -25,14 +25,14 @@ export default function StudentList() {
 
   const load = useCallback(async () => {
     const [students, assessments] = await Promise.all([
-      api(`/api/classrooms/${classId}/students`),
-      api(`/api/classrooms/${classId}/assessments`),
+      api(`/api/classrooms/${classCode}/students`),
+      api(`/api/classrooms/${classCode}/assessments`),
     ]);
     const answers = (
       await Promise.all(assessments.map((a) => api(`/api/assessments/${a.id}/answers`)))
     ).flat();
     return { students, assessments, answers };
-  }, [classId]);
+  }, [classCode]);
 
   useEffect(() => {
     let active = true;
@@ -82,7 +82,7 @@ export default function StudentList() {
   };
 
   const addStudent = (body) =>
-    api(`/api/classrooms/${classId}/students`, { method: "POST", body })
+    api(`/api/classrooms/${classCode}/students`, { method: "POST", body })
       .then((created) => {
         setData((d) => ({ ...d, students: [...d.students, created] }));
         setError("");
@@ -94,7 +94,7 @@ export default function StudentList() {
       });
 
   const dropStudent = () =>
-    api(`/api/classrooms/${classId}/students/${dropping.id}`, { method: "DELETE" }).then(() => {
+    api(`/api/classrooms/${classCode}/students/${dropping.id}`, { method: "DELETE" }).then(() => {
       setData((d) => ({
         ...d,
         students: d.students.filter((s) => s.id !== dropping.id),

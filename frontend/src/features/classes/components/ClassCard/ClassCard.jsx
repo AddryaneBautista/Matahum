@@ -8,7 +8,7 @@ import dot from "@/assets/dot.svg";
 
 export default function ClassCard({ item, tint }) {
   return (
-    <Link className={`classes-card classes-card-${tint}`} to={`${ROUTES.CLASSES}/${item.id}`}>
+    <Link className={`classes-card classes-card-${tint}`} to={`${ROUTES.CLASSES}/${item.classCode}`}>
       <div className="class-card-header">
         <div className="class-card-heading">
           <h2 className="class-card-name">{item.section}</h2>

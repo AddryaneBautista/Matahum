@@ -10,7 +10,7 @@ import FileItem from "../../components/FileItem/FileItem";
 import UploadZone from "../../components/UploadZone/UploadZone";
 
 export default function MaterialList() {
-  const { classId } = useParams();
+  const { classCode } = useParams();
   const { classroom } = useOutletContext();
   const [assessments, setAssessments] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
@@ -26,20 +26,20 @@ export default function MaterialList() {
   );
 
   useEffect(() => {
-    api(`/api/classrooms/${classId}/assessments`)
+    api(`/api/classrooms/${classCode}/assessments`)
       .then((list) => {
         setAssessments(list);
         setSelectedId(list[0]?.id ?? null);
       })
       .catch((err) => setError(err.message));
-  }, [classId]);
+  }, [classCode]);
 
   useEffect(() => {
     if (selectedId) loadFiles(selectedId);
   }, [selectedId, loadFiles]);
 
   const createAssessment = (form) =>
-    api(`/api/classrooms/${classId}/assessments`, { method: "POST", body: form })
+    api(`/api/classrooms/${classCode}/assessments`, { method: "POST", body: form })
       .then((created) => {
         setAssessments((list) => [created, ...list]);
         setSelectedId(created.id);

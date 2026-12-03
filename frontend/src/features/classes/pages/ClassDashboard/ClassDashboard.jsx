@@ -11,19 +11,19 @@ import { Link, NavLink, Outlet, useNavigate, useParams } from "react-router-dom"
 const tabClass = ({ isActive }) => `dashboard-tab${isActive ? " dashboard-tab-active" : ""}`;
 
 export default function ClassDashboard() {
-  const { classId } = useParams();
+  const { classCode } = useParams();
   const navigate = useNavigate();
   const [classroom, setClassroom] = useState(null);
   const [dropping, setDropping] = useState(false);
 
   useEffect(() => {
-    api(`/api/classrooms/${classId}`)
+    api(`/api/classrooms/${classCode}`)
       .then(setClassroom)
       .catch(() => navigate(ROUTES.CLASSES, { replace: true }));
-  }, [classId, navigate]);
+  }, [classCode, navigate]);
 
   const dropClass = () =>
-    api(`/api/classrooms/${classId}`, { method: "DELETE" }).then(() => {
+    api(`/api/classrooms/${classCode}`, { method: "DELETE" }).then(() => {
       setDropping(false);
       navigate(ROUTES.CLASSES, { replace: true });
     });
