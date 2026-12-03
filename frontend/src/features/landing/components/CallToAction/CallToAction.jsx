@@ -12,7 +12,7 @@ import { ROUTES } from "../../../../lib/constants";
 
 export default function CallToAction() {
   return (
-    <section className="cta">
+    <section className="cta" id="for-teachers" data-reveal>
       <div className="cta-card">
         <div className="cta-card-text">
           <p className="cta-card-text-eyebrow">For teachers</p>

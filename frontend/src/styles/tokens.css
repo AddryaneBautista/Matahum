@@ -51,6 +51,8 @@
 
   /* Shared elevation and motion timing. */
   --shadow-menu: 0 12px 24px rgb(20 33 61 / 8%);
+  --shadow-card: 0 16px 40px rgb(20 33 61 / 8%);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-fast: 0.15s ease;
 
   /* Icon and tap-target sizing. */
@@ -147,6 +149,8 @@
   --text-on-light-muted: #555b6e;
   --text-on-dark: #faf7f2;
   --text-on-dark-muted: #b5b7bc;
+  --surface-dark: #14213d;
+  --text-inverse: #faf7f2;
 
   /* Page and card backgrounds. */
   --bg-page: #faf7f2;
@@ -164,4 +168,24 @@
   --tint-blush: #f5ddd6;
   --tint-blue: #dce8f2;
   --tint-butter: #f6ebc8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-on-light: #f4f1ea;
+    --text-on-light-muted: #bbbcc4;
+    --text-on-dark: #14213d;
+    --text-on-dark-muted: #555b6e;
+    --surface-dark: #14213d;
+    --text-inverse: #faf7f2;
+    --bg-page: #171b26;
+    --bg-card: #202636;
+    --border-default: #353c50;
+    --tint-sand: #34302b;
+    --tint-blush: #493238;
+    --tint-blue: #263847;
+    --tint-butter: #4a4430;
+    --shadow-menu: 0 12px 24px rgb(0 0 0 / 24%);
+    --shadow-card: 0 16px 40px rgb(0 0 0 / 28%);
+  }
 }

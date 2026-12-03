@@ -19,7 +19,7 @@
   width: 100%;
   padding: var(--space-32) var(--space-24);
   overflow: hidden;
-  background: var(--text-on-light);
+  background: var(--surface-dark);
   border-radius: var(--radius-xl);
 }
 
@@ -63,7 +63,7 @@
 /* Headline line in the light-on-dark text color. */
 .cta-card-text-headline-line {
   display: block;
-  color: var(--text-on-dark);
+  color: var(--text-inverse);
 }
 
 /* Second headline line uses the yellow accent. */
@@ -81,7 +81,7 @@
   font-variation-settings: var(--fvs-body);
   font-weight: var(--body-l-regular-weight);
   line-height: var(--body-l-lh);
-  color: var(--text-on-dark);
+  color: var(--text-inverse);
 }
 
 /* Sign in / Sign up button row. */

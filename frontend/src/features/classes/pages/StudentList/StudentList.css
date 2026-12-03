@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: space-between;
 }
-s .overview-list-header-heading {
+.overview-list-header-heading {
   font-size: var(--body-l-size);
   font-weight: var(--weight-semibold);
   line-height: var(--body-l-lh);

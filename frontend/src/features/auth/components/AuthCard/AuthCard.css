@@ -10,6 +10,7 @@
   background: var(--bg-card);
   border: var(--border-width-sm) solid var(--border-default);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 /* Brand row at the top of the card. */

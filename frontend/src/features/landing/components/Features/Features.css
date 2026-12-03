@@ -86,7 +86,16 @@
   align-items: flex-start;
   min-width: 0;
   padding: var(--space-24);
+  border: 1px solid rgb(20 33 61 / 4%);
   border-radius: var(--radius-lg);
+  transition:
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+
+.features-grid-card:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-6px);
 }
 
 /* Card tint variants. */

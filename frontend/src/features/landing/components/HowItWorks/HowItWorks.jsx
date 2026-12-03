@@ -29,7 +29,7 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="how">
+    <section className="how" id="how-it-works" data-reveal>
       <header className="how-header">
         <p className="how-header-eyebrow">How it works</p>
         <h2 className="how-header-title">

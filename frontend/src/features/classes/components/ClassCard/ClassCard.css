@@ -8,6 +8,14 @@
   min-height: 11rem;
   padding: var(--space-24);
   border-radius: var(--radius-lg);
+  transition:
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+
+.classes-card:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-4px);
 }
 
 .classes-card:focus-visible {

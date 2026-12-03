@@ -10,22 +10,18 @@ import "./Footer.css";
 import logo from "../../../../assets/logo.svg";
 import { ROUTES } from "../../../../lib/constants";
 
-// TODO: verify intended targets; most footer hrefs are currently empty placeholders.
 const LINK_COLUMNS = [
   {
     heading: "Product",
     links: [
-      { label: "Features", href: "" },
-      { label: "How it works", href: "" },
-      { label: "For teachers", href: "" },
+      { label: "Features", href: "#features" },
+      { label: "How it works", href: "#how-it-works" },
+      { label: "For teachers", href: "#for-teachers" },
     ],
   },
   {
     heading: "Project",
-    links: [
-      { label: "About", href: "" },
-      { label: "Contact", href: "" },
-    ],
+    links: [{ label: "About", href: "#about" }],
   },
   {
     heading: "Access",
@@ -35,7 +31,7 @@ const LINK_COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer" id="about">
       <div className="footer-top">
         <div className="footer-top-brand">
           <a href="#home" className="footer-top-brand-logo">

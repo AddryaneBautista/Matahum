@@ -34,6 +34,18 @@
   line-height: var(--heading-xl-lh);
   color: var(--text-on-light);
   letter-spacing: var(--heading-xl-ls);
+  animation: hero-enter 600ms var(--ease-out) both;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Each headline phrase is its own line. */

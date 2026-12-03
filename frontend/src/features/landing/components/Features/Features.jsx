@@ -69,7 +69,7 @@ const FEATURES = [
 
 export default function Features() {
   return (
-    <section className="features">
+    <section className="features" id="features" data-reveal>
       <header className="features-header">
         <p className="features-header-eyebrow">Features</p>
         <h2 className="features-header-title">

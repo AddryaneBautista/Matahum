@@ -14,7 +14,7 @@ import arrow from "../../assets/arrow.svg";
 
 export default function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" data-reveal>
       <div className="hero-text">
         <h1 className="hero-text-headline">
           <span className="hero-text-headline-line">Reading is not</span>

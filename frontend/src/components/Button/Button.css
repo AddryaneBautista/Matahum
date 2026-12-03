@@ -18,7 +18,9 @@
   transition:
     opacity 0.15s ease,
     background-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    transform 0.15s var(--ease-out),
+    box-shadow 0.15s var(--ease-out);
 }
 
 /* Keyboard focus ring for accessibility. */
@@ -41,7 +43,13 @@
 
 /* Hover feedback for primary buttons. */
 .btn-primary:hover {
+  box-shadow: 0 8px 20px rgb(20 33 61 / 14%);
   opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 /* Secondary variant: outlined card-style button. */
@@ -86,13 +94,13 @@
 
 /* Dark-tone primary button (yellow fill). */
 .btn-dark.btn-primary {
-  color: var(--text-on-light);
+  color: var(--surface-dark);
   background: var(--accent-yellow);
 }
 
 /* Dark-tone secondary button (transparent outline). */
 .btn-dark.btn-secondary {
-  color: var(--text-on-dark);
+  color: var(--text-inverse);
   background: transparent;
   border: 1px solid var(--text-on-dark);
 }

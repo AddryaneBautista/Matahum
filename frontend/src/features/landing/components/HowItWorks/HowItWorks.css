@@ -93,6 +93,14 @@
   background: var(--bg-card);
   border: var(--border-width-sm) solid var(--border-default);
   border-radius: var(--radius-lg);
+  transition:
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+
+.how-steps-card:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-4px);
 }
 
 /* Number row. */

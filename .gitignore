@@ -1,14 +1,19 @@
-# Postman application and agent data directories
+# Postman Native Git & Local Configurations
 .postman/
-.postman-agent/
+postman/
 
-# Postman local scratchpad or temporary files
-*postman_dump.json
-*.postman_dump
+# Postman Package Dependencies
+.dependencies/
+postman/.dependencies/
 
-# Postman environment and global files (often contain API keys, tokens, or sensitive variables)
+# Newman Test Reports & Node Cache
+newman/
+node_modules/
+npm-debug.log*
+
+# Environment Files & Secrets
 *.postman_environment.json
-*.postman_globals.json
-
-# If you export collections but want to keep them local / ignore backups
-# *.postman_collection.json
+!*.template.postman_environment.json
+.env
+.env.*
+!.env.example
