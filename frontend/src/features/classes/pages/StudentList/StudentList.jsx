@@ -3,14 +3,14 @@ import "./StudentList.css";
 import { api } from "@shared/api/http";
 import Button from "@shared/components/Button/Button";
 import ConfirmDialog from "@shared/components/ConfirmDialog/ConfirmDialog";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 
 import AddStudent from "../../components/AddStudent/AddStudent";
 import StudentRow from "../../components/StudentRow/StudentRow";
+import { averageScores, normalizeType } from "../../utils/assessmentUtils";
+
 const COLUMNS = ["Student", "Average score", "Assessments scored", "Status", "Actions"];
-const average = (values) =>
-  values.length ? values.reduce((sum, v) => sum + v, 0) / values.length : null;
 
 export default function StudentList() {
   const { classCode } = useParams();
@@ -106,16 +106,44 @@ export default function StudentList() {
   const { students, assessments, answers } = data;
   const latest = assessments[0];
 
+  const classAverageByAssessment = useMemo(() => {
+    const map = {};
+    for (const a of assessments) {
+      const scored = answers
+        .filter((ans) => ans.assessmentId === a.id && ans.finalScore != null)
+        .map((ans) => Number(ans.finalScore));
+      map[a.id] = averageScores(scored);
+    }
+    return map;
+  }, [assessments, answers]);
+
+  const assessmentTypeMap = useMemo(() => {
+    const map = {};
+    for (const a of assessments) {
+      map[a.id] = normalizeType(a.assessmentType);
+    }
+    return map;
+  }, [assessments]);
+
   const rows = students
     .map((s) => {
       const mine = answers.filter((a) => a.studentId === s.id);
       const scores = mine.filter((a) => a.finalScore != null).map((a) => Number(a.finalScore));
+      const formativeScores = mine
+        .filter((a) => a.finalScore != null && assessmentTypeMap[a.assessmentId] === "FORMATIVE")
+        .map((a) => Number(a.finalScore));
+      const summativeScores = mine
+        .filter((a) => a.finalScore != null && assessmentTypeMap[a.assessmentId] === "SUMMATIVE")
+        .map((a) => Number(a.finalScore));
+
       return {
         ...s,
         name: `${s.firstName} ${s.lastName}`,
         mine,
         scoredCount: scores.length,
-        overall: average(scores),
+        overall: averageScores(scores),
+        formativeAvg: averageScores(formativeScores),
+        summativeAvg: averageScores(summativeScores),
       };
     })
     .sort((a, b) => a.lastName.localeCompare(b.lastName));
@@ -161,6 +189,7 @@ export default function StudentList() {
             key={s.id}
             student={s}
             assessments={assessments}
+            classAverageByAssessment={classAverageByAssessment}
             latest={latest}
             open={expandedId === s.id}
             onToggle={() => setExpandedId(expandedId === s.id ? null : s.id)}

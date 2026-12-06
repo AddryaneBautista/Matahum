@@ -1,5 +1,5 @@
 import { Auth } from "@features/auth";
-import { ClassDashboard, Classes, MaterialList, StudentList } from "@features/classes";
+import { ClassDashboard, Classes, MaterialList, Reports, StudentList } from "@features/classes";
 import { LandingPage } from "@features/landing";
 import { Profile } from "@features/profile";
 import { api } from "@shared/api/http";
@@ -61,6 +61,7 @@ export default function AppRoutes() {
       >
         <Route index element={<StudentList />} />
         <Route path="materials" element={<MaterialList />} />
+        <Route path="reports" element={<Reports />} />
       </Route>
       <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
       <Route path={ROUTES.SERVER_ERROR} element={<ServerErrorPage />} />

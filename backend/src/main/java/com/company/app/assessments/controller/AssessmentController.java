@@ -4,24 +4,33 @@ import com.company.app.assessments.dto.AssessmentFileRequest;
 import com.company.app.assessments.dto.AssessmentFileResponse;
 import com.company.app.assessments.dto.AssessmentRequest;
 import com.company.app.assessments.dto.AssessmentResponse;
+import com.company.app.assessments.dto.AssessmentResultsResponse;
+import com.company.app.assessments.dto.AssessmentTypeUpdateRequest;
+import com.company.app.assessments.dto.ClassReportResponse;
 import com.company.app.assessments.dto.StudentAnswerRequest;
 import com.company.app.assessments.dto.StudentAnswerResponse;
 import com.company.app.assessments.dto.StudentAnswerReviewRequest;
 import com.company.app.assessments.entity.Assessment;
 import com.company.app.assessments.entity.AssessmentFile;
 import com.company.app.assessments.entity.AssessmentFileType;
-import com.company.app.classrooms.entity.Student;
+import com.company.app.assessments.entity.AssessmentType;
 import com.company.app.assessments.entity.StudentAnswer;
-import com.company.app.classrooms.entity.TeacherClass;
-import com.company.app.common.exceptions.ApiException;
 import com.company.app.assessments.repository.AssessmentFileRepository;
 import com.company.app.assessments.repository.AssessmentRepository;
 import com.company.app.assessments.repository.StudentAnswerRepository;
+import com.company.app.assessments.service.AssessmentStatsService;
+import com.company.app.classrooms.entity.Student;
+import com.company.app.classrooms.entity.TeacherClass;
 import com.company.app.classrooms.repository.StudentRepository;
 import com.company.app.common.AccessService;
+import com.company.app.common.exceptions.ApiException;
 import jakarta.validation.Valid;
+import java.time.LocalDate;
 import java.util.List;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,6 +41,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -43,18 +53,21 @@ public class AssessmentController {
   private final StudentAnswerRepository answers;
   private final StudentRepository students;
   private final AccessService access;
+  private final AssessmentStatsService statsService;
 
   public AssessmentController(
       AssessmentRepository assessments,
       AssessmentFileRepository files,
       StudentAnswerRepository answers,
       StudentRepository students,
-      AccessService access) {
+      AccessService access,
+      AssessmentStatsService statsService) {
     this.assessments = assessments;
     this.files = files;
     this.answers = answers;
     this.students = students;
     this.access = access;
+    this.statsService = statsService;
   }
 
   @PostMapping("/api/classrooms/{classId}/assessments")
@@ -66,6 +79,8 @@ public class AssessmentController {
     a.setTeacherClass(access.ownedClass(classId, auth));
     a.setTitle(req.title());
     a.setDescription(req.description());
+    a.setAssessmentType(
+        req.assessmentType() == null ? AssessmentType.FORMATIVE : req.assessmentType());
     return ResponseEntity.status(HttpStatus.CREATED)
         .body(AssessmentResponse.from(assessments.save(a)));
   }
@@ -89,7 +104,64 @@ public class AssessmentController {
     Assessment a = access.ownedAssessment(id, auth);
     a.setTitle(req.title());
     a.setDescription(req.description());
+    if (req.assessmentType() != null) {
+      a.setAssessmentType(req.assessmentType());
+    }
     return AssessmentResponse.from(assessments.save(a));
+  }
+
+  @PatchMapping("/api/assessments/{id}/type")
+  public AssessmentResponse updateType(
+      @PathVariable Long id,
+      @Valid @RequestBody AssessmentTypeUpdateRequest req,
+      Authentication auth) {
+    Assessment a = access.ownedAssessment(id, auth);
+    a.setAssessmentType(req.assessmentType());
+    return AssessmentResponse.from(assessments.save(a));
+  }
+
+  @GetMapping("/api/assessments/{id}/results")
+  public AssessmentResultsResponse results(@PathVariable Long id, Authentication auth) {
+    Assessment a = access.ownedAssessment(id, auth);
+    List<Student> classStudents =
+        students.findByTeacherClassIdOrderByLastNameAscFirstNameAsc(a.getTeacherClass().getId());
+    List<StudentAnswer> assessmentAnswers = answers.findByAssessmentIdOrderByIdDesc(a.getId());
+    return statsService.buildAssessmentResults(a, classStudents, assessmentAnswers);
+  }
+
+  @GetMapping("/api/classrooms/{classId}/reports")
+  public ClassReportResponse report(
+      @PathVariable String classId,
+      @RequestParam(required = false) AssessmentType type,
+      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+          LocalDate from,
+      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+      Authentication auth) {
+    TeacherClass classroom = access.ownedClass(classId, auth);
+    List<Student> classStudents =
+        students.findByTeacherClassIdOrderByLastNameAscFirstNameAsc(classroom.getId());
+    List<Assessment> classAssessments =
+        assessments.findByTeacherClassIdOrderByIdDesc(classroom.getId());
+    List<StudentAnswer> classAnswers = answers.findByClassIdWithDetails(classroom.getId());
+    return statsService.buildClassReport(
+        classroom, classStudents, classAssessments, classAnswers, type, from, to);
+  }
+
+  @GetMapping("/api/classrooms/{classId}/reports/export")
+  public ResponseEntity<String> exportReportCsv(
+      @PathVariable String classId,
+      @RequestParam(required = false) AssessmentType type,
+      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+          LocalDate from,
+      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+      Authentication auth) {
+    ClassReportResponse report = report(classId, type, from, to, auth);
+    String csv = statsService.toCsv(report);
+    String filename = "matahum-report-" + report.section().replaceAll("\\s+", "-") + ".csv";
+    return ResponseEntity.ok()
+        .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+        .contentType(MediaType.parseMediaType("text/csv; charset=UTF-8"))
+        .body(csv);
   }
 
   @DeleteMapping("/api/assessments/{id}")

@@ -2,9 +2,10 @@ import "./AssessmentForm.css";
 
 import Button from "@shared/components/Button/Button";
 import Field from "@shared/components/Field/Field";
+import Select from "@shared/components/Select/Select";
 import { useState } from "react";
 
-const EMPTY_FORM = { title: "", description: "" };
+const EMPTY_FORM = { title: "", description: "", assessmentType: "FORMATIVE" };
 
 export default function AssessmentForm({ onCreate }) {
   const [form, setForm] = useState(EMPTY_FORM);
@@ -35,6 +36,18 @@ export default function AssessmentForm({ onCreate }) {
         value={form.description}
         onChange={change}
       />
+
+      <Select
+        id="assessmentType"
+        label="Assessment type"
+        name="assessmentType"
+        value={form.assessmentType}
+        onChange={change}
+      >
+        <option value="FORMATIVE">Formative</option>
+        <option value="SUMMATIVE">Summative</option>
+      </Select>
+
       <div className="assessment-form-actions">
         <Button type="submit">Create assessment</Button>
       </div>

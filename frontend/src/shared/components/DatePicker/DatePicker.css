@@ -1,0 +1,259 @@
+.datepicker-trigger {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding-inline: var(--space-16);
+  font-family: var(--font-body);
+  font-size: var(--body-m-size);
+  color: var(--text-on-light);
+  text-align: left;
+  cursor: pointer;
+  background: var(--bg-card);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.datepicker-trigger:focus-visible {
+  outline: 0;
+  border-color: var(--text-on-light);
+  box-shadow: 0 0 0 3px rgb(20 33 61 / 12%);
+}
+
+.datepicker-trigger-empty {
+  color: var(--text-on-light-muted);
+}
+
+.datepicker-trigger-icon {
+  font-size: var(--label-size);
+  color: var(--text-on-light-muted);
+}
+
+.datepicker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+  background: rgb(20 33 61 / 32%);
+}
+
+.datepicker-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  max-width: 30rem;
+  padding: var(--space-24);
+  background: var(--bg-card);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.datepicker-header {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-12);
+  border-bottom: var(--border-width-sm) solid var(--border-default);
+}
+
+.datepicker-month-title {
+  font-family: var(--font-display);
+  font-size: var(--body-l-size);
+  font-weight: var(--weight-bold);
+  color: var(--text-on-light);
+}
+
+.datepicker-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  font-size: var(--body-l-size);
+  color: var(--text-on-light);
+  cursor: pointer;
+  background: var(--bg-page);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.datepicker-nav-btn:hover {
+  background: var(--tint-sand);
+}
+
+.datepicker-weekdays,
+.datepicker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.datepicker-weekday {
+  padding-block: var(--space-4);
+  font-size: var(--label-size);
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-light-muted);
+}
+
+.datepicker-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.35rem;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: var(--body-m-size);
+  font-weight: var(--weight-medium);
+  color: var(--text-on-light);
+  cursor: pointer;
+  background: transparent;
+  border: var(--border-width-sm) solid transparent;
+  border-radius: var(--radius-md);
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.datepicker-day:hover {
+  background: var(--tint-sand);
+}
+
+.datepicker-day-outside {
+  color: var(--text-on-light-muted);
+  opacity: 0.55;
+}
+
+.datepicker-day-today {
+  border-color: var(--surface-dark);
+}
+
+.datepicker-day-in-range {
+  background: var(--tint-sand);
+  opacity: 1;
+}
+
+.datepicker-day-selected,
+.datepicker-day-selected:hover {
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-dark);
+  background: var(--surface-dark);
+  border-color: var(--surface-dark);
+  opacity: 1;
+}
+
+.datepicker-range-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: var(--border-width-sm) solid var(--border-default);
+}
+
+.datepicker-range-box {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 var(--space-12);
+  font-family: var(--font-body);
+  font-size: var(--body-m-size);
+  cursor: pointer;
+  background: var(--bg-page);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.datepicker-range-box-active {
+  background: var(--bg-card);
+  border-color: var(--surface-dark);
+  box-shadow: 0 0 0 2px rgb(20 33 61 / 12%);
+}
+
+.datepicker-range-label {
+  font-size: var(--label-size);
+  font-weight: var(--weight-medium);
+  color: var(--text-on-light-muted);
+}
+
+.datepicker-range-value {
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-light);
+}
+
+.datepicker-range-value-empty {
+  font-weight: var(--weight-medium);
+  color: var(--text-on-light-muted);
+}
+
+.datepicker-footer {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-12);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-12);
+  border-top: var(--border-width-sm) solid var(--border-default);
+}
+
+.datepicker-footer-left {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  min-width: 0;
+}
+
+.datepicker-clear-btn {
+  flex-shrink: 0;
+  height: var(--tap-target);
+  padding: 0 var(--space-12);
+  font-family: var(--font-body);
+  font-size: var(--body-m-size);
+  font-weight: var(--weight-medium);
+  color: var(--text-on-light);
+  cursor: pointer;
+  background: var(--bg-page);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.datepicker-clear-btn:hover {
+  background: var(--tint-sand);
+}
+
+.datepicker-footer-hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--label-size);
+  color: var(--text-on-light-muted);
+  white-space: nowrap;
+}
+
+.datepicker-footer-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-8);
+}
+
+.datepicker-footer-actions .btn {
+  height: var(--tap-target);
+  padding-inline: var(--space-16);
+}

@@ -60,6 +60,9 @@ export default function ClassDashboard() {
           <NavLink className={tabClass} to="materials">
             Class materials
           </NavLink>
+          <NavLink className={tabClass} to="reports">
+            Reports
+          </NavLink>
         </nav>
 
         <Outlet context={{ classroom }} />
