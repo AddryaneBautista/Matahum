@@ -10,9 +10,17 @@ export const ROUTES = {
   NOT_FOUND: "/404",
   SERVER_ERROR: "/500",
 };
+
 export const FILE_TYPES = {
   reference: "Reference",
   instructions: "Instructions",
   questions: "Questions",
   other: "Other",
 };
+
+export const ASSESSMENT_TYPES = {
+  FORMATIVE: "Formative",
+  SUMMATIVE: "Summative",
+};
+
+export const PASSING_SCORE = 75;

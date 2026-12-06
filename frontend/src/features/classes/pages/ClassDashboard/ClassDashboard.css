@@ -94,3 +94,15 @@
   color: var(--text-on-light);
   border-bottom-color: var(--accent-yellow);
 }
+
+@media print {
+  .dashboard-back,
+  .dashboard-heading .btn,
+  .class-dashboard-tabs {
+    display: none !important;
+  }
+
+  .class-dashboard-content {
+    padding: 0;
+  }
+}

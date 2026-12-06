@@ -1,0 +1,19 @@
+.type-badge {
+  display: inline-block;
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--label-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--label-lh);
+  color: var(--text-on-light);
+  letter-spacing: var(--chip-ls);
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+}
+
+.type-badge-formative {
+  background: var(--tint-sand);
+}
+
+.type-badge-summative {
+  background: var(--tint-butter);
+}

@@ -189,10 +189,59 @@
   border-bottom: 0;
 }
 
-.assessment-name {
+.assessment-info {
+  display: flex;
+  flex-direction: column;
   grid-column: 1 / -1;
+  gap: var(--space-4);
+}
+
+.assessment-name {
   font-weight: var(--weight-medium);
   overflow-wrap: anywhere;
+}
+
+.assessment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.assessment-class-avg {
+  font-size: var(--label-size);
+  color: var(--text-on-light-muted);
+}
+
+.breakdown-empty {
+  font-size: var(--body-m-size);
+  color: var(--text-on-light-muted);
+}
+
+.breakdown-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.breakdown-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.breakdown-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--body-m-size);
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-light);
+  cursor: pointer;
+  background: var(--tint-sand);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
 }
 
 .assessment-score {
@@ -268,11 +317,11 @@
   }
 
   .assessment-row {
-    grid-template-columns: minmax(0, 1fr) 6rem 8.5rem 13rem;
+    grid-template-columns: minmax(0, 1fr) 7.5rem 7.5rem 13rem;
     min-height: 3rem;
   }
 
-  .assessment-name {
+  .assessment-info {
     grid-column: auto;
   }
 }

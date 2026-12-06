@@ -29,3 +29,91 @@
   gap: var(--space-16);
   min-width: 0;
 }
+
+.material-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-16);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.material-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.material-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.material-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--body-m-size);
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-light);
+  cursor: pointer;
+  background: var(--tint-sand);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.material-assessment-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.material-assessment-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-12) var(--space-16);
+  background: var(--bg-card);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.material-assessment-card-active {
+  border-color: var(--surface-dark);
+  box-shadow: 0 0 0 1px var(--surface-dark);
+}
+
+.material-assessment-select {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+}
+
+.material-assessment-title {
+  font-size: var(--body-m-size);
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-light);
+}
+
+.material-assessment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  align-items: center;
+  font-size: var(--label-size);
+  color: var(--text-on-light-muted);
+}
+
+.material-assessment-edit {
+  min-width: 9rem;
+}

@@ -1,11 +1,13 @@
 import "./StudentRow.css";
 
 import Button from "@shared/components/Button/Button";
+import { PASSING_SCORE } from "@shared/constants/constants";
 import { useId, useState } from "react";
 
 import dropdown from "@/assets/icons/dropdown.svg";
-const PASSING_SCORE = 75;
-const percent = (value) => (value == null ? "—" : `${Math.round(value)}%`);
+
+import { formatPercent, groupAssessmentsByType } from "../../utils/assessmentUtils";
+import AssessmentTypeBadge from "../AssessmentTypeBadge/AssessmentTypeBadge";
 
 const standing = (overall) => {
   if (overall == null) return { label: "No scores", tone: "outline" };
@@ -14,7 +16,7 @@ const standing = (overall) => {
 };
 
 const answerStatus = (answer) => {
-  if (!answer) return { label: "Not uploaded", tone: "outline" };
+  if (!answer) return { label: "No scores", tone: "outline" };
   if (answer.finalScore == null) return { label: "Submitted", tone: "pending" };
   return { label: "Scored", tone: "passing" };
 };
@@ -69,6 +71,8 @@ function ScoreEditor({ answer, onSave }) {
 export default function StudentRow({
   student: s,
   assessments,
+  classAverageByAssessment = {},
+  groupByType = false,
   latest,
   open,
   onToggle,
@@ -76,8 +80,47 @@ export default function StudentRow({
   onReview,
   onDrop,
 }) {
+  const [collapsedGroups, setCollapsedGroups] = useState({});
   const chip = standing(s.overall);
   const canUpload = !!latest && !s.mine.some((a) => a.assessmentId === latest.id);
+
+  const toggleGroup = (key) => setCollapsedGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+
+  const renderAssessmentRow = (a) => {
+    const answer = s.mine.find((x) => x.assessmentId === a.id);
+    const state = answerStatus(answer);
+    const classAvg = classAverageByAssessment[a.id];
+
+    return (
+      <div className="assessment-row" key={a.id}>
+        <div className="assessment-info">
+          <span className="assessment-name">{a.title}</span>
+          <div className="assessment-meta">
+            <AssessmentTypeBadge type={a.assessmentType} />
+            <span className="assessment-class-avg">
+              Class avg: {formatPercent(classAvg, "Not yet scored")}
+            </span>
+          </div>
+        </div>
+        <span className="assessment-score">
+          {answer?.finalScore == null ? "Not yet scored" : formatPercent(Number(answer.finalScore))}
+        </span>
+        <span className="assessment-status">
+          <span className={`status-chip status-chip-${state.tone}`}>{state.label}</span>
+        </span>
+        <span className="assessment-action">
+          {!answer && (
+            <Button variant="secondary" onClick={() => onUpload(s.id, a.id)}>
+              Upload answer
+            </Button>
+          )}
+          {answer && <ScoreEditor answer={answer} onSave={onReview} />}
+        </span>
+      </div>
+    );
+  };
+
+  const groups = groupByType ? groupAssessmentsByType(assessments) : null;
 
   return (
     <div className="student-row">
@@ -88,7 +131,7 @@ export default function StudentRow({
           className={`student-score${chip.tone === "below" ? " score-accent" : ""}`}
           data-label="Average score"
         >
-          {percent(s.overall)}
+          {formatPercent(s.overall)}
         </span>
         <span className="student-assessment-count" data-label="Assessments scored">
           {s.scoredCount} of {assessments.length}
@@ -118,7 +161,15 @@ export default function StudentRow({
           <p className="breakdown-title">{s.name} · Performance breakdown</p>
           <div className="breakdown-tiles">
             {[
-              { label: "Overall score", value: percent(s.overall), accent: true },
+              { label: "Overall score", value: formatPercent(s.overall), accent: true },
+              {
+                label: "Formative avg",
+                value: formatPercent(s.formativeAvg, "Not yet scored"),
+              },
+              {
+                label: "Summative avg",
+                value: formatPercent(s.summativeAvg, "Not yet scored"),
+              },
               { label: "Assessments scored", value: `${s.scoredCount} of ${assessments.length}` },
               {
                 label: "Answer sheets uploaded",
@@ -137,31 +188,39 @@ export default function StudentRow({
               </div>
             ))}
           </div>
-          <div className="breakdown-assessments">
-            {assessments.map((a) => {
-              const answer = s.mine.find((x) => x.assessmentId === a.id);
-              const state = answerStatus(answer);
-              return (
-                <div className="assessment-row" key={a.id}>
-                  <span className="assessment-name">{a.title}</span>
-                  <span className="assessment-score">
-                    {percent(answer?.finalScore == null ? null : Number(answer.finalScore))}
-                  </span>
-                  <span className="assessment-status">
-                    <span className={`status-chip status-chip-${state.tone}`}>{state.label}</span>
-                  </span>
-                  <span className="assessment-action">
-                    {!answer && (
-                      <Button variant="secondary" onClick={() => onUpload(s.id, a.id)}>
-                        Upload answer
-                      </Button>
+
+          {assessments.length === 0 ? (
+            <p className="breakdown-empty">No assessments match the current filter.</p>
+          ) : groups ? (
+            <div className="breakdown-groups">
+              {groups.map((group) => {
+                const isCollapsed = !!collapsedGroups[group.key];
+                return (
+                  <div className="breakdown-group" key={group.key}>
+                    <button
+                      type="button"
+                      className="breakdown-group-toggle"
+                      aria-expanded={!isCollapsed}
+                      onClick={() => toggleGroup(group.key)}
+                    >
+                      <span>
+                        {group.label} ({group.items.length})
+                      </span>
+                      <span>{isCollapsed ? "Show" : "Hide"}</span>
+                    </button>
+                    {!isCollapsed && (
+                      <div className="breakdown-assessments">
+                        {group.items.map(renderAssessmentRow)}
+                      </div>
                     )}
-                    {answer && <ScoreEditor answer={answer} onSave={onReview} />}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="breakdown-assessments">{assessments.map(renderAssessmentRow)}</div>
+          )}
+
           <div className="breakdown-actions">
             <Button variant="danger-outline" onClick={() => onDrop(s)}>
               Delete student
