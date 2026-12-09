@@ -1,3 +1,6 @@
+// Student row and nested score editor. The row shows overall status and an
+// expandable per-assessment breakdown; ScoreEditor keeps score/saving/error
+// state locally and delegates PATCH persistence to the parent's onReview.
 import "./StudentRow.css";
 
 import Button from "@shared/components/Button/Button";

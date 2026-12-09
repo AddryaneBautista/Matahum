@@ -1,3 +1,7 @@
+// Student performance page. It loads students, assessments and answers for
+// the URL's classCode, then manages student CRUD, answer-file records, and
+// score review. API responses update local data state; memoized calculations
+// derive per-student and per-assessment summaries for rendering.
 import "./StudentList.css";
 
 import { api } from "@shared/api/http";

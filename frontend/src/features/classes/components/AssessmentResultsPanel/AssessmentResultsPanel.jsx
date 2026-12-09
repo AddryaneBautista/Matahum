@@ -1,3 +1,7 @@
+// Assessment results panel. When assessmentId/requestKey changes, the effect
+// GETs /api/assessments/{assessmentId}/results, tracks loading/error/result
+// state, ignores stale responses after cleanup, and renders backend statistics
+// plus each student's score and status.
 import "./AssessmentResultsPanel.css";
 
 import { api } from "@shared/api/http";

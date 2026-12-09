@@ -1,3 +1,6 @@
+// Shared class dashboard layout. It reads classCode from the URL, GETs class
+// details, displays nested tabs, and passes classroom data to child routes.
+// Deletion is confirmed first, then DELETEs the class and returns to /classes.
 import "./ClassDashboard.css";
 
 import { api } from "@shared/api/http";

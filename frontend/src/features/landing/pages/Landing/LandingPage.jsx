@@ -1,3 +1,6 @@
+// Composes the public landing sections. On mount, an effect observes
+// [data-reveal] elements and adds the visible class when they enter view;
+// cleanup disconnects the observer. Reduced-motion preference skips it.
 import { useEffect } from "react";
 
 import CallToAction from "../../components/CallToAction/CallToAction";

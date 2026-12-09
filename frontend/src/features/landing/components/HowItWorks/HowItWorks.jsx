@@ -1,3 +1,5 @@
+// Static three-step explanation on the landing page. The STEPS array is
+// mapped to ordered list items; no state or API request is involved.
 import "./HowItWorks.css";
 
 import next from "@/assets/icons/next.svg";

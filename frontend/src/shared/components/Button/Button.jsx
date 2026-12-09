@@ -1,3 +1,5 @@
+// Shared action component. With no href it renders a native button; an
+// app-relative href becomes React Router Link, and other hrefs become anchors.
 import "./Button.css";
 
 import { Link } from "react-router-dom";

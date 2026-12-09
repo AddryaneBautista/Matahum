@@ -1,3 +1,5 @@
+// Reusable error screen. Props determine the code, message, action label, and
+// destination; the Button component handles internal navigation.
 import "./ErrorPage.css";
 
 import Button from "@shared/components/Button/Button";

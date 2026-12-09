@@ -1,3 +1,5 @@
+// Static landing-page call to action for teachers, with links to sign-in and
+// registration; it does not fetch data or own component state.
 import "./CallToAction.css";
 
 import Button from "@shared/components/Button/Button";

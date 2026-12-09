@@ -1,3 +1,5 @@
+// Route-level auth selector. The route supplies a view prop, this file maps
+// that value to LoginForm, RegisterForm, ResetForm, or OtpForm and renders it.
 import "./Auth.css";
 
 import LoginForm from "../../components/LoginForm/LoginForm";

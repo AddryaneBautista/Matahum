@@ -1,3 +1,5 @@
+// Shared labeled input. It forwards native input props and keeps only password
+// visibility locally, so toggling Show/Hide rerenders the input type.
 import "./Field.css";
 
 import { useState } from "react";

@@ -1,3 +1,6 @@
+// Shared auth form shell. It displays the selected form's children, submit
+// handler, error message and footer actions; the individual auth forms own
+// validation, API calls and navigation.
 import "./AuthCard.css";
 
 import { ROUTES } from "@shared/constants/constants";

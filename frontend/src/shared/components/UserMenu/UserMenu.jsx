@@ -1,3 +1,5 @@
+// User dropdown with local open state. A document mousedown listener closes it
+// when clicking outside the referenced menu and is removed when unmounted.
 import "./UserMenu.css";
 
 import { useEffect, useRef, useState } from "react";

@@ -1,3 +1,5 @@
+// Class-based React error boundary. It catches render errors in descendants
+// and shows ServerErrorPage; a changed resetKey clears the fallback state.
 import { ServerErrorPage } from "@shared/components/ErrorPage";
 import { Component } from "react";
 

@@ -1,3 +1,5 @@
+// Student name form. The parent supplies onAdd for persistence; this component
+// trims an empty middle name to null and closes only after a successful add.
 import "./AddStudent.css";
 
 import Button from "@shared/components/Button/Button";

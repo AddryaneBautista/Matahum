@@ -1,3 +1,6 @@
+// Shared Axios REST helper. It sends cookie credentials, uses the configured
+// API base URL and 15-second timeout, returns response data, and converts HTTP,
+// timeout, and network failures into ApiError instances for feature UIs.
 import axios from "axios";
 
 const HTTP_TIMEOUT_MS = 15000;

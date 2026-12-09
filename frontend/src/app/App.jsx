@@ -1,3 +1,6 @@
+// App shell: installs browser routing and wraps all routes in an error boundary.
+// The boundary reset key follows the pathname so a new route can recover from a
+// previous render error.
 import AppRoutes from "@app/router";
 import ErrorBoundary from "@shared/components/ErrorBoundary/ErrorBoundary";
 import { BrowserRouter, useLocation } from "react-router-dom";

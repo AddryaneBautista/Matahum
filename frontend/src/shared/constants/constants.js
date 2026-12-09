@@ -1,3 +1,5 @@
+// Shared route paths, file/assessment labels, and the frontend passing-score
+// threshold used by navigation and class UI components.
 export const ROUTES = {
   HOME: "/",
   LOGIN: "/login",

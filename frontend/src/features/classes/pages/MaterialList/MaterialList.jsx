@@ -1,3 +1,7 @@
+// Class assessment/material page. It loads assessments by route classCode,
+// derives filtered/selected views from state and saved preferences, and loads
+// the active assessment's file records. Create/type/file handlers call the
+// REST API and update local state so the lists and results panel rerender.
 import "./MaterialList.css";
 
 import { api } from "@shared/api/http";

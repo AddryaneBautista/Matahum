@@ -1,3 +1,5 @@
+// Landing-page navigation. Local isMenuOpen state toggles the responsive menu
+// and closes it after a section link is selected.
 import "./Navbar.css";
 
 import Button from "@shared/components/Button/Button";

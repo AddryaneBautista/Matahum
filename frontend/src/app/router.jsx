@@ -1,3 +1,6 @@
+// Defines the public and teacher-only routes. Protected checks /api/auth/me,
+// waits while checking, then renders its child or redirects to the login page.
+// ClassDashboard provides the shared layout for its nested class tabs.
 import { Auth } from "@features/auth";
 import { ClassDashboard, Classes, MaterialList, Reports, StudentList } from "@features/classes";
 import { LandingPage } from "@features/landing";

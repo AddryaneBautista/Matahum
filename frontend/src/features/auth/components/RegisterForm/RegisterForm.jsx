@@ -1,3 +1,5 @@
+// Registration form. It validates matching passwords, splits the full name,
+// POSTs account fields to /api/auth/register, then navigates or shows an error.
 import { api } from "@shared/api/http";
 import Field from "@shared/components/Field/Field";
 import { ROUTES } from "@shared/constants/constants";

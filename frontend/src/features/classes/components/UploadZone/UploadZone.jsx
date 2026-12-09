@@ -1,3 +1,6 @@
+// File picker and drag/drop surface. A ref opens the hidden input; local state
+// tracks file category and drag styling. Selected File objects are passed to
+// the parent callback, which currently sends filename metadata to the API.
 import "./UploadZone.css";
 
 import Button from "@shared/components/Button/Button";

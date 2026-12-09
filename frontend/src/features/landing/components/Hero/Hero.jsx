@@ -1,3 +1,5 @@
+// Static landing-page hero explaining the product and linking visitors to
+// sign-in or registration.
 import "./Hero.css";
 
 import arrow from "@features/landing/assets/arrow.svg";

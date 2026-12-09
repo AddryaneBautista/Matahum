@@ -1,3 +1,5 @@
+// Shared signed-in header. It requests GET /api/auth/me for the menu user;
+// logout POSTs /api/auth/logout and navigates to login when the request settles.
 import "./TopBar.css";
 
 import { api } from "@shared/api/http";

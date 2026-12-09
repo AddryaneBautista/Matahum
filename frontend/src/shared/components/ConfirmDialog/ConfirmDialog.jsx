@@ -1,3 +1,6 @@
+// Accessible confirmation dialog. It tracks pending/error state, traps Tab
+// focus, supports Escape/click-outside cancellation, restores focus on cleanup,
+// and displays rejected async confirmation errors.
 import "./ConfirmDialog.css";
 
 import { useEffect, useId, useRef, useState } from "react";
