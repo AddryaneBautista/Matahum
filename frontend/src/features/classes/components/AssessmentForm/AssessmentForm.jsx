@@ -47,6 +47,7 @@ export default function AssessmentForm({ onCreate }) {
         value={form.assessmentType}
         onChange={change}
       >
+      
         <option value="FORMATIVE">Formative</option>
         <option value="SUMMATIVE">Summative</option>
       </Select>
