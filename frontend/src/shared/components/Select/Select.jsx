@@ -1,3 +1,5 @@
+// Shared native select wrapper. It optionally displays a label and forwards
+// value/change/other select props from its caller.
 import "../Field/Field.css";
 
 export default function Select({ id, label, children, ...props }) {
