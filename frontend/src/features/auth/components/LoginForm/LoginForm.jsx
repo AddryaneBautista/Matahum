@@ -1,3 +1,5 @@
+// Sign-in form. Submit reads email/password, POSTs /api/auth/login, navigates
+// to classes on success, and stores the caught API error for display.
 import "./LoginForm.css";
 
 import { api } from "@shared/api/http";
