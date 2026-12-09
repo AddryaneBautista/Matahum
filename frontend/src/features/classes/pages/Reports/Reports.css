@@ -13,10 +13,9 @@
 }
 
 .reports-title {
-  font-family: var(--font-display);
-  font-size: var(--heading-s-size);
-  font-weight: var(--heading-s-weight);
-  line-height: var(--heading-s-lh);
+  font-size: var(--body-l-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--body-l-lh);
 }
 
 .reports-muted {
@@ -70,7 +69,8 @@
 
 .reports-card-title {
   font-size: var(--body-l-size);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
+  line-height: var(--body-l-lh);
 }
 
 .reports-breakdown-grid {

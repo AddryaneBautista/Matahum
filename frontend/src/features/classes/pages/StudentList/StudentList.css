@@ -1,3 +1,23 @@
+.student-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.student-list-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.student-list-header .btn {
+  height: var(--tap-target);
+  padding-inline: var(--space-24);
+  margin-left: auto;
+}
+
 .student-list {
   --overview-grid: minmax(0, 1fr) 6rem 8rem 8.5rem 13rem;
   display: flex;
@@ -10,33 +30,12 @@
   border-radius: var(--radius-lg);
 }
 
-.student-list-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-16);
-  align-items: center;
-  justify-content: space-between;
-}
-
 .student-list-title {
   font-size: var(--body-l-size);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   line-height: var(--body-l-lh);
 }
 
-.student-list-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-16);
-  align-items: center;
-}
-
-.student-list-actions .btn {
-  height: var(--tap-target);
-  padding-inline: var(--space-24);
-}
-
-.student-list-count,
 .student-list-status {
   font-size: var(--label-size);
   font-weight: var(--weight-medium);

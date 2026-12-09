@@ -1,7 +1,13 @@
-.material-header {
+.material-page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-24);
+}
+
+.material-header {
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--tap-target);
 }
 
 .material-section-title {

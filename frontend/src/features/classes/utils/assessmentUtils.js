@@ -54,7 +54,6 @@ export function filterAndSortAssessments(assessments, { typeFilter, sortBy }) {
       const cmp = normalizeType(a.assessmentType).localeCompare(normalizeType(b.assessmentType));
       return cmp !== 0 ? cmp : (b.id ?? 0) - (a.id ?? 0);
     }
-    // Default: newest first (createdAt desc, fallback id desc)
     const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
     const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
     if (timeA !== timeB) return timeB - timeA;

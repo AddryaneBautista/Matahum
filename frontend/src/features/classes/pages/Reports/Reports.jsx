@@ -4,7 +4,6 @@ import { api } from "@shared/api/http";
 import Button from "@shared/components/Button/Button";
 import DatePicker from "@shared/components/DatePicker/DatePicker";
 import Select from "@shared/components/Select/Select";
-import { PASSING_SCORE } from "@shared/constants/constants";
 import { useEffect, useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 
@@ -90,19 +89,13 @@ export default function Reports() {
     }
   };
 
-  const threshold = report?.passingThreshold ?? PASSING_SCORE;
-
   return (
     <div className="reports-page">
       <div className="reports-header">
         <div>
           <h2 className="reports-title">
-            <span className="title-highlight">Class Reports</span>
+            Class Reports
           </h2>
-          <p className="reports-muted">
-            {classroom ? `${classroom.section} · ${classroom.subject} · ` : ""}
-            Passing threshold: {threshold}%
-          </p>
         </div>
 
         <div className="reports-actions no-print">
@@ -126,7 +119,6 @@ export default function Reports() {
           <option value="FORMATIVE">Formative</option>
           <option value="SUMMATIVE">Summative</option>
         </Select>
-
         <DatePicker
           id="report-date-range"
           label="Date range"

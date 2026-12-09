@@ -17,7 +17,7 @@ export default function FileItem({ file, onRemove }) {
         <p className="file-item-type">{FILE_TYPES[file.fileType]}</p>
       </div>
       <div className="file-item-actions">
-        <span className="file-item-chip">✓ Uploaded</span>
+        <span className="status-chip status-chip-pending">Uploaded</span>
         <Button variant="secondary" onClick={() => onRemove(file.id)}>
           Remove
         </Button>

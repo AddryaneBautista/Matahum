@@ -1,7 +1,6 @@
 import "./AssessmentResultsPanel.css";
 
 import { api } from "@shared/api/http";
-import { PASSING_SCORE } from "@shared/constants/constants";
 import { useEffect, useState } from "react";
 
 import { formatPercent } from "../../utils/assessmentUtils";
@@ -46,17 +45,11 @@ export default function AssessmentResultsPanel({ assessmentId, refreshKey = 0 })
   const { results } = state;
   if (!results) return null;
 
-  const threshold = results.passingThreshold ?? PASSING_SCORE;
-
   return (
     <div className="results-panel">
       <div className="results-panel-header">
         <div>
           <h3 className="results-panel-title">{results.title} · Class results</h3>
-          <p className="results-panel-muted">
-            Passing threshold: {threshold}% · {results.scoredCount} of {results.totalStudents}{" "}
-            students scored
-          </p>
         </div>
         <AssessmentTypeBadge type={results.assessmentType} />
       </div>

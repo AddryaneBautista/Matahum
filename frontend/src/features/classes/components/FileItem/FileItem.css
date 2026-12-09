@@ -37,13 +37,3 @@
   margin-left: auto;
 }
 
-.file-item-chip {
-  padding: var(--space-4) var(--space-8);
-  font-size: var(--label-size);
-  font-weight: var(--weight-medium);
-  line-height: var(--label-lh);
-  letter-spacing: var(--chip-ls);
-  white-space: nowrap;
-  border: var(--border-width-sm) solid var(--text-on-light);
-  border-radius: var(--radius-pill);
-}

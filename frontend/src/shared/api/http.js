@@ -21,9 +21,6 @@ export async function api(path, { method = "GET", body } = {}) {
       timeout: HTTP_TIMEOUT_MS,
       baseURL: import.meta.env.VITE_API_BASE_URL || undefined,
       withCredentials: true,
-      xsrfCookieName: "XSRF-TOKEN",
-      xsrfHeaderName: "X-XSRF-TOKEN",
-      headers: {},
       validateStatus: (status) => status >= 200 && status < 300,
     });
     return data || null;

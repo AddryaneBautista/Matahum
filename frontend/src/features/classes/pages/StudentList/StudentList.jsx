@@ -149,67 +149,63 @@ export default function StudentList() {
     .sort((a, b) => a.lastName.localeCompare(b.lastName));
 
   return (
-    <section className="student-list">
-      <input ref={inputRef} type="file" hidden onChange={upload} />
-
+    <div className="student-list-page">
       <div className="student-list-header">
         <h2 className="student-list-title">Students</h2>
-        <div className="student-list-actions">
-          <p className="student-list-count">
-            {rows.length} {rows.length === 1 ? "student" : "students"}
-          </p>
-
-          {!adding && (
-            <Button variant="secondary" onClick={() => setAdding(true)}>
-              Add student
-            </Button>
-          )}
-        </div>
+        {!adding && (
+          <Button variant="secondary" onClick={() => setAdding(true)}>
+            Add student
+          </Button>
+        )}
       </div>
 
       {adding && <AddStudent onAdd={addStudent} onCancel={() => setAdding(false)} />}
 
-      {error && <p className="student-list-status">{error}</p>}
+      <section className="student-list">
+        <input ref={inputRef} type="file" hidden onChange={upload} />
 
-      {!error && !rows.length && (
-        <p className="student-list-status">No students in this class yet.</p>
-      )}
+        {error && <p className="student-list-status">{error}</p>}
 
-      <div className="student-list-columns">
-        {COLUMNS.map((c) => (
-          <span className="student-list-column" key={c}>
-            {c}
-          </span>
-        ))}
-      </div>
+        {!error && !rows.length && (
+          <p className="student-list-status">No students in this class yet.</p>
+        )}
 
-      <div className="student-list-rows">
-        {rows.map((s) => (
-          <StudentRow
-            key={s.id}
-            student={s}
-            assessments={assessments}
-            classAverageByAssessment={classAverageByAssessment}
-            latest={latest}
-            open={expandedId === s.id}
-            onToggle={() => setExpandedId(expandedId === s.id ? null : s.id)}
-            onUpload={pick}
-            onReview={reviewAnswer}
-            onDrop={setDropping}
+        <div className="student-list-columns">
+          {COLUMNS.map((c) => (
+            <span className="student-list-column" key={c}>
+              {c}
+            </span>
+          ))}
+        </div>
+
+        <div className="student-list-rows">
+          {rows.map((s) => (
+            <StudentRow
+              key={s.id}
+              student={s}
+              assessments={assessments}
+              classAverageByAssessment={classAverageByAssessment}
+              latest={latest}
+              open={expandedId === s.id}
+              onToggle={() => setExpandedId(expandedId === s.id ? null : s.id)}
+              onUpload={pick}
+              onReview={reviewAnswer}
+              onDrop={setDropping}
+            />
+          ))}
+        </div>
+
+        {dropping && (
+          <ConfirmDialog
+            title={`Delete ${dropping.name} from ${classroom?.section}?`}
+            description="Their scores will be removed. This can't be undone."
+            confirmLabel="Delete student"
+            onCancel={() => setDropping(null)}
+            onConfirm={dropStudent}
+            fallbackSelector=".row-toggle"
           />
-        ))}
-      </div>
-
-      {dropping && (
-        <ConfirmDialog
-          title={`Delete ${dropping.name} from ${classroom?.section}?`}
-          description="Their scores will be removed. This can't be undone."
-          confirmLabel="Delete student"
-          onCancel={() => setDropping(null)}
-          onConfirm={dropStudent}
-          fallbackSelector=".row-toggle"
-        />
-      )}
-    </section>
+        )}
+      </section>
+    </div>
   );
 }

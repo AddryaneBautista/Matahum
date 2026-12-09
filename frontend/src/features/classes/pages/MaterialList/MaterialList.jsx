@@ -3,7 +3,7 @@ import "./MaterialList.css";
 import { api } from "@shared/api/http";
 import Select from "@shared/components/Select/Select";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useOutletContext, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import AssessmentFilterBar from "../../components/AssessmentFilterBar/AssessmentFilterBar";
 import AssessmentForm from "../../components/AssessmentForm/AssessmentForm";
@@ -20,7 +20,6 @@ import {
 
 export default function MaterialList() {
   const { classCode } = useParams();
-  const { classroom } = useOutletContext();
   const [assessments, setAssessments] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [files, setFiles] = useState([]);
@@ -142,13 +141,9 @@ export default function MaterialList() {
   const groups = prefs.groupByType ? groupAssessmentsByType(visibleAssessments) : null;
 
   return (
-    <>
+    <div className="material-page">
       <section className="material-header">
         <h2 className="material-section-title">Uploads</h2>
-        <p className="material-muted">
-          Create assessments, tag their type, and upload their files
-          {classroom ? ` for ${classroom.section} · ${classroom.subject}` : ""}.
-        </p>
       </section>
 
       {error && <p className="material-status">{error}</p>}
@@ -215,6 +210,6 @@ export default function MaterialList() {
           )}
         </section>
       )}
-    </>
+    </div>
   );
 }
