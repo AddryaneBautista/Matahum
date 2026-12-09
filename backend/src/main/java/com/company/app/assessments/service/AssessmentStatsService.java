@@ -35,6 +35,7 @@ public class AssessmentStatsService {
     if (values == null || values.isEmpty()) {
       return null;
     }
+    
     BigDecimal sum = BigDecimal.ZERO;
     for (BigDecimal v : values) {
       sum = sum.add(v);

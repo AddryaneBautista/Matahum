@@ -8,6 +8,7 @@ import com.company.app.assessments.dto.AssessmentResultsResponse;
 import com.company.app.assessments.dto.AssessmentTypeUpdateRequest;
 import com.company.app.assessments.dto.ClassReportResponse;
 import com.company.app.assessments.dto.StudentAnswerRequest;
+import com.company.app.assessments.dto.StudentAnswerAnalysisResponse;
 import com.company.app.assessments.dto.StudentAnswerResponse;
 import com.company.app.assessments.dto.StudentAnswerReviewRequest;
 import com.company.app.assessments.entity.Assessment;
@@ -240,5 +241,16 @@ public class AssessmentController {
     a.setTeacherFeedback(req.teacherFeedback());
     a.setFinalScore(req.finalScore());
     return StudentAnswerResponse.from(answers.save(a));
+  }
+
+  @PostMapping("/api/student-answers/{answerId}/analysis")
+  public StudentAnswerAnalysisResponse analyzeAnswer(
+      @PathVariable Long answerId, Authentication auth) {
+    StudentAnswer answer =
+        answers
+            .findById(answerId)
+            .orElseThrow(() -> ApiException.notFound("Student answer not found"));
+    access.ownedAssessment(answer.getAssessment().getId(), auth);
+    return StudentAnswerAnalysisResponse.placeholder();
   }
 }

@@ -71,6 +71,70 @@ function ScoreEditor({ answer, onSave }) {
   );
 }
 
+function AnswerTools({ answer, onSave, onAnalyze }) {
+  const [analysis, setAnalysis] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const runAnalysis = async () => {
+    setLoading(true);
+    setError("");
+    try {
+      setAnalysis(await onAnalyze(answer.id));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="answer-tools">
+      <div className="answer-tool-controls">
+        <ScoreEditor answer={answer} onSave={onSave} />
+        <Button variant="secondary" onClick={runAnalysis} disabled={loading}>
+          {loading ? "Preparing analysis…" : analysis ? "Refresh analysis" : "Analyze answer"}
+        </Button>
+      </div>
+      {error && (
+        <p className="answer-analysis-error" role="alert">
+          {error}
+        </p>
+      )}
+      {analysis && (
+        <section className="answer-analysis-result" aria-live="polite">
+          <div className="answer-analysis-heading">
+            <h4>Answer analysis</h4>
+            <span className="answer-analysis-status">{analysis.status}</span>
+          </div>
+          <p>{analysis.message}</p>
+          {analysis.summary && <p>{analysis.summary}</p>}
+          {!!analysis.strengths?.length && (
+            <div>
+              <strong>Strengths</strong>
+              <ul>
+                {analysis.strengths.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {!!analysis.improvementAreas?.length && (
+            <div>
+              <strong>Areas to improve</strong>
+              <ul>
+                {analysis.improvementAreas.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}
+
 export default function StudentRow({
   student: s,
   assessments,
@@ -81,6 +145,7 @@ export default function StudentRow({
   onToggle,
   onUpload,
   onReview,
+  onAnalyze,
   onDrop,
 }) {
   const [collapsedGroups, setCollapsedGroups] = useState({});
@@ -95,30 +160,34 @@ export default function StudentRow({
     const classAvg = classAverageByAssessment[a.id];
 
     return (
-      <div className="assessment-row" key={a.id}>
-        <div className="assessment-info">
-          <span className="assessment-name">{a.title}</span>
-          <div className="assessment-meta">
-            <AssessmentTypeBadge type={a.assessmentType} />
-            <span className="assessment-class-avg">
-              Class avg: {formatPercent(classAvg, "Not yet scored")}
-            </span>
+      <div className="assessment-answer" key={a.id}>
+        <div className="assessment-row">
+          <div className="assessment-info">
+            <span className="assessment-name">{a.title}</span>
+            <div className="assessment-meta">
+              <AssessmentTypeBadge type={a.assessmentType} />
+              <span className="assessment-class-avg">
+                Class avg: {formatPercent(classAvg, "Not yet scored")}
+              </span>
+            </div>
           </div>
+          <span className="assessment-score">
+            {answer?.finalScore == null
+              ? "Not yet scored"
+              : formatPercent(Number(answer.finalScore))}
+          </span>
+          <span className="assessment-status">
+            <span className={`status-chip status-chip-${state.tone}`}>{state.label}</span>
+          </span>
+          <span className="assessment-action">
+            {!answer && (
+              <Button variant="secondary" onClick={() => onUpload(s.id, a.id)}>
+                Upload answer
+              </Button>
+            )}
+            {answer && <AnswerTools answer={answer} onSave={onReview} onAnalyze={onAnalyze} />}
+          </span>
         </div>
-        <span className="assessment-score">
-          {answer?.finalScore == null ? "Not yet scored" : formatPercent(Number(answer.finalScore))}
-        </span>
-        <span className="assessment-status">
-          <span className={`status-chip status-chip-${state.tone}`}>{state.label}</span>
-        </span>
-        <span className="assessment-action">
-          {!answer && (
-            <Button variant="secondary" onClick={() => onUpload(s.id, a.id)}>
-              Upload answer
-            </Button>
-          )}
-          {answer && <ScoreEditor answer={answer} onSave={onReview} />}
-        </span>
       </div>
     );
   };

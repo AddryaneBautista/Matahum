@@ -32,6 +32,66 @@
   box-shadow: 0 0 0 3px rgb(20 33 61 / 12%);
 }
 
+.field-control-select {
+  position: relative;
+  min-height: var(--tap-target);
+  padding-right: var(--space-16);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.field-control-select:hover {
+  background-color: var(--tint-sand);
+  border-color: var(--text-on-light-muted);
+}
+
+.field-control-select:focus-within {
+  background-color: var(--bg-card);
+}
+
+.field-control-select::after {
+  position: absolute;
+  top: 50%;
+  right: var(--space-16);
+  width: 0.55rem;
+  height: 0.55rem;
+  pointer-events: none;
+  content: "";
+  border-right: 2px solid var(--text-on-light-muted);
+  border-bottom: 2px solid var(--text-on-light-muted);
+  transform: translateY(-70%) rotate(45deg);
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.field-control-select:focus-within::after {
+  border-color: var(--text-on-light);
+  transform: translateY(-25%) rotate(225deg);
+}
+
+.field-control-select-open {
+  z-index: 5;
+  border-color: var(--text-on-light);
+  box-shadow: 0 0 0 3px rgb(20 33 61 / 12%);
+}
+
+.field-control-select-open::after {
+  border-color: var(--text-on-light);
+  transform: translateY(-25%) rotate(225deg);
+}
+
+.select-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .field-input {
   flex: 1;
   align-self: stretch;
@@ -43,6 +103,92 @@
   outline: 0;
   background: transparent;
   border: 0;
+}
+
+.field-control-select .field-input {
+  padding-right: var(--space-24);
+  cursor: pointer;
+}
+
+.select-trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.select-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.select-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--space-8));
+  right: 0;
+  left: 0;
+  max-height: 16rem;
+  padding: var(--space-8);
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: var(--border-width-sm) solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 28px rgb(20 33 61 / 16%);
+  animation: select-menu-in 120ms var(--ease-out);
+}
+
+.select-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-8) var(--space-12);
+  font: inherit;
+  color: var(--text-on-light);
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border-radius: calc(var(--radius-md) - 4px);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.select-option:hover,
+.select-option-active {
+  background: var(--tint-sand);
+}
+
+.select-option-selected {
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-light);
+  background: var(--tint-butter);
+}
+
+.select-option-selected:hover,
+.select-option-selected.select-option-active {
+  background: var(--tint-butter);
+}
+
+.select-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@keyframes select-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .field-input::placeholder {
