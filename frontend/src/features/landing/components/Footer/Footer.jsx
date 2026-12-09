@@ -1,3 +1,4 @@
+// Static landing-page footer with brand copy and grouped in-page/auth links.
 import "./Footer.css";
 
 import { ROUTES } from "@shared/constants/constants";

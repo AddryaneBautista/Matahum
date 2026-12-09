@@ -1,3 +1,5 @@
+// Static feature-card section. The FEATURES array supplies each card's text,
+// tint and SVG icon, and the component maps those entries into the page.
 import "./Features.css";
 
 import dot from "@/assets/dot.svg";
