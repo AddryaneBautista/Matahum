@@ -1,3 +1,6 @@
+// Class report page. Filter state becomes URL query parameters; an effect
+// GETs the JSON report when class/filter inputs change. The page renders
+// summary tables and separately fetches CSV text when Export is clicked.
 import "./Reports.css";
 
 import { api } from "@shared/api/http";
