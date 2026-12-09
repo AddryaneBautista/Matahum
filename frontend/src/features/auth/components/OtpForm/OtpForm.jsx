@@ -1,3 +1,6 @@
+// OTP screen: renders six one-character numeric inputs in AuthCard.
+// Verification and resend are placeholders; the submit handler only prevents
+// the browser's default form submission.
 import "./OtpForm.css";
 
 import AuthCard from "../AuthCard/AuthCard";

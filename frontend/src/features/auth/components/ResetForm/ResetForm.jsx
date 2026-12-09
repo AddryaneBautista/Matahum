@@ -1,3 +1,5 @@
+// Reset-password screen. The current submit handler only navigates to /otp;
+// this file does not send an email or call a password-reset API.
 import Field from "@shared/components/Field/Field";
 import { ROUTES } from "@shared/constants/constants";
 import { useNavigate } from "react-router-dom";
