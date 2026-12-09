@@ -1,3 +1,6 @@
+// Date-range picker with local calendar/draft state. Users can navigate months,
+// choose start/end dates, then apply or clear them through the parent callback.
+// Escape closes the dialog; its listener is installed only while open.
 import "./DatePicker.css";
 
 import Button from "@shared/components/Button/Button";

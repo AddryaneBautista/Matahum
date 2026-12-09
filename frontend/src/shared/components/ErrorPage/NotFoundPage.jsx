@@ -1,3 +1,4 @@
+// Specific 404 content composed with the shared ErrorPage.
 import ErrorPage from "./ErrorPage";
 
 export default function NotFoundPage() {
