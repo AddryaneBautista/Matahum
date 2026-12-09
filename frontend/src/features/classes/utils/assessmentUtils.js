@@ -1,3 +1,6 @@
+// Class assessment helpers: persist view preferences in sessionStorage,
+// filter/sort/group assessments, calculate score summaries, and format values.
+// The custom hook's update callback is memoized by storageKey.
 import { useCallback, useState } from "react";
 
 const DEFAULT_PREFS = {

@@ -1,3 +1,5 @@
+// Presentational assessment label. It treats SUMMATIVE specially and
+// normalizes other values to FORMATIVE using shared display constants.
 import "./AssessmentTypeBadge.css";
 
 import { ASSESSMENT_TYPES } from "@shared/constants/constants";

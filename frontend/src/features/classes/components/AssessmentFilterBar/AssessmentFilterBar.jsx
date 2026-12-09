@@ -1,3 +1,6 @@
+// Controlled assessment filters for type, sort order, and grouping. Values
+// come from the parent preference state; each control change sends a patch
+// back through onChange rather than filtering data in this component.
 import "./AssessmentFilterBar.css";
 
 import Select from "@shared/components/Select/Select";

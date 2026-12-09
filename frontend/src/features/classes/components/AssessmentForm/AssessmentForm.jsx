@@ -1,3 +1,6 @@
+// New-assessment form. useState stores controlled title/description/type
+// values; submit passes the draft to the parent API handler and clears it only
+// when that handler resolves successfully.
 import "./AssessmentForm.css";
 
 import Button from "@shared/components/Button/Button";

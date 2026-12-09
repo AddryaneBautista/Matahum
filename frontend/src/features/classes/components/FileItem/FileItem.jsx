@@ -1,3 +1,5 @@
+// Displays saved assessment-file metadata (title and type). The Remove button
+// calls the parent callback; this component does not fetch or download files.
 import "./FileItem.css";
 
 import Button from "@shared/components/Button/Button";
