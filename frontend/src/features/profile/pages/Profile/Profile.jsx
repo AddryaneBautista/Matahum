@@ -1,3 +1,5 @@
+// Teacher profile page. It loads /api/auth/me on mount, stores editable fields,
+// PUTs changes to the same endpoint, then returns to the class list on success.
 import "./Profile.css";
 
 import { api } from "@shared/api/http";
