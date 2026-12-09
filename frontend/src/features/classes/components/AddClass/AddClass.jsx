@@ -1,3 +1,6 @@
+// Add-class tile/form. Local state controls whether the form is open and stores
+// its section/subject values; submission delegates creation to the parent and
+// clears the draft only when that callback reports success.
 import "./AddClass.css";
 
 import Field from "@shared/components/Field/Field";

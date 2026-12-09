@@ -1,3 +1,5 @@
+// Classroom summary card. It displays the class's section, subject, and
+// student count; clicking it navigates to the route containing classCode.
 import "./ClassCard.css";
 
 import CircleButton from "@shared/components/CircleButton/CircleButton";

@@ -1,3 +1,6 @@
+// Class-list page. On mount it GETs /api/classrooms and stores the list,
+// loading flag, and any error. AddClass delegates POST creation here; a
+// successful response is appended/sorted so React renders the new class.
 import "./Classes.css";
 
 import { api } from "@shared/api/http";
