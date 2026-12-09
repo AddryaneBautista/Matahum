@@ -57,8 +57,8 @@ export default function ClassDashboard() {
           <NavLink className={tabClass} to="" end>
             Overview
           </NavLink>
-          <NavLink className={tabClass} to="materials">
-            Class materials
+          <NavLink className={tabClass} to="assessment">
+            Assessment
           </NavLink>
           <NavLink className={tabClass} to="reports">
             Reports

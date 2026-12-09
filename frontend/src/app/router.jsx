@@ -60,7 +60,7 @@ export default function AppRoutes() {
         }
       >
         <Route index element={<StudentList />} />
-        <Route path="materials" element={<MaterialList />} />
+        <Route path="assessment" element={<MaterialList />} />
         <Route path="reports" element={<Reports />} />
       </Route>
       <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
