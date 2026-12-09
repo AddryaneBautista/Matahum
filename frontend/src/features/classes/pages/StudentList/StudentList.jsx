@@ -85,6 +85,9 @@ export default function StudentList() {
     return updated;
   };
 
+  const analyzeAnswer = (answerId) =>
+    api(`/api/student-answers/${answerId}/analysis`, { method: "POST" });
+
   const addStudent = (body) =>
     api(`/api/classrooms/${classCode}/students`, { method: "POST", body })
       .then((created) => {
@@ -194,6 +197,7 @@ export default function StudentList() {
               onToggle={() => setExpandedId(expandedId === s.id ? null : s.id)}
               onUpload={pick}
               onReview={reviewAnswer}
+              onAnalyze={analyzeAnswer}
               onDrop={setDropping}
             />
           ))}
