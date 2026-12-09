@@ -315,6 +315,10 @@ public class AssessmentStatsService {
     return new TypeBreakdown(matching.size(), scores.size(), mean(scores), passingRate);
   }
 
+  private AssessmentType effectiveType(Assessment a) {
+    return a.getAssessmentType() == null ? AssessmentType.FORMATIVE : a.getAssessmentType();
+  }
+
   private boolean matchesDateRange(Assessment assessment, LocalDate fromDate, LocalDate toDate) {
     if (fromDate == null && toDate == null) {
       return true;
@@ -330,10 +334,6 @@ public class AssessmentStatsService {
       return false;
     }
     return true;
-  }
-
-  private AssessmentType effectiveType(Assessment a) {
-    return a.getAssessmentType() == null ? AssessmentType.FORMATIVE : a.getAssessmentType();
   }
 
   private void appendTypeCsvRow(StringBuilder sb, String label, TypeBreakdown breakdown) {

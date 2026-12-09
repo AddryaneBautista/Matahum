@@ -12,9 +12,9 @@ CREATE TABLE teachers (
 CREATE TABLE classes (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   teacher_id BIGINT UNSIGNED NOT NULL,
+  class_code VARCHAR(13) NOT NULL,
   section VARCHAR(100) NOT NULL,
   subject VARCHAR(100) NOT NULL,
-  class_code VARCHAR(13) NOT NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uk_classes_class_code (class_code),
   KEY teacher_id (teacher_id),
@@ -27,6 +27,8 @@ CREATE TABLE assessments (
   class_id BIGINT UNSIGNED NOT NULL,
   title VARCHAR(255) NOT NULL,
   description TEXT DEFAULT NULL,
+  assessment_type ENUM('FORMATIVE', 'SUMMATIVE') NOT NULL DEFAULT 'FORMATIVE',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   KEY class_id (class_id),
   CONSTRAINT assessments_ibfk_1

@@ -83,7 +83,6 @@ class AssessmentStatsServiceTest {
     TeacherClass classroom = classroom(1L, "Grade 8 - Luna", "Science");
     Instant day1 = LocalDate.of(2026, 10, 1).atStartOfDay(ZoneId.systemDefault()).toInstant();
     Instant day2 = LocalDate.of(2026, 10, 10).atStartOfDay(ZoneId.systemDefault()).toInstant();
-
     Assessment formative = assessment(1L, classroom, "Seatwork", AssessmentType.FORMATIVE, day1);
     Assessment summative = assessment(2L, classroom, "Midterm", AssessmentType.SUMMATIVE, day2);
 

@@ -26,7 +26,7 @@ Matahum is a full-stack classroom assessment application for teachers. It suppor
 
 ## Local configuration
 
-Create `backend/.env`:
+Create a project-root `.env`:
 
 ```properties
 DB_URL=replace-with-database-url
@@ -36,13 +36,12 @@ JWT_SECRET=replace-with-a-long-random-secret-at-least-32-characters
 JWT_EXPIRATION_MS=replace-with-expiration-milliseconds
 CORS_ALLOWED_ORIGINS=replace-with-allowed-origin
 COOKIE_SECURE=replace-with-true-or-false
-```
-
-Use a secure random JWT secret outside local development. For a frontend built against another API origin, create `frontend/.env` with:
-
-```properties
 VITE_API_BASE_URL=replace-with-api-base-url
 ```
+
+Use a secure random JWT secret outside local development. The backend keeps
+support for `backend/.env` as a fallback, and Vite also supports `frontend/.env`
+for frontend-only overrides.
 
 ## Start locally
 
@@ -96,5 +95,4 @@ mvnw.cmd test
 - [Architecture](docs/ARCHITECTURE.md)
 - [Requirements](docs/REQUIREMENTS.md)
 - [Team roles](docs/TEAM-ROLES.md)
-- [Frontend guide](frontend/README.md)
 - [Contributing](CONTRIBUTING.md)

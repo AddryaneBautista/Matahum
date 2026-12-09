@@ -77,7 +77,7 @@ public class AuthController {
         ResponseCookie.from("AUTH_TOKEN", "")
             .httpOnly(true)
             .secure(secureCookie)
-            .sameSite("Strict")
+            .sameSite(secureCookie ? "None" : "Lax")
             .path("/")
             .maxAge(0)
             .build();
@@ -133,7 +133,7 @@ public class AuthController {
         ResponseCookie.from("AUTH_TOKEN", token)
             .httpOnly(true)
             .secure(secureCookie)
-            .sameSite("Strict")
+            .sameSite(secureCookie ? "None" : "Lax")
             .path("/")
             .maxAge(java.time.Duration.ofMillis(
                 jwt.getExpirationMs()))
